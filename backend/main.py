@@ -303,6 +303,38 @@ class URLAnalysisRequest(BaseModel):
     url: str = Field(min_length=3, max_length=2048)
 
 
+async def check_google_safe_browsing(url: str) -> dict:
+    """Optional reputation lookup; sends only the submitted URL to Google's API."""
+    api_key = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY", "").strip()
+    if not api_key:
+        return {"status": "not_configured", "provider": "google_safe_browsing", "matches": []}
+    endpoint = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
+    payload = {
+        "client": {"clientId": "sentinel-01", "clientVersion": APP_VERSION},
+        "threatInfo": {
+            "threatTypes": ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
+            "platformTypes": ["ANY"],
+            "threatEntryTypes": ["URL"],
+            "threatEntries": [{"url": url}],
+        },
+    }
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(8.0, connect=3.0)) as client:
+            response = await client.post(endpoint, params={"key": api_key}, json=payload)
+            response.raise_for_status()
+            matches = response.json().get("matches", [])
+        return {
+            "status": "match" if matches else "no_match",
+            "provider": "google_safe_browsing",
+            "matches": [
+                {"threat_type": item.get("threatType", "UNKNOWN"), "platform": item.get("platformType", "UNKNOWN")}
+                for item in matches[:10]
+            ],
+        }
+    except (httpx.HTTPError, ValueError):
+        return {"status": "unavailable", "provider": "google_safe_browsing", "matches": []}
+
+
 @app.post("/v1/url/analyze")
 async def analyze_url(body: URLAnalysisRequest, request: Request):
     require_gateway_token(request)
@@ -311,4 +343,10 @@ async def analyze_url(body: URLAnalysisRequest, request: Request):
         result = inspect_url(body.url)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return {"analysis": result, "engine": "sentinel-heuristics", "reputation_checked": False}
+    reputation = await check_google_safe_browsing(result["normalized_url"])
+    return {
+        "analysis": result,
+        "reputation": reputation,
+        "engine": "sentinel-heuristics",
+        "reputation_checked": reputation["status"] in {"match", "no_match"},
+    }
