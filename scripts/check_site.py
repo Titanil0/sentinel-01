@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v2-8-static" not in cache_match.group(1):
+if "sentinel-01-v2-9-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -105,4 +105,16 @@ if "ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet" not in html:
     fail("NOVA natural-language open-page intent is missing")
 if "VERSION 2.8 — NAVIGATION DIRECTE" not in html:
     fail("version 2.8 navigation label is missing")
+for required_id in ("resourceSearch", "resourceCategory", "resourceGrid"):
+    if f'id="{required_id}"' not in html:
+        fail(f"NOVA resource directory element missing: {required_id}")
+for required_function in ("function renderResourceDirectory()", "const TRUSTED_RESOURCES=", "function openTrusted(key)"):
+    if required_function not in html:
+        fail(f"NOVA resource directory function missing: {required_function}")
+if "renderResourceDirectory();" not in html[html.rfind("setProfile();"):]:
+    fail("NOVA resource directory is not initialized on startup")
+if "window.location.assign(TRUSTED_RESOURCES[key].url)" not in html:
+    fail("trusted resource click does not navigate in current tab")
+if "VERSION 2.9 — PORTAIL INTERACTIF" not in html:
+    fail("version 2.9 resource portal label is missing")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
