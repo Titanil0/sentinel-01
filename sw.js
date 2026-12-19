@@ -1,6 +1,6 @@
 /* SENTINEL-01 service worker — cache statique uniquement. */
 'use strict';
-const CACHE='sentinel-01-v2-7-static';
+const CACHE='sentinel-01-v2-8-static';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./privacy.html','./terms.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
