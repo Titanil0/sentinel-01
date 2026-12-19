@@ -79,7 +79,7 @@ if test_count < 16:
 
 if ("const UI_MESSAGES=" not in html or "function applyLanguage(language)" not in html:
     fail("multilingual navigation layer is missing")
-for language in ("'fr':", "'en':", "'es':"):
+for language in ("fr:{", "en:{", "es:{"):
     if language not in html:
         fail(f"missing language dictionary: {language}")
 if 'id="languageSelect"' not in html or "localStorage.setItem(LANGUAGE_KEY,selected)" not in html:
