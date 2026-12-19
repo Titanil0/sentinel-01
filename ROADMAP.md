@@ -5,6 +5,14 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 2.7 — NOVA, guide interactif et portail web [code livré, validation appareil restante]
+- Avatar animé accessible avec respect de la préférence de réduction des animations.
+- Assistant local avec actions rapides, réponses prédéfinies et raccourcis contextualisés.
+- Ouverture explicite de cinq portails officiels français via liste blanche ; aucun lien suspect utilisateur n’est ouvert automatiquement.
+- Limites : aucune IA distante, aucun humain en ligne, aucune navigation autonome ni ouverture de page arbitraire. NOVA ne lit pas le contenu des pages web.
+- Validation restante : tester les ouvertures de liens, fenêtres bloquées, VoiceOver et animations réduites sur Safari iOS.
+
+
 ### 2.6 — Registre local des incidents [code livré, validation appareil restante]
 - Registre déclaratif de 30 événements maximum avec catégorie, état et prochaine action.
 - Compteur, suppression individuelle et export JSON avec l’espace local.
