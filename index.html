@@ -29,7 +29,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.0 — DEFENSE</div>
+ <div class="version">● VERSION 2.1 — DEFENSE</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -55,7 +55,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 
 <section id="assistant" class="view">
  <div class="eyebrow">ASSISTANT DE PRÉVENTION</div><h1>Parlons sécurité</h1><p class="muted">Assistant local avec scénarios prédéfinis. Aucune conversation n’est transmise à un serveur.</p>
- <div class="card"><div id="chatlog" aria-live="polite"><div class="bubble bot">Bonjour. Décris ce qui t’inquiète. Je peux donner des premiers conseils de prévention, mais je ne diagnostique pas ton appareil.</div></div>
+ <div class="card"><div class="actions"><button class="secondary" id="newChatBtn" type="button">Nouvelle conversation</button></div><div id="chatlog" aria-live="polite"><div class="bubble bot">Bonjour. Décris ce qui t’inquiète. Je peux donner des premiers conseils de prévention, mais je ne diagnostique pas ton appareil.</div></div>
  <div class="pillrow"><button class="secondary" onclick="quickAsk('J’ai cliqué sur un lien suspect')">Lien suspect</button><button class="secondary" onclick="quickAsk('J’ai donné mon mot de passe')">Mot de passe communiqué</button><button class="secondary" onclick="quickAsk('Je pense à une fraude bancaire')">Fraude bancaire</button></div>
  <label for="question">Votre question</label><textarea id="question" rows="3" placeholder="Ex. : J’ai reçu un SMS de livraison suspect…"></textarea><button class="full" id="sendBtn">Envoyer</button></div>
 </section>
@@ -78,17 +78,17 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 
 <section id="history" class="view">
  <div class="eyebrow">DONNÉES LOCALES</div><h1>Historique</h1><p class="muted">Seuls le nom d’hôte, la date et le nombre de signaux sont conservés. Le chemin complet et les paramètres de l’URL ne sont pas enregistrés.</p>
- <div class="card" id="historyList"><p class="muted">Aucune analyse enregistrée.</p></div>
+ <div class="card"><label for="historySearch">Filtrer par nom d’hôte</label><input id="historySearch" type="search" placeholder="Ex. : exemple.fr"><label for="retentionDays">Conserver l’historique</label><select id="retentionDays"><option value="30">30 jours</option><option value="90">90 jours</option><option value="365">365 jours</option></select><p class="small">Les entrées plus anciennes sont supprimées automatiquement sur cet appareil.</p><div id="historyList"><p class="muted">Aucune analyse enregistrée.</p></div></div>
  <div class="actions"><button class="secondary" id="exportBtn">Exporter CSV</button><button class="danger" id="clearBtn">Effacer l’historique</button></div>
 </section>
 
 <section id="settings" class="view">
  <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
- <div class="card"><h2>Fonctions de la version 2.0</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
+ <div class="card"><h2>Fonctions de la version 2.1</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
  <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
  <div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.0 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.1 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -101,6 +101,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 'use strict';
 const HISTORY_KEY='sentinel01_history_v2';
 const PROFILE_KEY='sentinel01_profile_v2';
+const RETENTION_KEY='sentinel01_retention_days_v21';
 const $=id=>document.getElementById(id);
 const incidentData={
  phishing:{title:'Message ou lien suspect',intro:'Le but est d’éviter toute interaction supplémentaire et de vérifier si des informations ont été communiquées.',steps:['Ne cliquez plus sur le lien et ne répondez pas au message.','Si une page est ouverte, fermez-la sans télécharger ni installer quoi que ce soit.','Signalez le message à la plateforme ou à votre service informatique.','Si vous avez saisi un mot de passe, changez-le depuis le site officiel sur un appareil sain.','Si vous avez communiqué des données bancaires, appelez votre banque via un numéro officiel.','Conservez le message et l’heure de réception pour un éventuel signalement.']},
@@ -119,7 +120,8 @@ function show(id){
 function openResource(url){window.open(url,'_blank','noopener,noreferrer');}
 function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
-function getHistory(){const h=safeRead(HISTORY_KEY,[]);return Array.isArray(h)?h:[]}
+function getRetentionDays(){const n=Number(localStorage.getItem(RETENTION_KEY)||90);return [30,90,365].includes(n)?n:90}
+function getHistory(){const h=safeRead(HISTORY_KEY,[]);if(!Array.isArray(h))return [];const cutoff=Date.now()-getRetentionDays()*86400000;const kept=h.filter(x=>x&&Number.isFinite(Date.parse(x.date))&&Date.parse(x.date)>=cutoff);if(kept.length!==h.length)safeWrite(HISTORY_KEY,kept);return kept}
 function updateDashboard(){const h=getHistory();$('count').textContent=h.length;$('alerts').textContent=h.filter(x=>x.flags>0).length}
 function setProfile(){const p=$('profile').value;$('profileHint').textContent=p==='entreprise'?'Conseils pour une petite équipe. Ne saisissez aucune information confidentielle.':'Conseils et contrôles pour les usages personnels.';try{localStorage.setItem(PROFILE_KEY,p)}catch(e){}}
 function recordAnalysis(host,flags){const h=getHistory();h.unshift({host,flags:flags.length,date:new Date().toISOString()});safeWrite(HISTORY_KEY,h.slice(0,100));updateDashboard()}
@@ -162,14 +164,18 @@ function assistantAnswer(q){
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function sendChat(){const input=$('question'),q=input.value.trim();if(!q)return;addBubble(q,'user');addBubble(assistantAnswer(q),'bot');input.value=''}
+function resetChat(){ $('chatlog').replaceChildren();addBubble('Nouvelle conversation. Décris ce qui t’inquiète : je peux donner des conseils de prévention hors ligne.','bot');$('question').value='';}
 function quickAsk(q){$('question').value=q;sendChat()}
 function renderIncident(){const data=incidentData[$('incidentType').value];$('incidentPlan').replaceChildren();const h=document.createElement('h2');h.textContent=data.title;const p=document.createElement('p');p.className='muted';p.textContent=data.intro;$('incidentPlan').append(h,p);const box=$('incidentChecklist');box.replaceChildren();data.steps.forEach((s,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.id='incident-'+$('incidentType').value+'-'+i;const span=document.createElement('span');span.textContent=s;label.append(input,span);box.append(label)})}
-function renderHistory(){const box=$('historyList');box.replaceChildren();const h=getHistory();if(!h.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucune analyse enregistrée.';box.append(p);return}h.forEach(x=>{const row=document.createElement('div');row.className='item';const b=document.createElement('b');b.textContent=x.host;const d=document.createElement('div');d.className='small';d.textContent=new Date(x.date).toLocaleString('fr-FR')+' · '+x.flags+' signal(s) à examiner';row.append(b,d);box.append(row)})}
+function renderHistory(){const box=$('historyList');box.replaceChildren();const query=$('historySearch').value.trim().toLowerCase();const h=getHistory().filter(x=>!query||String(x.host).toLowerCase().includes(query));if(!h.length){const p=document.createElement('p');p.className='muted';p.textContent=query?'Aucun résultat pour ce filtre.':'Aucune analyse enregistrée.';box.append(p);return}h.forEach(x=>{const row=document.createElement('div');row.className='item';const b=document.createElement('b');b.textContent=x.host;const d=document.createElement('div');d.className='small';d.textContent=new Date(x.date).toLocaleString('fr-FR')+' · '+x.flags+' signal(s) à examiner';row.append(b,d);box.append(row)})}
 function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
 $('profile').addEventListener('change',setProfile);
+$('newChatBtn').addEventListener('click',resetChat);
+$('historySearch').addEventListener('input',renderHistory);
+$('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETENTION_KEY,$('retentionDays').value)}catch(e){}renderHistory();updateDashboard();});
 $('analyzeBtn').addEventListener('click',analyze);
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
 $('sendBtn').addEventListener('click',sendChat);
@@ -177,7 +183,7 @@ $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.
 $('incidentType').addEventListener('change',renderIncident);
 $('resetIncident').addEventListener('click',()=>document.querySelectorAll('#incidentChecklist input').forEach(x=>x.checked=false));
 $('exportBtn').addEventListener('click',exportHistory);$('clearBtn').addEventListener('click',clearHistory);$('wipeBtn').addEventListener('click',wipeData);
-try{const p=localStorage.getItem(PROFILE_KEY);if(p&&['particulier','entreprise'].includes(p))$('profile').value=p}catch(e){}
+try{const p=localStorage.getItem(PROFILE_KEY);if(p&&['particulier','entreprise'].includes(p))$('profile').value=p;$('retentionDays').value=String(getRetentionDays())}catch(e){}
 setProfile();updateDashboard();renderIncident();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
