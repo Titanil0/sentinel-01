@@ -1,2 +1,39 @@
-# sentinel-01
-Copilote de cyberdéfense pour particuliers et entreprises.
+# SENTINEL-01 — Version 2.0
+
+Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
+
+## Contenu
+- `index.html` : application web mobile, sans dépendance externe.
+- `manifest.webmanifest` : configuration PWA.
+- `sw.js` : cache hors ligne des fichiers statiques.
+- `icon.svg` : icône.
+- `privacy.html` et `terms.html` : informations de transparence.
+
+## Fonctionnalités
+1. Analyse heuristique locale d’URL sans visiter la destination.
+2. Assistant de prévention hors ligne à réponses prédéfinies.
+3. Plans de réponse aux incidents selon six scénarios.
+4. Bibliothèque de conseils.
+5. Historique local, export CSV et suppression.
+6. Profil particulier / organisation.
+
+## Déploiement GitHub Pages
+1. Décompresser l’archive.
+2. Importer **tous les fichiers et dossiers** à la racine du dépôt `sentinel-01`.
+3. Dans Settings → Pages, sélectionner `Deploy from a branch`, branche `main`, dossier `/(root)`, puis Save.
+4. Attendre la publication et ouvrir l’URL Pages du dépôt.
+
+L’URL du site existant est normalement `https://titanil0.github.io/sentinel-01/`. Vérifier dans Settings → Pages que le déploiement est terminé.
+
+## Test après publication
+- Ouvrir Accueil, URL, Assistant, Incident, Historique et À propos.
+- Tester `https://example.com` : l’outil doit afficher un résultat heuristique, sans ouvrir le site.
+- Tester une URL avec `http://` : le signal HTTPS doit apparaître.
+- Vérifier l’export CSV et la suppression de l’historique.
+- Ajouter à l’écran d’accueil depuis le menu de partage de Safari.
+
+## Limites importantes
+Aucune réputation de domaine en temps réel, aucune connexion à un flux de menaces, aucune analyse de fichiers, aucun scan de l’appareil, aucune surveillance réseau, aucune authentification, aucun espace multi-utilisateur et aucune synchronisation cloud. Le profil organisation est un mode de conseils, pas une console d’administration.
+
+## Confidentialité
+L’historique est local au navigateur. Seul l’hôte, la date et le nombre de signaux sont conservés. Aucune URL complète n’est enregistrée par l’application.

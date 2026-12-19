@@ -1,12 +1,13 @@
 {
-  "name": "SENTINEL-01 — Copilote de cyberdéfense",
+  "name": "SENTINEL-01 — Cyber Defense Companion",
   "short_name": "SENTINEL-01",
-  "start_url": "./index.html",
+  "description": "Copilote de prévention cyber pour particuliers et petites équipes.",
+  "lang": "fr-FR",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071426",
-  "theme_color": "#071426",
-  "description": "Outil de prévention en cybersécurité pour particuliers et petites équipes.",
+  "background_color": "#061426",
+  "theme_color": "#071629",
   "icons": [
     {
       "src": "./icon.svg",
