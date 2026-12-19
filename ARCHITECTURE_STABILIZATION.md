@@ -46,3 +46,26 @@ Do not infer that a Pages project is healthy or that a URL is canonical solely f
 - Use a maintenance branch and pull request for fixes.
 - Merge only after automated checks pass.
 - After deployment, verify the canonical URL on mobile and desktop, then retain the previous known-good deployment for rollback.
+
+
+## Gateway API — capacités implémentées (branche de maintenance)
+
+- `GET /health` et `GET /v1/capabilities` : diagnostic public sans données sensibles.
+- `POST /v1/chat` et `POST /v1/nova/assist` : assistance via Cloudflare Workers AI.
+- `POST /v1/orchestrate` : exécution concurrente des agents spécialisés, puis synthèse superviseur ; les échecs partiels sont conservés dans la réponse.
+- `POST /v1/search` : recherche Web Brave avec titres, extraits et URL sources.
+
+### Secrets Cloudflare requis avant activation
+
+Configurer les secrets du Worker `sentinel-01-gateway` (ne jamais les committer) :
+- `GATEWAY_API_TOKEN` : jeton Bearer aléatoire long, exigé pour toutes les routes POST.
+- `BRAVE_SEARCH_API_KEY` : clé API Brave Search, nécessaire uniquement à `POST /v1/search`.
+
+Le navigateur doit recevoir l'URL HTTPS du Worker et le jeton Bearer via une configuration privée de session. Ne pas inscrire de jeton partagé dans le HTML public. Tant que les secrets ne sont pas configurés et que le Worker n'est pas publié sur l'environnement Preview, les routes POST ne sont pas opérationnelles.
+
+### Limites actuelles
+
+- Les agents utilisent tous Cloudflare Workers AI ; les fournisseurs externes ne sont pas encore connectés.
+- Le quota actuel est un compteur en mémoire par isolate, pas un quota global durable.
+- Les résultats Brave sont des liens externes non vérifiés ; la recherche ne prétend pas effectuer de validation factuelle.
+- La persistance des missions et l'historique multi-appareils ne sont pas encore implémentés.
