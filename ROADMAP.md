@@ -5,6 +5,13 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 2.8 — Navigation Internet directe [code livré, validation iPhone restante]
+- Les commandes « ouvre-moi une page » et « page internet » déclenchent une navigation vers le portail Cybermalveillance.
+- Navigation dans l’onglet courant pour éviter les bloqueurs de fenêtres surgissantes sur Safari iOS.
+- Tests CI dédiés à la détection d’intention et au routage.
+- Validation restante : confirmer l’ouverture réelle sur Safari iPhone et vérifier le retour arrière vers SENTINEL-01.
+
+
 ### 2.7 — NOVA, guide interactif et portail web [code livré, validation appareil restante]
 - Avatar animé accessible avec respect de la préférence de réduction des animations.
 - Assistant local avec actions rapides, réponses prédéfinies et raccourcis contextualisés.
