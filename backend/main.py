@@ -290,3 +290,22 @@ async def search(request: Request, q: str = Query(min_length=2, max_length=300))
         ],
         "source": "Brave Search API",
     }
+
+
+# URL inspection endpoint — target URLs are never fetched by this service.
+from url_analyzer import inspect_url
+
+
+class URLAnalysisRequest(BaseModel):
+    url: str = Field(min_length=3, max_length=2048)
+
+
+@app.post("/v1/url/analyze")
+async def analyze_url(body: URLAnalysisRequest, request: Request):
+    require_gateway_token(request)
+    rate_limit(request)
+    try:
+        result = inspect_url(body.url)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"analysis": result, "engine": "sentinel-heuristics", "reputation_checked": False}
