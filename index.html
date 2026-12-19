@@ -520,7 +520,36 @@ function assistantAnswer(q){
  return 'Réflexe général : vérifiez l’identité par un canal indépendant, évitez les liens inattendus, utilisez des mots de passe uniques, activez la MFA et installez les mises à jour. Je fonctionne localement avec des conseils prédéfinis ; je ne réalise ni diagnostic technique ni analyse de votre appareil.';
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function sendChat(){const input=$('question'),q=input.value.trim();if(!q)return;const s=q.toLowerCase();if(/ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet|ouvrir internet|va sur internet|ouvre internet/.test(s)){const key=/anssi/.test(s)?'anssi':/cnil/.test(s)?'cnil':/17.?cyber/.test(s)?'cyber17':/service.?public/.test(s)?'service':/pharos/.test(s)?'pharos':/cert.?fr/.test(s)?'certfr':/signal.?spam/.test(s)?'signalspam':/carte|perceval/.test(s)?'perceval':'cyber';window.location.assign(TRUSTED_RESOURCES[key].url);return}addBubble(q,'user');const answer=assistantAnswer(q);addBubble(answer,'bot');const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';renderNovaActions(topic);input.value='';}
+function addNovaAction(label,action){
+ const box=$('novaActions');const b=document.createElement('button');b.className='nova-link';b.type='button';b.textContent=label;b.addEventListener('click',action);box.append(b);
+}
+function routeNovaIntent(q){
+ const s=q.toLowerCase();
+ const urlMatch=q.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
+ if(urlMatch){
+  const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\./i,'https://www.');
+  show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;
+ }
+ if(/\b(recherche|cherche|trouve|chercher|google|sur le web|sur internet)\b/.test(s)&&!/(comment|pourquoi|explique).*(recherche|google)/.test(s)){
+  const query=q.replace(/^(nova[, ]*)?(recherche|cherche|trouve|chercher)\s*/i,'').replace(/\b(sur google|sur le web|sur internet)\b/ig,'').trim();
+  if(query.length>=2){addNovaAction('Rechercher sur Google ↗',()=>window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query)));addNovaAction('Rechercher sur DuckDuckGo ↗',()=>window.location.assign('https://duckduckgo.com/?q='+encodeURIComponent(query)));return true}
+ }
+ return false;
+}
+function sendChat(){
+ const input=$('question'),q=input.value.trim();if(!q)return;
+ const s=q.toLowerCase();
+ addBubble(q,'user');
+ const answer=assistantAnswer(q);addBubble(answer,'bot');
+ const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';
+ renderNovaActions(topic);
+ const routed=routeNovaIntent(q);
+ if(!routed&&/ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet|ouvrir internet|va sur internet|ouvre internet/.test(s)){
+  const key=/anssi/.test(s)?'anssi':/cnil/.test(s)?'cnil':/17.?cyber/.test(s)?'cyber17':/service.?public/.test(s)?'service':/pharos/.test(s)?'pharos':/cert.?fr/.test(s)?'certfr':/signal.?spam/.test(s)?'signalspam':/carte|perceval/.test(s)?'perceval':'cyber';
+  addNovaAction('Ouvrir '+TRUSTED_RESOURCES[key].name+' ↗',()=>openTrusted(key));
+ }
+ input.value='';
+}
 function resetChat(){ $('chatlog').replaceChildren();addBubble('Nouvelle conversation. Je suis NOVA. Choisissez un sujet ou posez votre question.','bot');$('question').value='';$('novaActions').hidden=true;$('novaActions').replaceChildren();}
 function quickAsk(q){$('question').value=q;sendChat()}
 function renderIncident(){const data=incidentData[$('incidentType').value];$('incidentPlan').replaceChildren();const h=document.createElement('h2');h.textContent=data.title;const p=document.createElement('p');p.className='muted';p.textContent=data.intro;$('incidentPlan').append(h,p);const box=$('incidentChecklist');box.replaceChildren();data.steps.forEach((s,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.id='incident-'+$('incidentType').value+'-'+i;const span=document.createElement('span');span.textContent=s;label.append(input,span);box.append(label)})}
