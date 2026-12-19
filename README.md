@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 3.0
+# SENTINEL-01 — Version 3.1
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -33,7 +33,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 
 ## Vérifications automatiques
 
-Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7 et navigation directe v2.8 et portail interactif v2.9 et Intelligence Studio v3.0. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
+Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7 et navigation directe v2.8, portail interactif v2.9 et Intelligence Studio v3.1. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
@@ -67,3 +67,11 @@ La feuille de route décrit les étapes 2.4 à 10.0, leurs dépendances et leurs
 Le nouvel onglet « IA Studio » permet de rédiger une mission, sélectionner six rôles spécialisés et générer un brief commun à copier dans les assistants. Il propose aussi des raccourcis de recherche vers Google, Bing, DuckDuckGo et Brave Search, ainsi que vers ChatGPT, Perplexity, Mistral Le Chat, Gemini, Claude et Copilot.
 
 **Limite importante :** les fournisseurs sont ouverts manuellement. Aucun modèle n’est appelé depuis SENTINEL, les réponses ne sont pas collectées ni comparées automatiquement et le moteur ne possède pas encore d’index Web propre. Une orchestration réelle nécessite un backend sécurisé, des contrats/API autorisés, des secrets côté serveur, une politique de confidentialité, des garde-fous et un budget d’usage.
+
+
+## Gateway multi-agents v3.1 (préversion)
+Le dossier `backend/` contient un service FastAPI conteneurisable. Il fournit une orchestration parallèle de rôles spécialisés via OpenAI ou Mistral, une recherche Web via Brave Search API, un endpoint de santé et un endpoint de capacités. L'onglet IA Studio peut se connecter à ce gateway, lancer les agents et afficher leurs résultats.
+
+Le gateway n'est pas encore déployé. Les clés API doivent être configurées uniquement dans le gestionnaire de secrets de l'hébergeur. La connexion utilise un jeton Bearer partagé pour ce prototype ; ce n'est pas un système complet de comptes. Le service nécessite HTTPS, une authentification individuelle, quotas robustes, surveillance, tests de sécurité et une politique de confidentialité avant toute ouverture publique. GitHub Pages n'héberge que le frontend statique.
+
+Voir [la documentation du backend](backend/README.md) et [l'exemple de configuration](backend/.env.example).
