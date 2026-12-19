@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v3-2-static" not in cache_match.group(1):
+if "sentinel-01-v3-3-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -119,7 +119,7 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.2 — SUPERVISION MULTI-IA" not in html:
+if "VERSION 3.3 — CINQ FOURNISSEURS IA" not in html:
     fail("version 3.1 label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
     if f'id="{required_id}"' not in html:
@@ -129,4 +129,12 @@ for required_function in ("function gatewayConfig()", "async function runRemoteM
         fail(f"gateway integration function missing: {required_function}")
 if "credentials:'omit'" not in html or "gatewaySessionToken" not in html:
     fail("gateway requests must omit browser credentials and use session-only token")
+for provider in ("openai", "mistral", "claude", "gemini", "perplexity"):
+    if ("value=" + chr(34) + provider + chr(34)) not in html:
+        fail(f"AI Studio provider selector missing {provider}")
+backend = (ROOT / "backend" / "main.py").read_text(encoding="utf-8")
+for provider_marker in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PERPLEXITY_API_KEY", "anthropic-version", "x-goog-api-key"):
+    if provider_marker not in backend:
+        fail(f"backend provider integration missing {provider_marker}")
+print("PASS: v3.3 multi-provider UI and server adapters present")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
