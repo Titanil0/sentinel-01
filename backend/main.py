@@ -186,7 +186,7 @@ async def orchestrate(body: OrchestrateRequest, request: Request):
             except httpx.HTTPError as exc:
                 results.append({"agent": "synth", "provider": selected_providers[0], "error": f"Échec du superviseur : {type(exc).__name__}."})
             except (KeyError, ValueError) as exc:
-                results.append({"agent": "synth", "provider": body.provider, "error": f"Échec du superviseur : {type(exc).__name__}."})
+                results.append({"agent": "synth", "provider": selected_providers[0], "error": f"Échec du superviseur : {type(exc).__name__}."})
 
     completed = sum(1 for result in results if "content" in result)
     return {
