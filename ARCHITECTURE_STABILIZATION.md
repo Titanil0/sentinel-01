@@ -73,3 +73,11 @@ Le navigateur doit recevoir l'URL HTTPS du Worker et le jeton Bearer via une con
 - NOVA utilise `/v1/nova/assist` avec une consigne généraliste (culture générale, sciences, rédaction, traduction, organisation et cybersécurité), avec adaptation de langue et de ton. Cette route ne prétend pas effectuer de recherche Web en direct.
 - L’interface NOVA propose une dictée via Web Speech API lorsqu’elle est prise en charge par le navigateur, et une lecture vocale via SpeechSynthesis. Sur iOS, la dictée du clavier reste une solution de repli si l’API de reconnaissance vocale n’est pas disponible.
 - Le chat connecté nécessite toujours une URL HTTPS de gateway et le jeton Bearer saisi en session. Sans configuration valide, NOVA annonce le mode local limité ; aucune clé n’est embarquée dans le HTML.
+
+## Environnement de démonstration isolé
+
+- Cloudflare Pages project: `sentinel-01-maintenance-preview`.
+- Preview hostname: `sentinel-01-maintenance-preview.pages.dev`.
+- Source branch: `maintenance/architecture-stabilization`.
+- Automatic production deployments are disabled; the public GitHub Pages site and production Worker remain unchanged.
+- The preview validates the static interface only. NOVA remote responses remain unavailable until the separate Worker preview is deployed with its required secret and configured in the app.
