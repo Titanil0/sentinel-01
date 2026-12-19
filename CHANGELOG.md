@@ -1,3 +1,12 @@
+# SENTINEL-01 — journal des versions
+
+## 3.4 — Recherche simplifiée et action intelligente
+- Le champ de vérification accepte désormais aussi bien un mot-clé ou une question qu'une URL complète.
+- Une saisie ordinaire (ex. « Google ») lance une recherche Google ; une URL reconnue reste dans le parcours d'analyse locale.
+- Le bouton « Continuer » et la touche Entrée suivent le même parcours, avec un retour visible avant la navigation.
+- L'analyse explicite conserve son bouton dédié afin de ne pas confondre recherche Web et contrôle de sécurité.
+- Le cache PWA est renouvelé et des contrôles CI vérifient le nouveau routage.
+
 # Journal des modifications — SENTINEL-01
 
 ## 3.3 — Cinq fournisseurs IA
