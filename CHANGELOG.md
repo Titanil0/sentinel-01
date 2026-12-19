@@ -1,5 +1,14 @@
 # Journal des modifications — SENTINEL-01
 
+## 3.0 — Intelligence Studio multi-agents
+- Nouveau poste de commandement avec brief de mission et six rôles spécialisés : recherche, architecture, sécurité, contradiction, produit et supervision.
+- Génération d’un brief structuré, consignes par agent et copie pour exécution dans les assistants choisis.
+- Recherche fédérée : raccourcis vers Google, Bing, DuckDuckGo et Brave Search.
+- Atelier multi-modèles : raccourcis vers ChatGPT, Perplexity, Mistral Le Chat, Gemini, Claude et Copilot.
+- Protocole de validation et architecture cible pour un véritable orchestrateur avec API gateway, connecteurs, index, contrôle des coûts et observabilité.
+- Transparence : pas d’API fournisseur ni d’orchestration automatique active dans cette version ; exécution externe manuelle, aucune clé API dans le navigateur.
+- Cache PWA et contrôles qualité CI mis à jour.
+
 ## 2.9 — Portail interactif de ressources NOVA
 - Remplacement de la liste statique par un répertoire interactif de ressources officielles : recherche textuelle et filtres par catégorie.
 - Ajout de ressources d’assistance, autorités cyber, protection des données, signalement et démarches publiques.
