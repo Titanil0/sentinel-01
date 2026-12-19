@@ -44,7 +44,7 @@ class UIParser(HTMLParser):
             self.buttons_without_type.append(a.get("id", a.get("data-page", "(sans identifiant)")))
         if tag == "button" and "data-page" in a:
             self.nav_targets.append(a["data-page"])
-        if tag in ("input", "select", "textarea") and a.get("type") != "hidden":
+        if tag in ("input", "select", "textarea") and a.get("type") != "hidden" and "hidden" not in a:
             self.inputs.append((tag, a.get("id"), a.get("aria-label"), a.get("aria-labelledby")))
         if tag == "label":
             self.labels.append(a.get("for"))
