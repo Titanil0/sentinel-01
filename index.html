@@ -231,7 +231,7 @@ textarea{min-height:112px}
  <p class="small">Cette interface appelle votre propre API SENTINEL. Le serveur doit être déployé en HTTPS et configuré avec les clés fournisseurs. Le jeton d'accès est conservé uniquement en mémoire pendant cette session, jamais dans le stockage local.</p>
  <label for="gatewayUrl">Adresse HTTPS du gateway</label><input id="gatewayUrl" type="url" inputmode="url" placeholder="https://api.votre-domaine.fr">
  <label for="gatewayToken">Jeton d'accès du gateway</label><input id="gatewayToken" type="password" autocomplete="off" placeholder="Jeton fourni par l'administrateur">
- <div class="notice"><b>Fournisseur actuellement pris en charge :</b> Cloudflare Workers AI, selon le modèle configuré côté Worker. Le choix dynamique entre OpenAI, Mistral, Claude, Gemini et Perplexity n’est pas implémenté ; ces services restent accessibles par leurs raccourcis externes.</div>
+ <div class="notice"><b>Capacité réelle :</b> NOVA utilise le modèle généraliste configuré sur Cloudflare Workers AI lorsque le gateway est connecté. Elle peut traiter de nombreux sujets (explications, rédaction, traduction, sciences, organisation, programmation et cybersécurité). Elle ne garantit pas une expertise parfaite dans tous les domaines. Les informations en direct (météo, actualités, cours, disponibilité) exigent un connecteur de recherche ou une API dédiée ; ils ne sont pas encore activés. Les fournisseurs OpenAI, Mistral, Claude, Gemini et Perplexity ne sont pas connectés à cette version.</div>
  <button class="full" id="runRemoteBtn">Exécuter les agents sélectionnés</button>
  <button class="secondary full" id="gatewayHealthBtn">Tester la connexion</button>
  <div id="gatewayStatus" class="result command-output" aria-live="polite">Gateway non configuré. Aucun appel réseau n'est effectué tant que vous ne lancez pas une action.</div>
@@ -564,7 +564,7 @@ function assistantAnswer(q){
  if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'Priorité sécurité : déconnectez prudemment l’appareil du réseau, ne branchez aucune sauvegarde et contactez votre support ou un spécialiste. Préservez les preuves.';
  if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via son application ou son numéro officiel. Faites opposition si nécessaire et ne communiquez aucun code.';
  if(/cliqu|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus et ne répondez pas. Si vous avez communiqué un mot de passe, changez-le depuis le service officiel sur un appareil sain et révoquez les sessions inconnues.';
- return 'Je ne suis pas connectée au moteur IA pour le moment. Configurez le gateway SENTINEL pour obtenir une réponse conversationnelle. Je peux toutefois vous aider avec les fonctions locales de prévention cyber.';
+ return 'Je ne peux pas répondre à cette question de façon fiable tant que le moteur IA n’est pas connecté. Les réponses locales de secours sont limitées à quelques conseils de cybersécurité ; elles ne remplacent pas NOVA généraliste.';
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function addNovaAction(label,action){
@@ -596,7 +596,7 @@ async function sendChat(){
   pending.textContent=data.reply||'Je n’ai pas reçu de réponse exploitable.';
   window.novaLastReply=pending.textContent;
  }catch(e){
-  pending.textContent=assistantAnswer(q)+'\\n\\nConnexion IA indisponible : '+e.message;
+  pending.textContent=assistantAnswer(q)+'\n\nConnexion IA indisponible : '+e.message;
   window.novaLastReply=pending.textContent;
   status.textContent='Mode local limité. Configurez l’adresse et le jeton du gateway dans Intelligence Studio pour activer NOVA.';
  }
