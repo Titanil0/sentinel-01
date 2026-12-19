@@ -99,8 +99,8 @@ for required_function in ("const TRUSTED_RESOURCES=", "function openTrusted(key)
         fail(f"NOVA interaction missing: {required_function}")
 if "\\nfunction assistantAnswer" in html or ";\\n if(/ouvrir" in html:
     fail("literal escaped newline found in NOVA JavaScript")
-if "window.location.assign(TRUSTED_RESOURCES[key].url)" not in html:
-    fail("trusted destination must navigate in current tab")
+if "function openTrusted(key)" not in html or "window.location.assign(item.url)" not in html:
+    fail("trusted destination must navigate in current tab through the approved resource registry")
 if "ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet" not in html:
     fail("NOVA natural-language open-page intent is missing")
 for required_id in ("resourceSearch", "resourceCategory", "resourceGrid"):
