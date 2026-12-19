@@ -146,7 +146,7 @@ function evaluateUrl(raw){
  if((host.match(/-/g)||[]).length>=3)flags.push('Le nom de domaine contient plusieurs tirets. Vérifiez qu’il ne cherche pas à imiter une marque.');
  const brands=['paypal','apple','microsoft','google','amazon','ameli','impots','laposte','banque'];
  const labels=host.split('.');
- for(const brand of brands){if(labels.slice(0,-1).includes(brand)&&!host.startsWith(brand+'.')){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
+ for(const brand of brands){if(labels.slice(0,-2).includes(brand)&&registrable!==brand){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
  const registrable=labels.length>=2?labels[labels.length-2]||host:host;
  for(const brand of brands){if(registrable!==brand && levenshtein(registrable,brand)===1 && registrable.length>=brand.length-1){flags.push('Le nom de domaine ressemble à "'+brand+'" sans être identique. Vérifiez la source par un canal officiel.');break}}
  return {host,flags};
