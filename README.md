@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 2.9
+# SENTINEL-01 — Version 3.0
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -10,7 +10,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 - `privacy.html` et `terms.html` : informations de transparence.
 
 ## Fonctionnalités
-- NOVA propose un portail de ressources interactif : recherche textuelle, filtres par catégorie et ouverture dans l’onglet courant de ressources officielles prédéfinies.\n- NOVA : avatar animé, assistant local à réponses guidées, actions rapides et portail d’accès volontaire à cinq ressources officielles françaises.\n- Commande « ouvre-moi une page internet » : navigation directe vers Cybermalveillance.gouv.fr dans l’onglet courant ; choix de cette stratégie pour éviter les fenêtres surgissantes bloquées sur Safari iOS.
+- Intelligence Studio : brief multi-agents à six rôles, génération de consignes, copie du plan, raccourcis vers quatre moteurs de recherche et six assistants IA. Cette version ne connecte pas encore les API et ne fusionne pas automatiquement les réponses.\n- NOVA propose un portail de ressources interactif : recherche textuelle, filtres par catégorie et ouverture dans l’onglet courant de ressources officielles prédéfinies.\n- NOVA : avatar animé, assistant local à réponses guidées, actions rapides et portail d’accès volontaire à cinq ressources officielles françaises.\n- Commande « ouvre-moi une page internet » : navigation directe vers Cybermalveillance.gouv.fr dans l’onglet courant ; choix de cette stratégie pour éviter les fenêtres surgissantes bloquées sur Safari iOS.
 - Ouverture de sites externes limitée à une liste d’URL de confiance et déclenchée uniquement par un clic explicite ; aucun lien suspect fourni par l’utilisateur n’est ouvert automatiquement.
 - Espace de pilotage : architecture fonctionnelle, inventaire local de 50 équipements maximum, checklist déclarative de prévention, registre local de 30 événements et export JSON.
 - Interface enrichie avec métriques de suivi et navigation à sept entrées.
@@ -33,7 +33,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 
 ## Vérifications automatiques
 
-Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7 et navigation directe v2.8 et portail interactif v2.9. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
+Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7 et navigation directe v2.8 et portail interactif v2.9 et Intelligence Studio v3.0. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
@@ -61,3 +61,9 @@ L’historique est local au navigateur. Seul l’hôte, la date et le nombre de 
 
 ## Programme jusqu'à la version 10.0
 La feuille de route décrit les étapes 2.4 à 10.0, leurs dépendances et leurs critères de sortie. Les versions nécessitant un serveur, des fournisseurs externes, des tests iOS ou une validation Apple ne sont pas présentées comme déjà livrées. Voir [ROADMAP.md](./ROADMAP.md).
+
+
+## Intelligence Studio v3.0
+Le nouvel onglet « IA Studio » permet de rédiger une mission, sélectionner six rôles spécialisés et générer un brief commun à copier dans les assistants. Il propose aussi des raccourcis de recherche vers Google, Bing, DuckDuckGo et Brave Search, ainsi que vers ChatGPT, Perplexity, Mistral Le Chat, Gemini, Claude et Copilot.
+
+**Limite importante :** les fournisseurs sont ouverts manuellement. Aucun modèle n’est appelé depuis SENTINEL, les réponses ne sont pas collectées ni comparées automatiquement et le moteur ne possède pas encore d’index Web propre. Une orchestration réelle nécessite un backend sécurisé, des contrats/API autorisés, des secrets côté serveur, une politique de confidentialité, des garde-fous et un budget d’usage.
