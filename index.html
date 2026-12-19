@@ -219,7 +219,7 @@ textarea{min-height:112px}
  <div class="agent-card"><label><input type="checkbox" data-agent="product"><span>🎨 Designer produit</span></label><small>Expérience, accessibilité et parcours utilisateur.</small></div>
  <div class="agent-card"><label><input type="checkbox" data-agent="synth" checked><span>🧠 Superviseur / synthèse</span></label><small>Confronte les conclusions et prépare une décision.</small></div></div>
  <button class="full" id="buildMissionBtn">Construire le plan multi-agents</button><div id="missionOutput" class="result command-output" aria-live="polite">Le plan de mission apparaîtra ici. Cette étape prépare les consignes ; elle ne lance pas encore plusieurs modèles automatiquement.</div><button class="secondary full" id="copyMissionBtn" type="button">Copier le brief pour les agents</button></div>
- <div class="card"><div class="eyebrow">02 · RECHERCHE FÉDÉRÉE</div><h2>Interroger plusieurs moteurs</h2><label for="federatedQuery">Votre recherche</label><input id="federatedQuery" type="search" maxlength="1000" placeholder="Sujet à rechercher sur le Web…"><p class="small">Chaque bouton transmet votre requête au service sélectionné. Les résultats restent sur son site : SENTINEL ne les agrège pas encore automatiquement.</p><button class="full" id="gatewaySearchBtn">Rechercher avec Brave via le gateway</button><div id="gatewaySearchResults" class="result" aria-live="polite">Les résultats de recherche connectés apparaîtront ici après configuration du gateway.</div><div class="engine-row"><button class="secondary" data-engine="google">Google ↗</button><button class="secondary" data-engine="bing">Bing ↗</button><button class="secondary" data-engine="ddg">DuckDuckGo ↗</button><button class="secondary" data-engine="brave">Brave Search ↗</button></div></div>
+ <div class="card"><div class="eyebrow">02 · RECHERCHE FÉDÉRÉE</div><h2>Interroger plusieurs moteurs</h2><label for="federatedQuery">Votre recherche</label><input id="federatedQuery" type="search" maxlength="1000" placeholder="Sujet à rechercher sur le Web…"><p class="small">Chaque bouton transmet votre requête au service sélectionné. Les résultats restent sur son site : SENTINEL ne les agrège pas encore automatiquement.</p><button class="full" id="gatewaySearchBtn">Ouvrir Brave Search</button><div id="gatewaySearchResults" class="result" aria-live="polite">Les résultats de recherche connectés apparaîtront ici après configuration du gateway.</div><div class="engine-row"><button class="secondary" data-engine="google">Google ↗</button><button class="secondary" data-engine="bing">Bing ↗</button><button class="secondary" data-engine="ddg">DuckDuckGo ↗</button><button class="secondary" data-engine="brave">Brave Search ↗</button></div></div>
  <div class="card"><div class="eyebrow">03 · IA EXTERNES</div><h2>Atelier multi-modèles</h2><p class="small">Lancez la même mission dans différents assistants. Les connexions API ne sont pas encore configurées ; ces raccourcis ouvrent les services officiels.</p><div class="provider-grid">
  <div class="provider-card"><b>OpenAI · ChatGPT</b><small>Raisonnement, rédaction et analyse.</small><button class="secondary" data-provider="chatgpt">Ouvrir ChatGPT ↗</button></div>
  <div class="provider-card"><b>Perplexity</b><small>Recherche Web et réponses avec sources.</small><button class="secondary" data-provider="perplexity">Ouvrir Perplexity ↗</button></div>
@@ -396,18 +396,12 @@ async function runRemoteMission(){
 }
 
 async function searchViaGateway(){
- const box=$('gatewaySearchResults');let base;
- try{base=gatewayConfig()}catch(e){box.textContent=e.message;return}
- const q=$('federatedQuery').value.trim();if(q.length<2){box.textContent='Saisissez au moins deux caractères.';return}
- box.textContent='Recherche en cours…';
- try{
-  const r=await fetch(base+'/v1/search?q='+encodeURIComponent(q),{headers:{Authorization:'Bearer '+gatewaySessionToken,Accept:'application/json'},credentials:'omit',cache:'no-store'});
-  const data=await r.json();if(!r.ok)throw new Error(data.error||data.detail||('HTTP '+r.status));
-  box.replaceChildren();const heading=document.createElement('p');heading.textContent='Résultats pour : '+data.query;box.append(heading);
-  if(!data.results.length){const empty=document.createElement('p');empty.textContent='Aucun résultat retourné.';box.append(empty)}
-  data.results.forEach(item=>{const article=document.createElement('article');article.className='item';const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title||item.url;const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'';article.append(a,desc);box.append(article)});
-  const note=document.createElement('p');note.className='small';note.textContent='Source : '+data.source+'. Vérifiez les pages originales avant de prendre une décision.';box.append(note);
- }catch(e){box.textContent='Recherche impossible : '+e.message}
+ const q=$('federatedQuery').value.trim();
+ const target=SEARCH_ENDPOINTS.brave+(q?encodeURIComponent(q):'');
+ $('gatewaySearchResults').textContent=q
+  ?'La recherche fédérée par gateway n’est pas encore disponible. Ouverture de Brave Search dans un nouvel onglet.'
+  :'Ouverture de la page Brave Search.';
+ window.open(target,'_blank','noopener,noreferrer');
 }
 
 function show(id){
