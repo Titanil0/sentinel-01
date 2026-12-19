@@ -1,0 +1,33 @@
+name: Deploy SENTINEL-01 Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branche SENTINEL-01 à déployer"
+        required: true
+        default: "ui/stabilisation-v3-7"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinel-01-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SENTINEL-01
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config cloudflare/wrangler.toml
