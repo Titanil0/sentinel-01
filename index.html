@@ -174,7 +174,7 @@ textarea{min-height:112px}
  <button class="secondary" onclick="quickAsk('Je veux sécuriser mon téléphone')">📱 Sécuriser mon appareil</button>
  <button class="secondary" onclick="quickAsk('Je veux parler à un humain')">🧑‍💻 Contacter un spécialiste</button>
  </div>
- <label for="question">Votre message à NOVA</label><textarea id="question" rows="3" placeholder="Écrivez votre question…"></textarea><button class="full" id="sendBtn">Envoyer à NOVA</button>
+ <label for="question">Votre message à NOVA</label><textarea id="question" rows="3" placeholder="Posez une question sur n’importe quel sujet…"></textarea><div class="actions"><button class="secondary" id="micBtn" type="button" aria-label="Dicter un message">🎙️ Dicter</button><button class="secondary" id="speakBtn" type="button">🔊 Lire la dernière réponse</button></div><p class="small" id="voiceStatus" aria-live="polite">Dictée et lecture vocale selon les capacités de votre navigateur.</p><button class="full" id="sendBtn">Envoyer à NOVA</button>
  <div id="novaActions" class="result" hidden></div>
  </div>
  <div class="card"><div class="eyebrow">PORTAIL DE CONFIANCE · NAVIGATEUR GUIDÉ</div><h2>Explorer les ressources officielles</h2><p class="small">Recherchez un organisme ou un sujet. Les destinations sont prédéfinies et vérifiées dans le code ; SENTINEL n’ouvre jamais une adresse copiée depuis un message suspect.</p>
@@ -183,7 +183,7 @@ textarea{min-height:112px}
  <div class="nova-status" id="novaStatus" aria-live="polite">Choisissez une ressource pour ouvrir le site officiel dans cet onglet.</div>
  <div class="resource-note">Sécurité : l’application n’envoie pas votre recherche à ces organismes. Vérifiez les informations demandées par le site avant de transmettre des données.</div>
  </div>
- <p class="small">NOVA est un personnage d’interface et un assistant à règles prédéfinies, pas une IA conversationnelle connectée. Aucune conversation n’est envoyée à un serveur.</p>
+ <p class="small">NOVA peut utiliser le moteur IA SENTINEL lorsqu’un gateway sécurisé est configuré. Sans connexion, elle indique clairement que ses réponses sont limitées. Les conversations ne sont pas conservées sur un serveur par cette interface.</p>
 </section>
 
 <section id="incident" class="view">
@@ -566,46 +566,55 @@ function renderNovaActions(topic){
 
 function assistantAnswer(q){
  const s=q.toLowerCase();
- if(/humain|spécialiste|expert|conseiller|assistance/.test(s))return 'Je ne peux pas mettre en relation avec un conseiller depuis cette édition. Vous pouvez ouvrir le portail officiel 17Cyber ou Cybermalveillance pour être orienté vers une assistance adaptée.';
- if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';
- if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
- if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via le numéro officiel figurant sur votre carte ou son site. Faites opposition si nécessaire, ne validez aucune notification inattendue et conservez les références des opérations. N’utilisez pas un numéro fourni dans le message suspect.';
- if(/cliqu|ouvert|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus sur le lien et ne répondez pas. Si vous avez seulement ouvert la page sans rien saisir ni télécharger, fermez-la et restez vigilant. Si vous avez saisi un mot de passe, changez-le depuis le service officiel sur un appareil sain, révoquez les sessions inconnues et activez la MFA. Si des données bancaires ont été communiquées, contactez votre banque.';
- if(/mot de passe|password|identifiant|compte|connexion/.test(s))return 'Changez le mot de passe depuis le site ou l’application officielle, sur un appareil sain. Changez aussi tout mot de passe réutilisé, déconnectez les sessions inconnues, vérifiez les moyens de récupération et activez l’authentification multifacteur. Ne partagez aucun code temporaire.';
- if(/perdu|volé|vol|téléphone|iphone|ordinateur/.test(s))return 'Utilisez les fonctions officielles de localisation, verrouillage ou effacement à distance. Contactez votre opérateur si la SIM est concernée, révoquez les sessions depuis un autre appareil sûr et prévenez votre organisation si l’équipement est professionnel.';
- if(/sauvegarde|backup/.test(s))return 'Conservez plusieurs sauvegardes, dont au moins une copie séparée ou hors ligne. Activez les protections des comptes de sauvegarde et testez régulièrement la restauration. En cas de rançongiciel suspecté, ne connectez pas vos sauvegardes à l’appareil touché.';
- return 'Réflexe général : vérifiez l’identité par un canal indépendant, évitez les liens inattendus, utilisez des mots de passe uniques, activez la MFA et installez les mises à jour. Je fonctionne localement avec des conseils prédéfinis ; je ne réalise ni diagnostic technique ni analyse de votre appareil.';
+ if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'Priorité sécurité : déconnectez prudemment l’appareil du réseau, ne branchez aucune sauvegarde et contactez votre support ou un spécialiste. Préservez les preuves.';
+ if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via son application ou son numéro officiel. Faites opposition si nécessaire et ne communiquez aucun code.';
+ if(/cliqu|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus et ne répondez pas. Si vous avez communiqué un mot de passe, changez-le depuis le service officiel sur un appareil sain et révoquez les sessions inconnues.';
+ return 'Je ne suis pas connectée au moteur IA pour le moment. Configurez le gateway SENTINEL pour obtenir une réponse conversationnelle. Je peux toutefois vous aider avec les fonctions locales de prévention cyber.';
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function addNovaAction(label,action){
  const box=$('novaActions');const b=document.createElement('button');b.className='nova-link';b.type='button';b.textContent=label;b.addEventListener('click',action);box.append(b);
 }
 function routeNovaIntent(q){
- const s=q.toLowerCase();
- const urlMatch=q.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
- if(urlMatch){
-  const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\./i,'https://www.');
-  show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;
- }
- if(/\b(recherche|cherche|trouve|chercher|google|sur le web|sur internet)\b/.test(s)&&!/(comment|pourquoi|explique).*(recherche|google)/.test(s)){
-  const query=q.replace(/^(nova[, ]*)?(recherche|cherche|trouve|chercher)\s*/i,'').replace(/\b(sur google|sur le web|sur internet)\b/ig,'').trim();
-  if(query.length>=2){addNovaAction('Rechercher sur Google ↗',()=>window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query)));addNovaAction('Rechercher sur DuckDuckGo ↗',()=>window.location.assign('https://duckduckgo.com/?q='+encodeURIComponent(query)));return true}
+ const s=q.trim().toLowerCase();
+ if(/^(nova[, ]*)?google[.! ]*$/.test(s)){addNovaAction('Ouvrir Google ↗',()=>window.location.assign('https://www.google.com/'));return true;}
+ const urlMatch=q.match(/https?:\\/\\/[^\\s]+|www\\.[^\\s]+/i);
+ if(urlMatch){const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\\./i,'https://www.');show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;}
+ if(/\\b(recherche|cherche|trouve|chercher|sur le web|sur internet)\\b/.test(s)){
+  const query=q.replace(/^(nova[, ]*)?(recherche|cherche|trouve|chercher)\\s*/i,'').replace(/\\b(sur google|sur le web|sur internet)\\b/ig,'').trim();
+  if(query.length>=2){addNovaAction('Rechercher sur Google ↗',()=>window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query)));return true;}
  }
  return false;
 }
-function sendChat(){
+async function sendChat(){
  const input=$('question'),q=input.value.trim();if(!q)return;
- const s=q.toLowerCase();
- addBubble(q,'user');
- const answer=assistantAnswer(q);addBubble(answer,'bot');
+ const s=q.toLowerCase();addBubble(q,'user');input.value='';
  const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';
- renderNovaActions(topic);
- const routed=routeNovaIntent(q);
- if(!routed&&/ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet|ouvrir internet|va sur internet|ouvre internet/.test(s)){
-  const key=/anssi/.test(s)?'anssi':/cnil/.test(s)?'cnil':/17.?cyber/.test(s)?'cyber17':/service.?public/.test(s)?'service':/pharos/.test(s)?'pharos':/cert.?fr/.test(s)?'certfr':/signal.?spam/.test(s)?'signalspam':/carte|perceval/.test(s)?'perceval':'cyber';
-  addNovaAction('Ouvrir '+TRUSTED_RESOURCES[key].name+' ↗',()=>openTrusted(key));
+ $('novaActions').replaceChildren();$('novaActions').hidden=false;
+ if(routeNovaIntent(q)){renderNovaActions(topic);return;}
+ const status=$('voiceStatus');const send=$('sendBtn');send.disabled=true;
+ const pending=document.createElement('div');pending.className='bubble bot';pending.textContent='NOVA réfléchit…';$('chatlog').append(pending);
+ try{
+  const base=gatewayConfig();
+  const response=await fetch(base+'/v1/nova/assist',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({message:q})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||('HTTP '+response.status));
+  pending.textContent=data.reply||'Je n’ai pas reçu de réponse exploitable.';
+  window.novaLastReply=pending.textContent;
+ }catch(e){
+  pending.textContent=assistantAnswer(q)+'\\n\\nConnexion IA indisponible : '+e.message;
+  window.novaLastReply=pending.textContent;
+  status.textContent='Mode local limité. Configurez l’adresse et le jeton du gateway dans Intelligence Studio pour activer NOVA.';
  }
- input.value='';
+ renderNovaActions(topic);
+ pending.scrollIntoView({behavior:'smooth',block:'nearest'});
+ send.disabled=false;
+}
+function setupNovaVoice(){
+ const mic=$('micBtn'),status=$('voiceStatus');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){mic.disabled=true;mic.textContent='🎙️ Dictée indisponible';status.textContent='La dictée vocale n’est pas prise en charge par ce navigateur. Vous pouvez utiliser la dictée du clavier iPhone.';}
+ else mic.addEventListener('click',()=>{const recognition=new SpeechRecognition();recognition.lang='fr-FR';recognition.interimResults=false;recognition.maxAlternatives=1;mic.disabled=true;status.textContent='Écoute en cours…';recognition.onresult=e=>{$('question').value=e.results[0][0].transcript;status.textContent='Dictée terminée. Relisez puis envoyez votre message.'};recognition.onerror=e=>{status.textContent='Dictée indisponible : '+e.error};recognition.onend=()=>{mic.disabled=false};recognition.start();});
+ $('speakBtn').addEventListener('click',()=>{if(!window.novaLastReply){status.textContent='Aucune réponse à lire.';return;}if(!('speechSynthesis' in window)){status.textContent='Lecture vocale non prise en charge.';return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(window.novaLastReply);utterance.lang='fr-FR';speechSynthesis.speak(utterance);});
 }
 function resetChat(){ $('chatlog').replaceChildren();addBubble('Nouvelle conversation. Je suis NOVA. Choisissez un sujet ou posez votre question.','bot');$('question').value='';$('novaActions').hidden=true;$('novaActions').replaceChildren();}
 function quickAsk(q){$('question').value=q;sendChat()}
@@ -629,7 +638,7 @@ $('smartActionBtn').addEventListener('click',smartUrlAction);$('url').addEventLi
 $('copyReportBtn').addEventListener('click',()=>{if(lastReport&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(()=>alert('Résumé copié.')).catch(()=>alert('Copie impossible sur ce navigateur.'))}else if(lastReport){alert('La copie n’est pas disponible dans ce navigateur.')}});
 $('runTestsBtn').addEventListener('click',runSelfTests);
 
-$('sendBtn').addEventListener('click',sendChat);
+$('sendBtn').addEventListener('click',sendChat);setupNovaVoice();
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 $('incidentType').addEventListener('change',renderIncident);
 $('resetIncident').addEventListener('click',()=>document.querySelectorAll('#incidentChecklist input').forEach(x=>x.checked=false));
