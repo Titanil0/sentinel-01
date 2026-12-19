@@ -139,7 +139,7 @@ if "gatewayProvider" in html or "searchViaGateway" in html or "gatewaySearchBtn"
     fail("inactive gateway provider/search controls must be removed")
 if "credentials:'omit'" not in html or "gatewaySessionToken" not in html:
     fail("gateway requests must omit browser credentials and use session-only token")
-if "Fournisseur actuellement pris en charge :</b> Cloudflare Workers AI" not in html:
+if "Fournisseur actuellement pris en charge : Cloudflare Workers AI" not in html:
     fail("AI Studio must accurately identify its active provider")
 print("PASS: v3.8 gateway UI, session token, request timeouts and provider disclosure")
 for marker in ('id="settingsProfile"', 'id="settingsProfileStatus"', 'Historique et conservation', 'Limites fonctionnelles', 'Version et état technique'):
