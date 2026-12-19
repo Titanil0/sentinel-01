@@ -52,6 +52,15 @@ if not p.nav_targets:
 missing = sorted(set(p.nav_targets) - p.view_ids)
 if missing:
     fail("cibles de navigation sans section .view correspondante: " + ", ".join(missing))
+if len(p.nav_targets) != 8:
+    fail(f"la navigation principale doit contenir 8 entrées, trouvé {len(p.nav_targets)}")
+if len(p.view_ids) != 9:
+    fail(f"l'application doit contenir 9 vues, trouvé {len(p.view_ids)}")
+for marker in ("VERSION 3.9 — NOVA CONTEXTUELLE", "VERSION 3.9 ·", "Fonctions de la version 3.9"):
+    if marker not in HTML:
+        fail("libellé de version 3.9 absent ou incohérent: " + marker)
+if "version 2.4" in HTML or "VERSION 3.6" in HTML:
+    fail("ancien libellé de version encore présent dans l'interface")
 if not ('lang="fr"' in HTML or "lang='fr'" in HTML):
     fail("langue principale française absente")
 if 'name="viewport"' not in HTML:
