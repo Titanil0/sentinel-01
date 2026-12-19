@@ -108,26 +108,40 @@ async def call_provider(client: httpx.AsyncClient, provider: str, task: str, age
     system = (
         "Tu es un agent spécialisé de SENTINEL-01. "
         + AGENTS[agent_id]
-        + " Réponds en français. Distingue clairement faits, hypothèses, recommandations et inconnues. "
-        "N'affirme pas avoir consulté Internet si aucune source ne t'est fournie. "
-        "N'invente ni citations, ni tests, ni capacités."
+        + " Réponds en français. Distingue faits, hypothèses, recommandations et inconnues. "
+        "N'affirme pas avoir consulté Internet si aucune source ne t'est fournie. N'invente ni citations ni tests."
     )
-    response = await client.post(
-        f"{base}/chat/completions",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "model": model,
-            "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": task},
-            ],
-        },
-        timeout=httpx.Timeout(45.0, connect=10.0),
-    )
-    response.raise_for_status()
-    payload = response.json()
-    content = payload["choices"][0]["message"]["content"]
+    timeout = httpx.Timeout(45.0, connect=10.0)
+    if provider == "claude":
+        response = await client.post(
+            f"{base}/messages",
+            headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "Content-Type": "application/json"},
+            json={"model": model, "max_tokens": 1800, "system": system, "messages": [{"role": "user", "content": task}]},
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        blocks = response.json().get("content", [])
+        content = "\\n".join(block.get("text", "") for block in blocks if block.get("type") == "text")
+    elif provider == "gemini":
+        response = await client.post(
+            f"{base}/models/{model}:generateContent",
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            json={"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": task}]}], "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1800}},
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        candidates = response.json().get("candidates", [])
+        parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+        content = "\\n".join(part.get("text", "") for part in parts if part.get("text"))
+    else:
+        response = await client.post(
+            f"{base}/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={"model": model, "temperature": 0.2, "messages": [{"role": "system", "content": system}, {"role": "user", "content": task}]},
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        content = response.json()["choices"][0]["message"]["content"]
     if not isinstance(content, str) or not content.strip():
         raise ValueError("Réponse vide ou format non pris en charge.")
     return {"agent": agent_id, "provider": provider, "model": model, "content": content.strip()}
