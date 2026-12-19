@@ -5,6 +5,13 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 3.2 — Supervision multi-fournisseurs [backend prototype livré, validation/déploiement restants]
+- Répartition des agents entre OpenAI et Mistral, exécution parallèle et synthèse du Superviseur à partir des analyses terminées.
+- Découverte des fournisseurs configurés et recherche Brave depuis l'interface connectée.
+- Tests automatisés de répartition et de synthèse.
+- Limites restantes : déployer le gateway, configurer les secrets, renforcer l'authentification individuelle et les quotas, auditer, évaluer la qualité et tester les parcours réels.
+
+
 ### 3.1 — Gateway multi-agents [backend prototype livré, déploiement et durcissement restants]
 - API FastAPI conteneurisable, orchestration parallèle de six rôles via OpenAI/Mistral, recherche Brave.
 - Authentification Bearer partagée, CORS par origine, limite de débit mémoire et interface frontend connectable.
