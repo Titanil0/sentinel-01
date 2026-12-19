@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v2-4-static" not in cache_match.group(1):
+if "sentinel-01-v2-5-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -80,4 +80,11 @@ if test_count < 16:
 print(f"PASS: {len(parser.scripts)} inline script block(s) parse successfully")
 print(f"PASS: manifest JSON valid; {test_count} local self-test cases present")
 print("PASS: required static files and service worker cache marker present")
+for required_id in ("workspace", "assetName", "assetList", "baselineList", "exportWorkspaceBtn"):
+    if f'id="{required_id}"' not in html:
+        fail(f"workspace interface element missing: {required_id}")
+for required_function in ("function readAssets()", "function renderBaseline()", "function exportWorkspace()"):
+    if required_function not in html:
+        fail(f"workspace function missing: {required_function}")
+print("PASS: v2.5 workspace, asset inventory, baseline checklist and export hooks present")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
