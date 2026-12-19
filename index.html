@@ -351,8 +351,16 @@ function copyMission(){
  else{out.textContent+='\n\nSélectionnez le texte ci-dessus pour le copier.'}
 }
 function launchSearchEngine(engine){
- const q=$('federatedQuery').value.trim();if(!q){$('federatedQuery').focus();return}
- const base=SEARCH_ENDPOINTS[engine];if(base)window.open(base+encodeURIComponent(q),'_blank','noopener,noreferrer')
+ const base=SEARCH_ENDPOINTS[engine];
+ if(!base)return;
+ const q=$('federatedQuery').value.trim();
+ const target=q?base+encodeURIComponent(q):base;
+ const opened=window.open(target,'_blank','noopener,noreferrer');
+ if(!opened){
+  $('gatewaySearchResults').textContent='Ouverture bloquée par le navigateur. Autorisez les fenêtres contextuelles pour ce site ou touchez le lien direct : '+target;
+  const link=document.createElement('a');link.href=target;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir '+engine+' ↗';
+  $('gatewaySearchResults').append(document.createTextNode(' '),link);
+ }
 }
 function launchProvider(provider){
  const base=AI_ENDPOINTS[provider];if(!base)return;
@@ -371,7 +379,7 @@ function gatewayConfig(){
 }
 async function gatewayHealth(){
  const status=$('gatewayStatus');status.textContent='Vérification du gateway…';
- try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const caps=await fetch(base+'/v1/capabilities',{credentials:'omit',cache:'no-store'}).then(x=>x.json());status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Fournisseurs configurés : '+(caps.providers.join(', ')||'aucun')+'. Recherche : '+(caps.search.join(', ')||'aucune')+'.'}
+ try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const capsResponse=await fetch(base+'/v1/capabilities',{credentials:'omit',cache:'no-store'});if(!capsResponse.ok)throw new Error('Capacités HTTP '+capsResponse.status);const caps=await capsResponse.json();const providers=Array.isArray(caps.providers)?caps.providers.join(', '):'non renseignés';const features=Array.isArray(caps.features)?caps.features.join(', '):'non renseignées';status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Fournisseurs : '+providers+'. Fonctions annoncées : '+features+'.';}
  catch(e){status.textContent='Connexion impossible : '+e.message}
 }
 async function runRemoteMission(){
@@ -383,7 +391,7 @@ async function runRemoteMission(){
  status.textContent='Exécution des agents en parallèle…';$('runRemoteBtn').disabled=true;
  try{
   const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,providers,provider:providers[0]})});
-  const data=await response.json();if(!response.ok)throw new Error(data.detail||('HTTP '+response.status));
+  const data=await response.json();if(!response.ok)throw new Error(data.error||data.detail||('HTTP '+response.status));
   const lines=['Résultats : '+data.completed+'/'+data.requested+' agent(s) terminé(s).',''];
   data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');if(item.citations&&item.citations.length)lines.push('Sources Perplexity : '+item.citations.join(' | '));lines.push('')});
   lines.push(data.supervision.message);status.textContent=lines.join('\n');
@@ -398,7 +406,7 @@ async function searchViaGateway(){
  box.textContent='Recherche en cours…';
  try{
   const r=await fetch(base+'/v1/search?q='+encodeURIComponent(q),{headers:{Authorization:'Bearer '+gatewaySessionToken,Accept:'application/json'},credentials:'omit',cache:'no-store'});
-  const data=await r.json();if(!r.ok)throw new Error(data.detail||('HTTP '+r.status));
+  const data=await r.json();if(!r.ok)throw new Error(data.error||data.detail||('HTTP '+r.status));
   box.replaceChildren();const heading=document.createElement('p');heading.textContent='Résultats pour : '+data.query;box.append(heading);
   if(!data.results.length){const empty=document.createElement('p');empty.textContent='Aucun résultat retourné.';box.append(empty)}
   data.results.forEach(item=>{const article=document.createElement('article');article.className='item';const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title||item.url;const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'';article.append(a,desc);box.append(article)});
