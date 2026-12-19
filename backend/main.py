@@ -1,0 +1,195 @@
+"""SENTINEL-01 multi-agent API gateway prototype.
+Secrets stay server-side. This service is not deployed by GitHub Pages.
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import time
+from collections import defaultdict, deque
+from typing import Literal
+
+import httpx
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+APP_VERSION = "0.1.0"
+MAX_TASK_CHARS = 6000
+MAX_AGENTS = 6
+RATE_LIMIT = 12
+RATE_WINDOW_SECONDS = 60
+
+AGENTS = {
+    "research": "Analyste recherche : distingue faits, hypothèses et inconnues. Priorise les sources primaires, dates et références vérifiables. N'invente jamais de source.",
+    "architect": "Architecte système : propose composants, flux, interfaces, modes de panne, évolutivité, coûts et compromis.",
+    "security": "Expert sécurité : analyse menaces, confidentialité, abus, contrôles, protection des secrets et risques opérationnels.",
+    "critic": "Contradicteur : cherche erreurs, hypothèses cachées, preuves insuffisantes, biais et scénarios alternatifs.",
+    "product": "Designer produit : analyse parcours, clarté, accessibilité, ergonomie mobile et critères d'acceptation.",
+    "synth": "Superviseur : compare les analyses, expose les désaccords, sépare faits et recommandations, indique incertitudes et prochaines vérifications.",
+}
+
+PROVIDERS = {
+    "openai": {
+        "key_env": "OPENAI_API_KEY",
+        "model_env": "OPENAI_MODEL",
+        "base_env": "OPENAI_BASE_URL",
+        "default_model": "gpt-4.1-mini",
+        "default_base": "https://api.openai.com/v1",
+    },
+    "mistral": {
+        "key_env": "MISTRAL_API_KEY",
+        "model_env": "MISTRAL_MODEL",
+        "base_env": "MISTRAL_BASE_URL",
+        "default_model": "mistral-small-latest",
+        "default_base": "https://api.mistral.ai/v1",
+    },
+}
+
+app = FastAPI(title="SENTINEL-01 Intelligence Gateway", version=APP_VERSION)
+origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+)
+
+_hits: dict[str, deque[float]] = defaultdict(deque)
+
+
+class OrchestrateRequest(BaseModel):
+    task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
+    agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
+    provider: Literal["openai", "mistral"] = "openai"
+
+
+def rate_limit(request: Request) -> None:
+    key = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    hits = _hits[key]
+    while hits and now - hits[0] > RATE_WINDOW_SECONDS:
+        hits.popleft()
+    if len(hits) >= RATE_LIMIT:
+        raise HTTPException(status_code=429, detail="Limite temporaire atteinte. Réessayez dans une minute.")
+    hits.append(now)
+
+
+def provider_config(name: str) -> tuple[str, str, str]:
+    cfg = PROVIDERS[name]
+    api_key = os.getenv(cfg["key_env"], "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail=f"Le connecteur {name} n'est pas configuré côté serveur.")
+    model = os.getenv(cfg["model_env"], cfg["default_model"]).strip()
+    base = os.getenv(cfg["base_env"], cfg["default_base"]).rstrip("/")
+    return api_key, model, base
+
+
+async def call_provider(client: httpx.AsyncClient, provider: str, task: str, agent_id: str) -> dict:
+    api_key, model, base = provider_config(provider)
+    system = (
+        "Tu es un agent spécialisé de SENTINEL-01. "
+        + AGENTS[agent_id]
+        + " Réponds en français. Distingue clairement faits, hypothèses, recommandations et inconnues. "
+        "N'affirme pas avoir consulté Internet si aucune source ne t'est fournie. "
+        "N'invente ni citations, ni tests, ni capacités."
+    )
+    response = await client.post(
+        f"{base}/chat/completions",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        json={
+            "model": model,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": task},
+            ],
+        },
+        timeout=httpx.Timeout(45.0, connect=10.0),
+    )
+    response.raise_for_status()
+    payload = response.json()
+    content = payload["choices"][0]["message"]["content"]
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Réponse vide ou format non pris en charge.")
+    return {"agent": agent_id, "provider": provider, "model": model, "content": content.strip()}
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok", "service": "sentinel-intelligence-gateway", "version": APP_VERSION}
+
+
+@app.get("/v1/capabilities")
+async def capabilities():
+    available = [name for name, cfg in PROVIDERS.items() if os.getenv(cfg["key_env"], "").strip()]
+    return {
+        "agents": list(AGENTS.keys()),
+        "providers": available,
+        "search": ["brave"] if os.getenv("BRAVE_SEARCH_API_KEY", "").strip() else [],
+        "note": "La présence d'une clé indique une configuration, pas une garantie de disponibilité fournisseur.",
+    }
+
+
+@app.post("/v1/orchestrate")
+async def orchestrate(body: OrchestrateRequest, request: Request):
+    rate_limit(request)
+    api_key, _, _ = provider_config(body.provider)
+    del api_key
+    selected = list(dict.fromkeys(body.agents))
+    semaphore = asyncio.Semaphore(3)
+
+    async def run_one(client: httpx.AsyncClient, agent_id: str):
+        async with semaphore:
+            try:
+                return await call_provider(client, body.provider, body.task, agent_id)
+            except httpx.HTTPStatusError as exc:
+                status = exc.response.status_code
+                return {"agent": agent_id, "provider": body.provider, "error": f"Le fournisseur a répondu avec le statut {status}."}
+            except (httpx.HTTPError, KeyError, ValueError) as exc:
+                return {"agent": agent_id, "provider": body.provider, "error": f"Échec du connecteur : {type(exc).__name__}."}
+
+    async with httpx.AsyncClient() as client:
+        results = await asyncio.gather(*(run_one(client, agent_id) for agent_id in selected))
+
+    completed = sum(1 for result in results if "content" in result)
+    return {
+        "task": body.task,
+        "provider": body.provider,
+        "requested": len(selected),
+        "completed": completed,
+        "results": results,
+        "supervision": {
+            "status": "partial" if completed != len(selected) else "awaiting_review",
+            "message": "Les analyses sont indépendantes. La synthèse finale doit confronter les résultats et vérifier les sources ; le service ne certifie pas leur exactitude.",
+        },
+    }
+
+
+@app.get("/v1/search")
+async def search(q: str = Field(min_length=2, max_length=300)):
+    api_key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Le connecteur de recherche Brave n'est pas configuré.")
+    async with httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0)) as client:
+        response = await client.get(
+            "https://api.search.brave.com/res/v1/web/search",
+            params={"q": q, "count": 8},
+            headers={"X-Subscription-Token": api_key, "Accept": "application/json"},
+        )
+        try:
+            response.raise_for_status()
+            payload = response.json()
+        except httpx.HTTPStatusError as exc:
+            raise HTTPException(status_code=502, detail="Le moteur de recherche n'est pas disponible.") from exc
+    items = payload.get("web", {}).get("results", [])
+    return {
+        "query": q,
+        "results": [
+            {"title": item.get("title", ""), "url": item.get("url", ""), "description": item.get("description", "")}
+            for item in items[:8]
+            if item.get("url", "").startswith("https://")
+        ],
+        "source": "Brave Search API",
+    }
