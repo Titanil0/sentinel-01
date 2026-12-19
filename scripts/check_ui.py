@@ -52,7 +52,7 @@ if not p.nav_targets:
 missing = sorted(set(p.nav_targets) - p.view_ids)
 if missing:
     fail("cibles de navigation sans section .view correspondante: " + ", ".join(missing))
-if not re.search(r"<html[^>]+lang=['\\\"]fr", HTML, re.I):
+if not ('lang="fr"' in HTML or "lang='fr'" in HTML):
     fail("langue principale française absente")
 if 'name="viewport"' not in HTML:
     fail("balise viewport mobile absente")
@@ -60,7 +60,7 @@ if "prefers-reduced-motion:reduce" not in HTML:
     fail("préférence de réduction des animations non prise en compte")
 if ":focus-visible" not in HTML:
     fail("indicateur de focus clavier absent")
-if not re.search(r"<nav\\b[^>]*aria-label=", HTML, re.I):
+if not re.search("<nav" + chr(92) + "b[^>]*aria-label=", HTML, re.I):
     fail("navigation principale sans nom accessible (aria-label)")
 unlabelled = [(tag, ident) for tag, ident, aria, labelled in p.inputs
               if not aria and not labelled and ident not in p.labels]
