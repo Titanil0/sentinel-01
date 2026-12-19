@@ -1,0 +1,21 @@
+name: SENTINEL-01 operational smoke checks
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sentinel-public-smoke
+  cancel-in-progress: true
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check public PWA endpoints
+        env:
+          SITE_URL: https://titanil0.github.io/sentinel-01/
+        run: python scripts/smoke_check.py
