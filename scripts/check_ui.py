@@ -19,6 +19,17 @@ class UIParser(HTMLParser):
         self.buttons_without_type = []
         self.inputs = []
         self.labels = []
+        self.button_stack = []
+        self.buttons = []
+
+    def handle_data(self, data):
+        for button in self.button_stack:
+            button["name"] += " " + data
+
+    def handle_endtag(self, tag):
+        if tag == "button" and self.button_stack:
+            button = self.button_stack.pop()
+            self.buttons.append(button)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -27,6 +38,8 @@ class UIParser(HTMLParser):
         classes = a.get("class", "").split()
         if tag == "section" and "view" in classes and "id" in a:
             self.view_ids.add(a["id"])
+        if tag == "button":
+            self.button_stack.append({"name": a.get("aria-label", a.get("title", "")), "id": a.get("id", a.get("data-page", "(sans identifiant)"))})
         if tag == "button" and "type" not in a:
             self.buttons_without_type.append(a.get("id", a.get("data-page", "(sans identifiant)")))
         if tag == "button" and "data-page" in a:
@@ -75,6 +88,9 @@ unlabelled = [(tag, ident) for tag, ident, aria, labelled in p.inputs
               if not aria and not labelled and ident not in p.labels]
 if unlabelled:
     fail("champs sans label ou nom accessible: " + ", ".join(f"{tag}#{ident or '?'}" for tag, ident in unlabelled))
+unnamed_buttons = [button["id"] for button in p.buttons if not button["name"].strip()]
+if unnamed_buttons:
+    fail("boutons sans nom accessible (texte, aria-label ou title): " + ", ".join(unnamed_buttons))
 print(f"PASS: {len(p.ids)} identifiants uniques")
 print(f"PASS: {len(p.nav_targets)} destinations de navigation pointent vers des vues existantes")
 print("PASS: langue, viewport mobile, focus clavier et réduction des animations")
