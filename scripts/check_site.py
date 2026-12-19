@@ -160,3 +160,13 @@ for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,acti
     if marker not in html:
         fail(f"NOVA intent routing missing: {marker}")
 print("PASS: v3.6 NOVA search and safe URL intent routing")
+
+# Operational smoke-check script is present and must remain read-only.
+smoke = ROOT / "scripts" / "smoke_check.py"
+if not smoke.is_file():
+    fail("public operational smoke-check script missing")
+smoke_source = smoke.read_text(encoding="utf-8").replace(" ", "")
+for marker in ("RETRIES=3", "TIMEOUT=15", "HTTP200", "notuser"):
+    if marker not in smoke_source:
+        fail(f"operational smoke-check guard missing: {marker}")
+print("PASS: public read-only operational smoke-check is present")
