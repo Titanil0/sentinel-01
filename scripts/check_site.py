@@ -174,6 +174,9 @@ smoke = ROOT / "scripts" / "smoke_check.py"
 if not smoke.is_file():
     fail("public operational smoke-check script missing")
 smoke_source = smoke.read_text(encoding="utf-8").replace(" ", "")
+cache_marker = cache_match.group(1).encode("utf-8")
+if cache_marker not in smoke.read_bytes():
+    fail("public smoke-check cache marker does not match the service worker")
 for marker in ("RETRIES=3", "TIMEOUT=15", "HTTP200", "notuser"):
     if marker not in smoke_source:
         fail(f"operational smoke-check guard missing: {marker}")
