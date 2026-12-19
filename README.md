@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 2.1
+# SENTINEL-01 — Version 2.2
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -19,6 +19,8 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 7. Nouvelle conversation locale dans l’assistant.
 8. Filtre de l’historique par nom d’hôte.
 9. Conservation de l’historique réglable (30, 90 ou 365 jours).
+10. Contrôles heuristiques complémentaires des hôtes locaux, plages IPv4 privées et sous-domaines trompeurs.
+11. Résumé d’analyse copiable et 10 autotests locaux.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
