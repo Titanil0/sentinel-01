@@ -190,7 +190,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
  <p class="small">Cette interface appelle votre propre API SENTINEL. Le serveur doit être déployé en HTTPS et configuré avec les clés fournisseurs. Le jeton d'accès est conservé uniquement en mémoire pendant cette session, jamais dans le stockage local.</p>
  <label for="gatewayUrl">Adresse HTTPS du gateway</label><input id="gatewayUrl" type="url" inputmode="url" placeholder="https://api.votre-domaine.fr">
  <label for="gatewayToken">Jeton d'accès du gateway</label><input id="gatewayToken" type="password" autocomplete="off" placeholder="Jeton fourni par l'administrateur">
- <label for="gatewayProvider">Fournisseur IA utilisé pour les agents</label><select id="gatewayProvider"><option value="openai">OpenAI</option><option value="mistral">Mistral</option></select>
+ <label for="gatewayProvider">Fournisseur IA utilisé pour les agents</label><select id="gatewayProvider" multiple size="2" aria-label="Fournisseurs IA à répartir entre les agents"><option value="openai" selected>OpenAI</option><option value="mistral">Mistral</option></select><p class="small">Sur iPhone, touchez un fournisseur pour le sélectionner ou le désélectionner. Sélectionnez les deux pour répartir les agents entre OpenAI et Mistral ; les deux clés doivent être configurées côté serveur.</p>
  <button class="full" id="runRemoteBtn">Exécuter les agents sélectionnés</button>
  <button class="secondary full" id="gatewayHealthBtn">Tester la connexion</button>
  <div id="gatewayStatus" class="result command-output" aria-live="polite">Gateway non configuré. Aucun appel réseau n'est effectué tant que vous ne lancez pas une action.</div>
@@ -313,12 +313,12 @@ async function gatewayHealth(){
 async function runRemoteMission(){
  const status=$('gatewayStatus');let base;
  try{base=gatewayConfig()}catch(e){status.textContent=e.message;return}
- const task=$('missionInput').value.trim();if(task.length<8){status.textContent='Décrivez une mission de huit caractères minimum.';return}
+ const providers=Array.from($('gatewayProvider').selectedOptions).map(x=>x.value);if(!providers.length){status.textContent='Sélectionnez au moins un fournisseur.';return}const task=$('missionInput').value.trim();if(task.length<8){status.textContent='Décrivez une mission de huit caractères minimum.';return}
  const agents=Array.from(document.querySelectorAll('[data-agent]:checked')).map(x=>x.dataset.agent);
  if(!agents.length){status.textContent='Sélectionnez au moins un agent.';return}
  status.textContent='Exécution des agents en parallèle…';$('runRemoteBtn').disabled=true;
  try{
-  const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,provider:$('gatewayProvider').value})});
+  const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,providers,provider:providers[0]})});
   const data=await response.json();if(!response.ok)throw new Error(data.detail||('HTTP '+response.status));
   const lines=['Résultats : '+data.completed+'/'+data.requested+' agent(s) terminé(s).',''];
   data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');lines.push('')});
