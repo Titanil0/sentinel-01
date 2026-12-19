@@ -1,5 +1,12 @@
 # Journal des modifications — SENTINEL-01
 
+## 3.3 — Cinq fournisseurs IA
+- Ajout des adaptateurs API natifs Claude (Anthropic Messages) et Gemini (Google generateContent).
+- Ajout de Perplexity via Chat Completions et conservation des URLs de citations renvoyées par le fournisseur.
+- Extension de la sélection multi-fournisseurs dans IA Studio : OpenAI, Mistral, Claude, Gemini et Perplexity.
+- Ajout des variables d'environnement serveur et des tests de protocoles simulés pour les trois nouveaux connecteurs.
+- Limites : aucune clé fournisseur ni aucun hébergement ne sont fournis ; chaque connecteur doit être configuré côté serveur et testé avec un compte fournisseur. Les citations de Perplexity doivent être vérifiées sur les pages sources.
+
 ## 3.2 — Supervision multi-fournisseurs
 - Répartition des rôles entre OpenAI et Mistral lorsqu'ils sont tous deux configurés.
 - Exécution parallèle des agents spécialisés, puis passage de leurs résultats au Superviseur pour une synthèse des convergences, désaccords, risques et vérifications restantes.
