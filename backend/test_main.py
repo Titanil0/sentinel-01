@@ -69,3 +69,26 @@ def test_search_requires_token(monkeypatch):
     client = TestClient(main.app)
     response = client.get("/v1/search", params={"q": "cybersecurity"})
     assert response.status_code == 503
+
+
+def test_supervisor_receives_worker_analyses(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setenv("SENTINEL_GATEWAY_TOKEN", "expected")
+    main._hits.clear()
+    observed = {}
+
+    async def fake_call_provider(client, provider, task, agent_id):
+        observed[agent_id] = task
+        return {"agent": agent_id, "provider": provider, "model": "test-model", "content": "Analyse " + agent_id}
+
+    monkeypatch.setattr(main, "call_provider", fake_call_provider)
+    client = TestClient(main.app)
+    response = client.post(
+        "/v1/orchestrate",
+        headers={"Authorization": "Bearer expected"},
+        json={"task": "Analyse cette architecture de sécurité", "agents": ["research", "security", "synth"]},
+    )
+    assert response.status_code == 200
+    assert "Analyse research" in observed["synth"]
+    assert "Analyse security" in observed["synth"]
+    assert response.json()["completed"] == 3
