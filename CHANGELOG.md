@@ -16,3 +16,9 @@
 - Filtre de l’historique par nom d’hôte.
 - Durée de conservation réglable (30, 90 ou 365 jours), avec purge à l’ouverture de l’historique.
 - Version du cache hors ligne incrémentée pour forcer le renouvellement des fichiers statiques.
+
+## 2.2
+- Renforcement des signaux heuristiques : hôtes locaux, plages IPv4 privées, mélange de caractères latins/cyrilliques et marques placées dans des sous-domaines.
+- Ajout d’un résumé d’analyse copiable sans URL complète ni paramètres.
+- Ajout de 10 autotests locaux des règles de base.
+- Cache hors ligne incrémenté pour actualiser les ressources.
