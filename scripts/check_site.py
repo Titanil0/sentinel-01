@@ -89,9 +89,11 @@ for required_function in ("function readAssets()", "function renderBaseline()", 
 print("PASS: v2.5 workspace, asset inventory, baseline checklist and export hooks present")
 if "renderCases();" not in html[html.rfind("setProfile();"):]:
     fail("incident register is not initialized on application startup")
-for required_id in ("nova-avatar", "novaActions", "novaStatus"):
+for required_id in ("novaActions", "novaStatus"):
     if f'id="{required_id}"' not in html:
         fail(f"NOVA interface element missing: {required_id}")
+if 'class="nova-avatar"' not in html:
+    fail("NOVA avatar element missing")
 for required_function in ("const TRUSTED_RESOURCES=", "function openTrusted(key)", "function renderNovaActions(topic)"):
     if required_function not in html:
         fail(f"NOVA interaction missing: {required_function}")
