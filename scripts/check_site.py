@@ -87,4 +87,6 @@ for required_function in ("function readAssets()", "function renderBaseline()", 
     if required_function not in html:
         fail(f"workspace function missing: {required_function}")
 print("PASS: v2.5 workspace, asset inventory, baseline checklist and export hooks present")
+if "renderCases();" not in html[html.rfind("setProfile();"):]:
+    fail("incident register is not initialized on application startup")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
