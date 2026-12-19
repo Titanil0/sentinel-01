@@ -9,7 +9,15 @@
 - Historique local et export CSV.
 - Pages confidentialité et conditions mises à jour.
 
-## Version 2.1 — à valider avant développement
+## Version 2.1 — fonctions de base livrées
+- Historique filtrable et conservation réglable.
+- Nouvelle conversation locale.
+
+## Version 2.2 — fonctions ajoutées
+- Signaux heuristiques supplémentaires et autotests locaux.
+- Résumé d’analyse copiable.
+
+## Prochaines étapes 2.3 — à développer
 - Tests automatisés des règles d’analyse.
 - Accessibilité renforcée et tests multi-navigateurs.
 - Journal d’audit local avec filtres et purge configurable.
