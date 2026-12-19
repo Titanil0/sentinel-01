@@ -391,7 +391,7 @@ $('incidentType').addEventListener('change',renderIncident);
 $('resetIncident').addEventListener('click',()=>document.querySelectorAll('#incidentChecklist input').forEach(x=>x.checked=false));
 $('exportBtn').addEventListener('click',exportHistory);$('clearBtn').addEventListener('click',clearHistory);$('wipeBtn').addEventListener('click',wipeData);
 try{const p=localStorage.getItem(PROFILE_KEY);if(p&&['particulier','entreprise'].includes(p))$('profile').value=p;$('retentionDays').value=String(getRetentionDays())}catch(e){}
-setProfile();updateDashboard();renderIncident();renderAssets();renderBaseline();renderCases();
+setProfile();updateDashboard();renderIncident();renderAssets();renderBaseline();renderCases();renderResourceDirectory();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body></html>
