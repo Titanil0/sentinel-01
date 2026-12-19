@@ -143,7 +143,7 @@ print("NOTE: these checks do not replace browser, accessibility, or security tes
 for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
     if required not in html:
         fail(f"smart search flow missing: {required}")
-if "sentinel-01-v3-4-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
+if "sentinel-01-v3-6-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
     fail("service worker cache is not v3.4")
 print("PASS: v3.4 smart search and URL analysis routing present")
 
@@ -154,3 +154,9 @@ for marker in ("function smartUrlAction()", "function show(id)", "viewEnter", "p
     if marker not in html:
         fail(f"interaction improvement missing: {marker}")
 print("PASS: v3.5 navigation, motion accessibility and single URL Enter handler")
+
+# v3.6 NOVA intent routing: explicit web search and safe URL handoff.
+for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,action)", "Rechercher sur Google", "Rechercher sur DuckDuckGo", "Adresse transférée à l’analyse locale. Rien n’a été ouvert."):
+    if marker not in html:
+        fail(f"NOVA intent routing missing: {marker}")
+print("PASS: v3.6 NOVA search and safe URL intent routing")
