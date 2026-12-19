@@ -206,5 +206,9 @@ for marker in ('id="assetImport"', 'id="assetLibrary"', 'indexedDB.open(MEDIA_DB
     if marker not in matrix_html:
         fail(f"MATRIX local media library guard missing: {marker}")
 print("PASS: MATRIX local media library, file-size guard and no-upload architecture markers")
+for marker in ('id="projectName"', 'id="projectBrief"', 'id="projectSnapshot"', 'id="projectImport"', "const PROJECTS_KEY='matrix_projects_v1'", 'function readProjects()', 'function refreshProjects('):
+    if marker not in matrix_html:
+        fail(f"MATRIX project workspace capability missing: {marker}")
+print("PASS: MATRIX project workspace, version snapshots and JSON portability markers")
 
 
