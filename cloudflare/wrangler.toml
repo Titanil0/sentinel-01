@@ -7,4 +7,4 @@ binding = "AI"
 
 [vars]
 ALLOWED_ORIGINS = "https://titanil0.github.io"
-AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_MODEL = "@cf/openai/gpt-oss-20b"
