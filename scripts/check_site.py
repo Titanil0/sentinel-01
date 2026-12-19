@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v2-9-static" not in cache_match.group(1):
+if "sentinel-01-v3-0-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -117,4 +117,14 @@ if "window.location.assign(TRUSTED_RESOURCES[key].url)" not in html:
     fail("trusted resource click does not navigate in current tab")
 if "VERSION 2.9 — PORTAIL INTERACTIF" not in html:
     fail("version 2.9 resource portal label is missing")
+for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput", "federatedQuery"):
+    if f'id="{required_id}"' not in html:
+        fail(f"Intelligence Studio element missing: {required_id}")
+for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
+    if required_token not in html:
+        fail(f"Intelligence Studio capability missing: {required_token}")
+if "VERSION 3.0 — INTELLIGENCE STUDIO" not in html:
+    fail("version 3.0 label missing")
+if "API are not yet configured" not in html and "API ne sont pas encore configurées" not in html:
+    fail("provider integration limitation disclosure missing")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
