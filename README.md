@@ -100,3 +100,7 @@ La cible de collaboration est décrite dans [MATRIX_FEDERATION_ARCHITECTURE.md](
 
 ### MATRIX AI Chat Hub
 Le studio MATRIX contient maintenant une interface de chatbot configurable : URL HTTPS du gateway, jeton d'accès en mémoire de session, choix du fournisseur et du rôle spécialisé, vérification de santé, conversation et effacement. Elle appelle `POST /v1/chat`. Cette interface ne rend pas le backend public : un gateway déployé, des clés fournisseur côté serveur, une politique CORS et un jeton d'accès restent nécessaires. Le jeton saisi n'est pas stocké dans localStorage.
+
+
+### Génération collaborative MATRIX
+Dans AI Generator Lab, le mode « Lancer la collaboration IA » utilise `POST /v1/orchestrate` pour distribuer une même demande aux fournisseurs et rôles sélectionnés, puis demander une synthèse au superviseur lorsque le rôle correspondant est activé. Les résultats et erreurs de chaque agent sont affichés séparément. Le mode exige un gateway déployé, son jeton et les clés serveur des fournisseurs sélectionnés. Les appels peuvent entraîner des coûts ; le nombre d'agents et de fournisseurs sélectionnés augmente la consommation. Les sorties doivent être vérifiées : la synthèse n'est pas une garantie d'exactitude.
