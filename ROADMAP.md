@@ -5,6 +5,13 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 2.9 — Portail interactif NOVA [code livré, validation iPhone restante]
+- Répertoire de ressources officielles avec recherche locale, filtres thématiques et cartes adaptées au mobile.
+- Ouverture volontaire dans l’onglet courant et routage des demandes NOVA vers les destinations autorisées.
+- Limites : catalogue éditorial statique, pas de recherche Internet générale, pas de lecture du contenu des pages ni de validation dynamique des sites.
+- Validation restante : tester les filtres, les liens, le retour arrière et VoiceOver sur Safari iOS.
+
+
 ### 2.8 — Navigation Internet directe [code livré, validation iPhone restante]
 - Les commandes « ouvre-moi une page » et « page internet » déclenchent une navigation vers le portail Cybermalveillance.
 - Navigation dans l’onglet courant pour éviter les bloqueurs de fenêtres surgissantes sur Safari iOS.
