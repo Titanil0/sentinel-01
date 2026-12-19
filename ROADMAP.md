@@ -5,6 +5,13 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 2.6 — Registre local des incidents [code livré, validation appareil restante]
+- Registre déclaratif de 30 événements maximum avec catégorie, état et prochaine action.
+- Compteur, suppression individuelle et export JSON avec l’espace local.
+- Limites : aucune transmission, alerte, assignation, collaboration ou conservation côté serveur.
+- Validation restante : tester création, rechargement, suppression et export sur Safari iOS et navigateurs desktop.
+
+
 ### 2.5 — Espace de pilotage local [code livré, validation appareil restante]
 - Interface enrichie et navigation à sept entrées.
 - Inventaire local déclaratif (50 équipements maximum), checklist de huit mesures, progression et export JSON.
