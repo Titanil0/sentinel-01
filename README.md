@@ -79,3 +79,8 @@ Voir [la documentation du backend](backend/README.md) et [l'exemple de configura
 
 ## Programme technologique mondial
 Consultez [GLOBAL_TECHNOLOGY_PROGRAM.md](./GLOBAL_TECHNOLOGY_PROGRAM.md) pour la stratégie internationale, l'architecture cible, les étapes de livraison, les indicateurs et les garde-fous de sécurité.
+
+
+## Exploitation, recherche et contrôle continu
+- [Programme d'exploitation 24/7, contrôle graphique, recherche et nanotechnologies](./GLOBAL_TECHNOLOGY_PROGRAM.md#10-exploitation-continue-et-contrôle-247)
+- Le workflow `SENTINEL-01 operational smoke checks` vérifie périodiquement les ressources publiques ; il ne constitue pas un SLA ni une astreinte humaine.
