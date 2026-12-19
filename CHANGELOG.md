@@ -3,7 +3,7 @@
 ## 2.4 — Fiabilité et accessibilité
 - Détection élargie de plages IPv4 privées, spéciales et réservées courantes.
 - Meilleure approximation du domaine enregistrable pour une sélection de suffixes multi-niveaux fréquents ; cette liste n'est pas la Public Suffix List complète.
-- Quatre cas de régression ajoutés aux autotests (suffixe multi-niveaux, IPv4 spéciale et contrôles associés).
+- Cinq cas de régression ajoutés aux autotests (suffixe multi-niveaux, IPv4 spéciale et contrôles associés).
 - Cibles tactiles minimales renforcées et état de navigation annoncé aux technologies d'assistance.
 - Lecture du paramètre de conservation rendue plus robuste en cas d'indisponibilité du stockage.
 
