@@ -5,6 +5,13 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 3.1 — Gateway multi-agents [backend prototype livré, déploiement et durcissement restants]
+- API FastAPI conteneurisable, orchestration parallèle de six rôles via OpenAI/Mistral, recherche Brave.
+- Authentification Bearer partagée, CORS par origine, limite de débit mémoire et interface frontend connectable.
+- Tests automatisés backend et contrôles CI.
+- Bloqueurs avant service réel : hébergement HTTPS, clés fournisseurs, identité individuelle, quotas distribués, observabilité, politique de données, évaluation qualité, audit et tests de charge.
+
+
 ### 3.0 — Intelligence Studio multi-agents [interface livrée, orchestration réelle à construire]
 - Brief de mission, six rôles d’agents, consignes structurées et copie du plan.
 - Raccourcis de recherche fédérée et d’assistants IA externes.
