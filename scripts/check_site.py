@@ -198,3 +198,8 @@ for number, script in enumerate(matrix_parser.scripts, start=1):
             if result.returncode:
                 fail(f"MATRIX inline JavaScript block {number} has syntax errors:\\n{result.stderr}")
 print("PASS: MATRIX standalone modules, JavaScript syntax and camera privacy guard")
+for marker in ('id="chat"', 'id="generator"', 'id="genMode"', 'id="genCreate"', 'id="genPromptOnly"', 'ComfyUI', 'Runway', 'ElevenLabs', "data.content==='string'"):
+    if marker not in matrix_html:
+        fail(f"MATRIX AI hub or generator alternative missing: {marker}")
+print("PASS: MATRIX chatbot hub, multi-modal generator and alternative tool paths")
+
