@@ -70,7 +70,7 @@ class OrchestrateRequest(BaseModel):
     task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
     agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
     provider: Literal["openai", "mistral", "claude", "gemini", "perplexity"] = "openai"
-    providers: list[Literal["openai", "mistral"]] = Field(default_factory=list, max_length=5)
+    providers: list[Literal["openai", "mistral", "claude", "gemini", "perplexity"]] = Field(default_factory=list, max_length=5)
 
 
 def rate_limit(request: Request) -> None:
