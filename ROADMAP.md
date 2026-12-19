@@ -17,12 +17,12 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Programme de développement
 
-### 2.4 — Fiabilité et accessibilité [prochaine étape]
-- Tests automatisés reproductibles pour les URL, cas limites IPv4/IPv6, IDN, ports et identifiants.
-- Amélioration du contraste, navigation clavier, annonces lecteur d'écran et tailles tactiles.
+### 2.4 — Fiabilité et accessibilité [code livré, validation appareil restante]
+- 16 autotests locaux couvrant URL standard/invalide, IPv4/IPv6, IDN, ports, identifiants, raccourcisseurs, suffixe multi-niveaux et domaines ressemblant à une marque.
+- Cibles tactiles de navigation renforcées et état de navigation exposé via aria-current ; conserver une revue manuelle du contraste, clavier et lecteur d'écran.
 - États explicites : analyse locale, erreur de saisie, résultat non concluant.
-- Vérification de la gestion des erreurs de stockage et de l'export.
-- Critère de sortie : tests automatisés réussis et revue manuelle iPhone/Safari.
+- Lecture du paramètre de conservation protégée contre l'indisponibilité du stockage ; export à vérifier sur Safari iOS.
+- Validation restante : exécuter les 16 autotests dans Safari iOS et effectuer une revue manuelle VoiceOver, clavier externe, stockage et export. Ne pas considérer la version comme entièrement validée avant ces essais.
 
 ### 3.0 — Moteur de réputation connecté [bloqué : choix du fournisseur et serveur]
 - Architecture serveur intermédiaire ; aucune clé secrète dans le JavaScript ou l'application iOS.
