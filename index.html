@@ -321,7 +321,7 @@ async function runRemoteMission(){
   const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,providers,provider:providers[0]})});
   const data=await response.json();if(!response.ok)throw new Error(data.detail||('HTTP '+response.status));
   const lines=['Résultats : '+data.completed+'/'+data.requested+' agent(s) terminé(s).',''];
-  data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');lines.push('')});
+  data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');if(item.citations&&item.citations.length)lines.push('Sources Perplexity : '+item.citations.join(' | '));lines.push('')});
   lines.push(data.supervision.message);status.textContent=lines.join('\n');
  }catch(e){status.textContent='Échec de l’orchestration : '+e.message}
  finally{$('runRemoteBtn').disabled=false}
