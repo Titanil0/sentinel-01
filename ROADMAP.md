@@ -5,6 +5,14 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 2.5 — Espace de pilotage local [code livré, validation appareil restante]
+- Interface enrichie et navigation à sept entrées.
+- Inventaire local déclaratif (50 équipements maximum), checklist de huit mesures, progression et export JSON.
+- Architecture actuelle explicitée : client statique, moteur heuristique local, stockage navigateur et ressources intégrées.
+- Limites : aucune détection automatique, aucun compte, aucune synchronisation ni backend. Les données restent sur l’appareil.
+- Validation restante : tester ajout/suppression, persistance, export et effacement sur Safari iOS et navigateurs desktop.
+
+
 ### 2.0 à 2.2 — MVP de prévention
 - Application web mobile statique, contrôles heuristiques locaux, fiches pratiques, checklists incident, historique local et documentation.
 - Limites : aucune réputation temps réel, aucune protection système, aucun compte ni synchronisation.
