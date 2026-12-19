@@ -67,6 +67,7 @@ class OrchestrateRequest(BaseModel):
     task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
     agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
     provider: Literal["openai", "mistral"] = "openai"
+    providers: list[Literal["openai", "mistral"]] = Field(default_factory=list, max_length=2)
 
 
 def rate_limit(request: Request) -> None:
@@ -149,24 +150,25 @@ async def capabilities():
 async def orchestrate(body: OrchestrateRequest, request: Request):
     require_gateway_token(request)
     rate_limit(request)
-    api_key, _, _ = provider_config(body.provider)
-    del api_key
+    selected_providers = list(dict.fromkeys(body.providers or [body.provider]))
+    for provider_name in selected_providers:
+        provider_config(provider_name)
     selected = list(dict.fromkeys(body.agents))
     semaphore = asyncio.Semaphore(3)
 
-    async def run_one(client: httpx.AsyncClient, agent_id: str):
+    async def run_one(client: httpx.AsyncClient, agent_id: str, provider_name: str):
         async with semaphore:
             try:
-                return await call_provider(client, body.provider, body.task, agent_id)
+                return await call_provider(client, provider_name, body.task, agent_id)
             except httpx.HTTPStatusError as exc:
                 status = exc.response.status_code
-                return {"agent": agent_id, "provider": body.provider, "error": f"Le fournisseur a répondu avec le statut {status}."}
+                return {"agent": agent_id, "provider": provider_name, "error": f"Le fournisseur a répondu avec le statut {status}."}
             except (httpx.HTTPError, KeyError, ValueError) as exc:
-                return {"agent": agent_id, "provider": body.provider, "error": f"Échec du connecteur : {type(exc).__name__}."}
+                return {"agent": agent_id, "provider": provider_name, "error": f"Échec du connecteur : {type(exc).__name__}."}
 
     async with httpx.AsyncClient() as client:
         worker_agents = [agent_id for agent_id in selected if agent_id != "synth"]
-        results = await asyncio.gather(*(run_one(client, agent_id) for agent_id in worker_agents))
+        results = await asyncio.gather(*(run_one(client, agent_id, selected_providers[index % len(selected_providers)]) for index, agent_id in enumerate(worker_agents)))
         if "synth" in selected:
             evidence = []
             for result in results:
@@ -180,16 +182,16 @@ async def orchestrate(body: OrchestrateRequest, request: Request):
                 + "\\n\\nProduis une synthèse supervisée en français : points de convergence, contradictions, affirmations à vérifier, risques, recommandations priorisées et incertitudes. Ne transforme pas une affirmation d'agent en fait sans preuve."
             )
             try:
-                results.append(await call_provider(client, body.provider, supervisor_task, "synth"))
+                results.append(await call_provider(client, selected_providers[0], supervisor_task, "synth"))
             except httpx.HTTPError as exc:
-                results.append({"agent": "synth", "provider": body.provider, "error": f"Échec du superviseur : {type(exc).__name__}."})
+                results.append({"agent": "synth", "provider": selected_providers[0], "error": f"Échec du superviseur : {type(exc).__name__}."})
             except (KeyError, ValueError) as exc:
                 results.append({"agent": "synth", "provider": body.provider, "error": f"Échec du superviseur : {type(exc).__name__}."})
 
     completed = sum(1 for result in results if "content" in result)
     return {
         "task": body.task,
-        "provider": body.provider,
+        "providers": selected_providers,
         "requested": len(selected),
         "completed": completed,
         "results": results,
