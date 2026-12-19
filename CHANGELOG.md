@@ -1,5 +1,12 @@
 # Journal des modifications — SENTINEL-01
 
+## 2.9 — Portail interactif de ressources NOVA
+- Remplacement de la liste statique par un répertoire interactif de ressources officielles : recherche textuelle et filtres par catégorie.
+- Ajout de ressources d’assistance, autorités cyber, protection des données, signalement et démarches publiques.
+- Ouverture dans l’onglet courant via une liste d’URL autorisées ; la commande vocale/texte NOVA peut cibler les organismes reconnus.
+- Initialisation du répertoire au démarrage, cache PWA et tests CI anti-régression mis à jour.
+- Limites : répertoire éditorial statique, sans moteur de recherche Internet, sans validation en temps réel des pages et sans ouverture de destinations arbitraires.
+
 ## 2.8 — Navigation Internet directe sur iPhone
 - Correction du déclencheur en langage naturel : « ouvre-moi une page », « page internet » et formulations proches déclenchent une navigation réelle.
 - Ouverture de Cybermalveillance.gouv.fr dans l’onglet courant, sans fenêtre surgissante, pour éviter le blocage des pop-ups sur Safari iOS.
