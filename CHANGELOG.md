@@ -1,5 +1,11 @@
 # Journal des modifications — SENTINEL-01
 
+## 2.8 — Navigation Internet directe sur iPhone
+- Correction du déclencheur en langage naturel : « ouvre-moi une page », « page internet » et formulations proches déclenchent une navigation réelle.
+- Ouverture de Cybermalveillance.gouv.fr dans l’onglet courant, sans fenêtre surgissante, pour éviter le blocage des pop-ups sur Safari iOS.
+- Les ressources officielles du portail utilisent également la navigation dans l’onglet courant.
+- Ajout de contrôles CI anti-régression et actualisation du cache PWA.
+
 ## 2.7 — NOVA, guide interactif et portail web de confiance
 - Création de NOVA, avatar robotique animé en CSS/SVG avec prise en charge de la réduction des animations.
 - Refonte de l’assistant : identité, actions rapides, réponses contextualisées et raccourcis de ressources.
