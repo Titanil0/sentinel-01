@@ -1,3 +1,9 @@
+## 3.7 — Programme d'exploitation et de recherche
+- Ajout d'un contrôle public en lecture seule des ressources PWA, planifié chaque heure et déclenchable manuellement.
+- Ajout de critères opérationnels pour disponibilité, intégrité, qualité, sécurité, performance et récupération.
+- Extension du programme mondial : observabilité graphique accessible, SLI/SLO, budgets d'erreur, déploiement progressif, recherche scientifique, jumeaux numériques et axe nanotechnologies sous validation experte.
+- Les contrôles planifiés sont best-effort et ne garantissent pas une surveillance 24/7 ni un SLA.
+
 ## 3.6 — NOVA et actions contextuelles
 - NOVA reconnaît une demande explicite de recherche Web et propose des actions Google et DuckDuckGo sans ouvrir de page avant le choix de l'utilisateur.
 - Lorsqu'une URL est collée dans la conversation, NOVA la transfère à l'analyse locale sans visiter le site.
