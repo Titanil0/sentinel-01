@@ -45,3 +45,7 @@ Aucune réputation de domaine en temps réel, aucune connexion à un flux de men
 
 ## Confidentialité
 L’historique est local au navigateur. Seul l’hôte, la date et le nombre de signaux sont conservés. Aucune URL complète n’est enregistrée par l’application.
+
+
+## Programme jusqu'à la version 10.0
+La feuille de route décrit les étapes 2.4 à 10.0, leurs dépendances et leurs critères de sortie. Les versions nécessitant un serveur, des fournisseurs externes, des tests iOS ou une validation Apple ne sont pas présentées comme déjà livrées. Voir [ROADMAP.md](./ROADMAP.md).
