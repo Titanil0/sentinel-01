@@ -111,8 +111,8 @@ for required_function in ("function renderResourceDirectory()", "const TRUSTED_R
         fail(f"NOVA resource directory function missing: {required_function}")
 if "renderResourceDirectory();" not in html[html.rfind("setProfile();"):]:
     fail("NOVA resource directory is not initialized on startup")
-if "window.location.assign(TRUSTED_RESOURCES[key].url)" not in html:
-    fail("trusted resource click does not navigate in current tab")
+if "function openTrusted(key)" not in html or "window.location.assign(item.url)" not in html:
+    fail("trusted resource click does not navigate in current tab through the approved registry")
 for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput", "federatedQuery"):
     if f'id="{required_id}"' not in html:
         fail(f"Intelligence Studio element missing: {required_id}")
