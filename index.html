@@ -186,7 +186,16 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
  <div class="provider-card"><b>Google · Gemini</b><small>Assistant multimodal et recherche assistée.</small><button class="secondary" data-provider="gemini">Ouvrir Gemini ↗</button></div>
  <div class="provider-card"><b>Anthropic · Claude</b><small>Analyse, synthèse et documents.</small><button class="secondary" data-provider="claude">Ouvrir Claude ↗</button></div>
  <div class="provider-card"><b>Microsoft · Copilot</b><small>Assistant de l’écosystème Microsoft.</small><button class="secondary" data-provider="copilot">Ouvrir Copilot ↗</button></div></div><div class="notice">La comparaison est manuelle dans cette version. Aucun fournisseur n’est connecté à SENTINEL et aucune réponse n’est présentée comme générée par lui à l’intérieur de l’application.</div></div>
- <div class="card"><div class="eyebrow">04 · MÉTHODE DE VALIDATION</div><h2>Le protocole du superviseur</h2><div class="pipeline"><span>1 · Décomposer</span><span>2 · Rechercher</span><span>3 · Contradictoire</span><span>4 · Vérifier</span><span>5 · Synthétiser</span></div><ul class="small"><li>Exiger des sources primaires pour les faits importants.</li><li>Marquer les affirmations non vérifiées et les désaccords.</li><li>Ne pas confondre popularité et exactitude.</li><li>Conserver provenance, date et limites de chaque résultat.</li></ul></div>
+ <div class="card"><div class="eyebrow">06 · EXÉCUTION CONNECTÉE</div><h2>Relier le véritable moteur multi-agents</h2>
+ <p class="small">Cette interface appelle votre propre API SENTINEL. Le serveur doit être déployé en HTTPS et configuré avec les clés fournisseurs. Le jeton d'accès est conservé uniquement en mémoire pendant cette session, jamais dans le stockage local.</p>
+ <label for="gatewayUrl">Adresse HTTPS du gateway</label><input id="gatewayUrl" type="url" inputmode="url" placeholder="https://api.votre-domaine.fr">
+ <label for="gatewayToken">Jeton d'accès du gateway</label><input id="gatewayToken" type="password" autocomplete="off" placeholder="Jeton fourni par l'administrateur">
+ <label for="gatewayProvider">Fournisseur IA utilisé pour les agents</label><select id="gatewayProvider"><option value="openai">OpenAI</option><option value="mistral">Mistral</option></select>
+ <button class="full" id="runRemoteBtn">Exécuter les agents sélectionnés</button>
+ <button class="secondary full" id="gatewayHealthBtn">Tester la connexion</button>
+ <div id="gatewayStatus" class="result command-output" aria-live="polite">Gateway non configuré. Aucun appel réseau n'est effectué tant que vous ne lancez pas une action.</div>
+ <div class="notice">Ne partagez pas le jeton. Pour un déploiement public, un jeton partagé ne remplace pas des comptes individuels, des quotas et une authentification robuste.</div>
+ </div><div class="card"><div class="eyebrow">04 · MÉTHODE DE VALIDATION</div><h2>Le protocole du superviseur</h2><div class="pipeline"><span>1 · Décomposer</span><span>2 · Rechercher</span><span>3 · Contradictoire</span><span>4 · Vérifier</span><span>5 · Synthétiser</span></div><ul class="small"><li>Exiger des sources primaires pour les faits importants.</li><li>Marquer les affirmations non vérifiées et les désaccords.</li><li>Ne pas confondre popularité et exactitude.</li><li>Conserver provenance, date et limites de chaque résultat.</li></ul></div>
  <div class="card"><div class="eyebrow">05 · ARCHITECTURE CIBLE</div><h2>Du prototype à un vrai orchestrateur</h2><div class="arch"><div class="arch-node"><b>01 · Interface SENTINEL</b><small>Briefs, missions, recherche et validation humaine.</small></div><div class="arch-node"><b>02 · API Gateway sécurisée</b><small>Authentification, quotas, validation et journalisation.</small></div><div class="arch-node"><b>03 · Orchestrateur multi-agents</b><small>Planification, agents spécialisés, reprises et arbitrage.</small></div><div class="arch-node"><b>04 · Connecteurs fournisseurs</b><small>OpenAI, Mistral, Anthropic, Google et autres via API autorisées.</small></div><div class="arch-node"><b>05 · Recherche & index</b><small>Moteurs autorisés, récupération, index et citations.</small></div><div class="arch-node"><b>06 · Contrôle & observabilité</b><small>Évaluation, coûts, latence, sécurité et suppression.</small></div></div><p class="small">Architecture cible, pas infrastructure déjà déployée. Les API nécessitent des comptes, des clés conservées côté serveur, des conditions d’utilisation compatibles et un budget.</p></div>
 </section>
 <section id="settings" class="view">
@@ -287,7 +296,37 @@ function launchProvider(provider){
  window.open(base,'_blank','noopener,noreferrer')
 }
 
-function show(id){
+let gatewaySessionToken='';
+function gatewayConfig(){
+ const raw=$('gatewayUrl').value.trim();let url;
+ try{url=new URL(raw)}catch(e){throw new Error('Adresse du gateway invalide.')}
+ if(url.protocol!=='https:' && url.hostname!=='localhost' && url.hostname!=='127.0.0.1')throw new Error('Le gateway doit utiliser HTTPS.');
+ if(url.username||url.password||url.search||url.hash)throw new Error('Adresse du gateway non autorisée.');
+ const token=$('gatewayToken').value.trim();if(!token)throw new Error('Saisissez le jeton d’accès.');
+ gatewaySessionToken=token;return url.origin+url.pathname.replace(/\/$/,'');
+}
+async function gatewayHealth(){
+ const status=$('gatewayStatus');status.textContent='Vérification du gateway…';
+ try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Les connecteurs et leur disponibilité restent à vérifier.'}
+ catch(e){status.textContent='Connexion impossible : '+e.message}
+}
+async function runRemoteMission(){
+ const status=$('gatewayStatus');let base;
+ try{base=gatewayConfig()}catch(e){status.textContent=e.message;return}
+ const task=$('missionInput').value.trim();if(task.length<8){status.textContent='Décrivez une mission de huit caractères minimum.';return}
+ const agents=Array.from(document.querySelectorAll('[data-agent]:checked')).map(x=>x.dataset.agent);
+ if(!agents.length){status.textContent='Sélectionnez au moins un agent.';return}
+ status.textContent='Exécution des agents en parallèle…';$('runRemoteBtn').disabled=true;
+ try{
+  const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,provider:$('gatewayProvider').value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.detail||('HTTP '+response.status));
+  const lines=['Résultats : '+data.completed+'/'+data.requested+' agent(s) terminé(s).',''];
+  data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');lines.push('')});
+  lines.push(data.supervision.message);status.textContent=lines.join('\n');
+ }catch(e){status.textContent='Échec de l’orchestration : '+e.message}
+ finally{$('runRemoteBtn').disabled=false}
+}
+\nfunction show(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
  document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  window.scrollTo({top:0,behavior:'smooth'});
@@ -448,7 +487,7 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
+$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('runRemoteBtn').addEventListener('click',runRemoteMission);$('gatewayHealthBtn').addEventListener('click',gatewayHealth);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
 $('profile').addEventListener('change',setProfile);
 $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
