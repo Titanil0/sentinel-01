@@ -92,3 +92,28 @@ def test_supervisor_receives_worker_analyses(monkeypatch):
     assert "Analyse research" in observed["synth"]
     assert "Analyse security" in observed["synth"]
     assert response.json()["completed"] == 3
+
+
+def test_multi_provider_distribution(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "openai-test")
+    monkeypatch.setenv("MISTRAL_API_KEY", "mistral-test")
+    monkeypatch.setenv("SENTINEL_GATEWAY_TOKEN", "expected")
+    main._hits.clear()
+    observed = []
+
+    async def fake_call_provider(client, provider, task, agent_id):
+        observed.append((agent_id, provider))
+        return {"agent": agent_id, "provider": provider, "model": "test-model", "content": "Analyse " + agent_id}
+
+    monkeypatch.setattr(main, "call_provider", fake_call_provider)
+    client = TestClient(main.app)
+    response = client.post(
+        "/v1/orchestrate",
+        headers={"Authorization": "Bearer expected"},
+        json={"task": "Compare cette architecture technique", "agents": ["research", "security", "critic", "synth"], "providers": ["openai", "mistral"]},
+    )
+    assert response.status_code == 200
+    assert ("research", "openai") in observed
+    assert ("security", "mistral") in observed
+    assert ("critic", "openai") in observed
+    assert ("synth", "openai") in observed
