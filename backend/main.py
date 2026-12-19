@@ -11,11 +11,14 @@ from collections import defaultdict, deque
 from typing import Literal
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-APP_VERSION = "0.1.0"
+load_dotenv()
+
+APP_VERSION = "0.2.0"
 MAX_TASK_CHARS = 6000
 MAX_AGENTS = 6
 RATE_LIMIT = 12
