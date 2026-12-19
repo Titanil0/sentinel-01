@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 3.3
+# SENTINEL-01 — Version 3.6
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -75,3 +75,7 @@ Le dossier `backend/` contient un service FastAPI conteneurisable. Il fournit un
 Le gateway n'est pas encore déployé. Les clés API doivent être configurées uniquement dans le gestionnaire de secrets de l'hébergeur. La connexion utilise un jeton Bearer partagé pour ce prototype ; ce n'est pas un système complet de comptes. Le service nécessite HTTPS, une authentification individuelle, quotas robustes, surveillance, tests de sécurité et une politique de confidentialité avant toute ouverture publique. GitHub Pages n'héberge que le frontend statique.
 
 Voir [la documentation du backend](backend/README.md) et [l'exemple de configuration](backend/.env.example).
+
+
+## Programme technologique mondial
+Consultez [GLOBAL_TECHNOLOGY_PROGRAM.md](./GLOBAL_TECHNOLOGY_PROGRAM.md) pour la stratégie internationale, l'architecture cible, les étapes de livraison, les indicateurs et les garde-fous de sécurité.
