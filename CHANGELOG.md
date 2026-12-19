@@ -1,3 +1,9 @@
+## 3.6 — NOVA et actions contextuelles
+- NOVA reconnaît une demande explicite de recherche Web et propose des actions Google et DuckDuckGo sans ouvrir de page avant le choix de l'utilisateur.
+- Lorsqu'une URL est collée dans la conversation, NOVA la transfère à l'analyse locale sans visiter le site.
+- Les actions sont présentées comme des boutons contextuels, avec séparation entre recherche Web et analyse de sécurité.
+- Le contrôle CI vérifie les parcours de recherche et de transfert sûr d'URL ; cache PWA renouvelé.
+
 ## 3.5 — Navigation fluide et correction du champ URL
 - Correction d'un double gestionnaire de touche Entrée : le champ ne déclenche plus simultanément la recherche et l'analyse d'URL.
 - Transitions de navigation légères, avec prise en compte du réglage système de réduction des animations.
