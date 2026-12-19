@@ -129,30 +129,31 @@ for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "funct
         fail(f"Intelligence Studio capability missing: {required_token}")
 if "VERSION 3.8 — ORCHESTRATION & RECHERCHE" not in html:
     fail("version 3.8 label missing")
-for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
+for required_id in ("gatewayUrl", "gatewayToken", "runRemoteBtn", "gatewayHealthBtn", "gatewayStatus"):
     if f'id="{required_id}"' not in html:
         fail(f"gateway UI element missing: {required_id}")
-for required_function in ("function gatewayConfig()", "async function runRemoteMission()", "async function searchViaGateway()", "async function gatewayHealth()"):
+for required_function in ("function gatewayConfig()", "async function fetchWithTimeout(", "async function runRemoteMission()", "async function gatewayHealth()"):
     if required_function not in html:
         fail(f"gateway integration function missing: {required_function}")
+if "gatewayProvider" in html or "searchViaGateway" in html or "gatewaySearchBtn" in html:
+    fail("inactive gateway provider/search controls must be removed")
 if "credentials:'omit'" not in html or "gatewaySessionToken" not in html:
     fail("gateway requests must omit browser credentials and use session-only token")
-for provider in ("openai", "mistral", "claude", "gemini", "perplexity"):
-    if ("value=" + chr(34) + provider + chr(34)) not in html:
-        fail(f"AI Studio provider selector missing {provider}")
-backend = (ROOT / "backend" / "main.py").read_text(encoding="utf-8")
-for provider_marker in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PERPLEXITY_API_KEY", "anthropic-version", "x-goog-api-key"):
-    if provider_marker not in backend:
-        fail(f"backend provider integration missing {provider_marker}")
-print("PASS: v3.3 multi-provider UI and server adapters present")
-print("NOTE: these checks do not replace browser, accessibility, or security testing.")
-
+if "Fournisseur actuellement pris en charge :</b> Cloudflare Workers AI" not in html:
+    fail("AI Studio must accurately identify its active provider")
+print("PASS: v3.8 gateway UI, session token, request timeouts and provider disclosure")
+for marker in ('id="settingsProfile"', 'id="settingsProfileStatus"', 'Historique et conservation', 'Limites fonctionnelles', 'Version et état technique'):
+    if marker not in html:
+        fail(f"accurate settings panel missing: {marker}")
+if "Fonctions de la version 2.4" in html or "Cette édition ne contient aucun outil d’analyse distant" in html:
+    fail("obsolete settings copy remains")
+print("PASS: v3.8 settings and operational disclosures")
 # v3.4 smart search / URL routing
 for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
     if required not in html:
         fail(f"smart search flow missing: {required}")
 if "sentinel-01-v3-10-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
-    fail("service worker cache is not v3.9")
+    fail("service worker cache marker does not match the v3.10 static cache")
 print("PASS: v3.4 smart search and URL analysis routing present")
 
 # v3.5 interaction regressions: one Enter route, accessible animated navigation.
