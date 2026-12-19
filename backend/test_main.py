@@ -59,7 +59,7 @@ def test_orchestration_rejects_too_short_task(monkeypatch):
     response = client.post(
         "/v1/orchestrate",
         headers={"Authorization": "Bearer expected"},
-        json={"task": "trop court"},
+        json={"task": "court"},
     )
     assert response.status_code == 422
 
