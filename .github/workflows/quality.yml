@@ -26,6 +26,8 @@ jobs:
           node-version: "22"
       - name: Validate application files and inline JavaScript
         run: python scripts/check_site.py
+      - name: Validate Cloudflare Worker JavaScript syntax
+        run: node --check cloudflare/worker.js
       - name: Validate backend syntax and tests
         run: |
           python -m compileall -q backend
