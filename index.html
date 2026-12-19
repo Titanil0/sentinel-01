@@ -169,7 +169,8 @@ function renderBaseline(){const saved=safeRead(BASELINE_KEY,{});let done=0;docum
 function saveBaseline(x){const saved=safeRead(BASELINE_KEY,{});saved[x.dataset.baseline]=x.checked;safeWrite(BASELINE_KEY,saved);renderBaseline()}
 function exportWorkspace(){download('sentinel-01-espace-local.json',JSON.stringify({product:'SENTINEL-01',formatVersion:1,exportedAt:new Date().toISOString(),notice:'Données déclaratives locales, non vérifiées automatiquement.',assets:readAssets(),baseline:safeRead(BASELINE_KEY,{})},null,2),'application/json;charset=utf-8')}
 function clearWorkspace(){if(!confirm('Effacer l’inventaire et la checklist locale ?'))return;try{localStorage.removeItem(ASSET_KEY);localStorage.removeItem(BASELINE_KEY)}catch(e){}renderAssets();renderBaseline()}
-\nfunction openResource(url){window.open(url,'_blank','noopener,noreferrer');}
+
+function openResource(url){window.open(url,'_blank','noopener,noreferrer');}
 function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 function getRetentionDays(){let raw='90';try{raw=localStorage.getItem(RETENTION_KEY)||'90'}catch(e){}const n=Number(raw);return [30,90,365].includes(n)?n:90}
