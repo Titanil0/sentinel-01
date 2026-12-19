@@ -273,7 +273,8 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));\n$('profile').addEventListener('change',setProfile);
+$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
+$('profile').addEventListener('change',setProfile);
 $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
 $('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETENTION_KEY,$('retentionDays').value)}catch(e){}renderHistory();updateDashboard();});
