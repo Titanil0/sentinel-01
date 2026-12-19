@@ -17,7 +17,7 @@ main{max-width:820px;margin:auto;padding:20px 15px 28px}.eyebrow{font-size:10px;
 h2{font-size:19px;line-height:1.2;margin:0 0 9px}h3{font-size:15px;margin:16px 0 6px}p{margin:8px 0 12px}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted);line-height:1.5}.card{background:linear-gradient(145deg,#122d49f2,#0b2038);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#0b1d32;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:112px;color:var(--text);text-align:left}.tile .emoji{font-size:21px}.tile b{display:block;margin:7px 0 2px}.tile span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
 button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(100deg,#168bd0,#35c2e9);color:#04182a;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#1b3857;border:1px solid #365a7b;color:var(--text)}button.danger{background:#4b2731;border:1px solid #7d4651;color:#ffe0e4}.full{width:100%;margin-top:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}
 label{display:block;color:#c5d8e9;font-size:12px;font-weight:650;margin:13px 0 6px}input,textarea,select{width:100%;background:#071a2e;border:1px solid #345674;color:var(--text);border-radius:12px;padding:13px;outline:none}textarea{resize:vertical}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#071629f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav button{background:transparent;color:var(--muted);padding:6px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--cyan)}.nav i{font-style:normal;font-size:19px;line-height:1}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#071629f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav button{background:transparent;color:var(--muted);padding:6px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--cyan)}.nav i{font-style:normal;font-size:19px;line-height:1}
 .view{display:none}.view.active{display:block}.tag{display:inline-block;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:850;background:#244662;color:#d9f1ff}.tag.good{background:#12443d;color:var(--green)}.tag.warn{background:#4b3b20;color:var(--amber)}.tag.bad{background:#512a34;color:var(--red)}
 .result{margin-top:12px;padding:14px;border-radius:14px;background:#071a2e;border:1px solid var(--line);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.result ul{padding-left:19px}.result li{margin:6px 0}.meter{height:8px;background:#243b52;border-radius:99px;overflow:hidden;margin:10px 0}.meter span{display:block;height:100%;background:linear-gradient(90deg,#50d9ac,#ffd078,#ff7886);width:0}
 .item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#e0edf8;font-size:13px;line-height:1.45}.check input{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:var(--cyan)}.bubble{padding:11px 13px;border-radius:14px;line-height:1.5;font-size:13px;max-width:96%;margin:8px 0;white-space:pre-wrap}.bot{background:#193a58}.user{background:#075b85;margin-left:auto}.pillrow{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--muted);font-size:11px}.notice{border-left:3px solid var(--amber);padding:9px 12px;background:#302a1d;border-radius:0 10px 10px 0;color:#ffe6b4;font-size:12px}.success{border-left-color:var(--green);background:#102e2a;color:#c8ffeb}
@@ -29,11 +29,11 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.2 — DEFENSE</div>
+ <div class="version">● VERSION 2.3 — ÉDITION CLARTÉ</div>
 </header>
 <main>
 <section id="home" class="view active">
- <div class="hero"><div class="eyebrow">CENTRE DE CYBERDÉFENSE</div><h1>Une vigilance simple.<br>Une défense plus forte.</h1><p class="lead">Un copilote de prévention pour les particuliers, indépendants et petites équipes. Comprendre les signaux, adopter les bons réflexes et garder une trace locale.</p></div>
+ <div class="hero"><div class="eyebrow">CENTRE DE CYBERDÉFENSE</div><h1>La cybersécurité,<br>sans jargon ni détour.</h1><p class="lead">Comprenez les risques, vérifiez les liens et sachez quoi faire en cas de doute. Un compagnon de prévention pensé pour les particuliers, indépendants et petites équipes.</p></div>
  <div class="card"><label for="profile">Type d’espace</label><select id="profile"><option value="particulier">Particulier</option><option value="entreprise">Entreprise / association</option></select><p class="small" id="profileHint">Conseils et contrôles pour les usages personnels.</p></div>
  <div class="grid">
   <button class="tile" onclick="show('scan')"><div class="emoji">🔎</div><b>Vérifier une URL</b><span>Signaux suspects, domaine et explications</span></button>
@@ -84,11 +84,11 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 
 <section id="settings" class="view">
  <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
- <div class="card"><h2>Fonctions de la version 2.2</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
+ <div class="card"><h2>Fonctions de la version 2.3</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
  <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
  <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie quelques règles de base du moteur sans envoyer de données.</p><button class="secondary" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div><div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.2 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.3 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -146,8 +146,9 @@ function evaluateUrl(raw){
  if((host.match(/-/g)||[]).length>=3)flags.push('Le nom de domaine contient plusieurs tirets. Vérifiez qu’il ne cherche pas à imiter une marque.');
  const brands=['paypal','apple','microsoft','google','amazon','ameli','impots','laposte','banque'];
  const labels=host.split('.');
- for(const brand of brands){if(labels.slice(0,-2).includes(brand)&&registrable!==brand){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
+ // Approximation : sans liste des suffixes publics, le domaine enregistrable peut être mal identifié.
  const registrable=labels.length>=2?labels[labels.length-2]||host:host;
+ for(const brand of brands){if(labels.slice(0,-2).includes(brand)&&registrable!==brand){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
  for(const brand of brands){if(registrable!==brand && levenshtein(registrable,brand)===1 && registrable.length>=brand.length-1){flags.push('Le nom de domaine ressemble à "'+brand+'" sans être identique. Vérifiez la source par un canal officiel.');break}}
  return {host,flags};
 }
@@ -158,9 +159,9 @@ function analyze(){
  if(result.error){out.textContent=result.error;$('copyReportBtn').disabled=true;lastReport='';return}
  const {host,flags}=result;
  const heading=document.createElement('p'),badge=document.createElement('span');badge.className='tag '+(flags.length?'warn':'good');badge.textContent=flags.length?'Signaux à examiner':'Aucun signal élémentaire détecté';heading.append(badge);out.append(heading);
- const meter=document.createElement('div');meter.className='meter';const fill=document.createElement('span');fill.style.width=Math.min(100,flags.length*16)+'%';meter.append(fill);out.append(meter);
+ 
  if(flags.length){const list=document.createElement('ul');flags.forEach(f=>{const li=document.createElement('li');li.textContent=f;list.append(li)});out.append(list)}
- else{const p=document.createElement('p');p.textContent='Aucun des signaux élémentaires prévus par cet outil n’a été détecté. Cela ne constitue pas une validation de sécurité.';out.append(p)}
+ else{const p=document.createElement('p');p.textContent='Aucun signal élémentaire de cette liste n’a été détecté. Ce résultat ne vérifie pas la réputation du domaine et ne garantit jamais sa sécurité.';out.append(p)}
  const note=document.createElement('p');note.className='small';note.textContent='Hôte examiné : '+host+' · Analyse locale uniquement · URL complète non conservée.';out.append(note);
  lastReport='SENTINEL-01 — résumé d’analyse\\nHôte : '+host+'\\nRésultat : '+(flags.length?flags.length+' signal(s) à examiner':'aucun signal élémentaire détecté')+'\\n'+(flags.length?flags.map((x,i)=>(i+1)+'. '+x).join('\\n'):'')+'\\nLimite : résultat heuristique, non certifiant. Aucune réputation temps réel consultée.';
  $('copyReportBtn').disabled=false;
@@ -177,7 +178,7 @@ function runSelfTests(){
   {name:'Hôte local',url:'http://localhost',contains:'locale'},
   {name:'Port non standard',url:'https://example.com:8443',contains:'port non standard'},
   {name:'Sous-domaine imitant une marque',url:'https://paypal.login-example.test',contains:'sous-domaine'},
-  {name:'URL invalide',url:'pas-une-url',error:true}
+  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'}
  ];
  const box=$('testResults');box.replaceChildren();let passed=0;
  cases.forEach(t=>{const r=evaluateUrl(t.url);let ok=t.error?!!r.error:t.flag===false?!r.error&&!r.flags.length:!r.error&&r.flags.some(x=>x.toLowerCase().includes(t.contains.toLowerCase()));if(ok)passed++;const p=document.createElement('p');p.textContent=(ok?'✓ ':'✗ ')+t.name;p.style.color=ok?'#55dfb1':'#ff8792';box.append(p)});
