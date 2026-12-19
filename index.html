@@ -24,12 +24,31 @@ label{display:block;color:#c5d8e9;font-size:12px;font-weight:650;margin:13px 0 6
 a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20px 4px}
 @media(min-width:650px){main{padding:28px 22px}.grid{gap:13px}.card{padding:20px}.tile{padding:17px}}
 @media(max-width:370px){.version{font-size:9px;padding:5px 7px}.brand small{letter-spacing:1px}.nav button{font-size:9px}}
+/* v2.5 platform UI */
+:root{--bg:#06111f;--panel:#0d2035;--line:#25445f;--cyan:#62d7ff}
+body{background:radial-gradient(ellipse at 85% 0%,#17456a 0,transparent 34%),linear-gradient(180deg,#071525,var(--bg) 42%)}
+header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
+.hero{padding:18px 4px 20px}.hero h1{max-width:740px;font-size:clamp(32px,8vw,52px)}
+.card{background:linear-gradient(145deg,#102b45f5,#0a1c30);border-color:#2a4d6b;border-radius:20px}
+.tile{background:linear-gradient(145deg,#102943,#0a1d31);border-color:#31536e}
+.nav{grid-template-columns:repeat(7,minmax(0,1fr));background:#061525f5}
+.nav button{font-size:9px}.nav i{font-size:20px}
+.metric{padding:15px;border:1px solid var(--line);border-radius:16px;background:#081a2c}
+.metric strong{display:block;font-size:25px}.metric span{font-size:10px;color:var(--muted)}
+.arch{display:grid;grid-template-columns:1fr;gap:8px}.arch-node{padding:13px;border:1px solid #2e5674;border-radius:14px;background:#0a1d31}.arch-node b{display:block;font-size:13px}.arch-node small{color:var(--muted);font-size:11px}
+.progress{height:8px;background:#20384e;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#35bde9,#62e0b3);width:0}
+.asset-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.asset-row b{display:block;font-size:13px}.asset-row small{color:var(--muted);font-size:11px}
+.icon-btn{min-height:34px;padding:7px 10px;background:#1a3854;color:var(--text);font-size:11px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checkline{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #203d56;font-size:13px}.checkline input{width:18px;height:18px;flex-shrink:0;margin:1px 0 0;accent-color:var(--cyan)}
+@media(min-width:650px){.arch{grid-template-columns:repeat(4,1fr)}.field-grid{grid-template-columns:repeat(3,1fr)}.nav{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+@media(max-width:390px){.nav button{font-size:8px;padding-left:0;padding-right:0}.nav i{font-size:18px}.field-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.4 — FIABILITÉ</div>
+ <div class="version">● VERSION 2.5 — FIABILITÉ</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -88,7 +107,30 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
  <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
  <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie quelques règles de base du moteur sans envoyer de données.</p><button class="secondary" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div><div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.4 · Outil éducatif de prévention, non certifiant.</footer>
+<section id="workspace" class="view">
+<div class="eyebrow">ESPACE DE PILOTAGE · DONNÉES LOCALES</div><h1>Mon espace cyber</h1>
+<p class="muted">Recensez vos équipements, suivez les mesures essentielles et organisez vos prochaines actions.</p>
+<div class="grid"><div class="metric"><strong id="assetCount">0</strong><span>ÉQUIPEMENTS RECENSÉS</span></div><div class="metric"><strong id="baselineCount">0%</strong><span>MESURES VALIDÉES</span></div></div>
+<div class="card"><div class="eyebrow">ARCHITECTURE FONCTIONNELLE</div><h2>Les briques SENTINEL-01</h2><div class="arch">
+<div class="arch-node"><b>01 · Interface</b><small>Application web mobile et PWA</small></div><div class="arch-node"><b>02 · Moteur local</b><small>Règles heuristiques et guides</small></div><div class="arch-node"><b>03 · Données</b><small>Stockage navigateur sur cet appareil</small></div><div class="arch-node"><b>04 · Ressources</b><small>Guides, checklists et export</small></div></div>
+<p class="small">Édition actuelle sans serveur, compte, synchronisation ni réputation distante. Les fonctions connectées nécessiteront une API sécurisée et une revue de confidentialité.</p></div>
+<div class="card"><div class="eyebrow">INVENTAIRE</div><h2>Mes équipements</h2><p class="small">N’ajoutez aucun mot de passe, numéro de série, adresse IP publique ou donnée confidentielle.</p>
+<label for="assetName">Nom de l’équipement</label><input id="assetName" maxlength="60" placeholder="Ex. : iPhone personnel">
+<div class="field-grid"><div><label for="assetType">Catégorie</label><select id="assetType"><option>Smartphone</option><option>Ordinateur</option><option>Tablette</option><option>Box / réseau</option><option>Serveur</option><option>Objet connecté</option><option>Autre</option></select></div><div><label for="assetCriticality">Importance</label><select id="assetCriticality"><option>Essentielle</option><option selected>Importante</option><option>Standard</option></select></div></div>
+<button class="full" id="addAssetBtn">Ajouter à l’inventaire</button><div id="assetList" class="result">Aucun équipement recensé.</div></div>
+<div class="card"><div class="eyebrow">SOCLE DE SÉCURITÉ</div><h2>Ma checklist de prévention</h2><div class="progress"><span id="baselineProgress"></span></div><p class="small" id="baselineSummary">0 mesure validée sur 8</p><div id="baselineList">
+<label class="checkline"><input type="checkbox" data-baseline="updates">Les systèmes et applications sont à jour.</label>
+<label class="checkline"><input type="checkbox" data-baseline="mfa">La MFA est activée sur les comptes importants.</label>
+<label class="checkline"><input type="checkbox" data-baseline="passwords">Les mots de passe sont uniques et gérés de façon sûre.</label>
+<label class="checkline"><input type="checkbox" data-baseline="backup">Une sauvegarde séparée existe et sa restauration est testée.</label>
+<label class="checkline"><input type="checkbox" data-baseline="lock">Les appareils sont verrouillés par code ou biométrie.</label>
+<label class="checkline"><input type="checkbox" data-baseline="recovery">Les moyens de récupération des comptes sont à jour.</label>
+<label class="checkline"><input type="checkbox" data-baseline="wifi">Le Wi-Fi utilise une configuration et un mot de passe robustes.</label>
+<label class="checkline"><input type="checkbox" data-baseline="incident">Je sais comment signaler un incident et qui contacter.</label>
+</div><p class="small">Déclaration personnelle : SENTINEL-01 ne vérifie pas automatiquement ces réglages.</p></div>
+<div class="card"><h2>Exporter mon espace</h2><p class="muted">Télécharge l’inventaire et la checklist enregistrés localement.</p><div class="actions"><button class="secondary" id="exportWorkspaceBtn">Exporter mes données</button><button class="danger" id="clearWorkspaceBtn">Effacer mon espace</button></div></div>
+</section>
+<footer>SENTINEL-01 · VERSION 2.5 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -96,6 +138,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
  <button data-page="assistant" onclick="show('assistant')"><i>✧</i>Assistant</button>
  <button data-page="incident" onclick="show('incident')"><i>⚑</i>Incident</button>
  <button data-page="history" onclick="show('history')"><i>◷</i>Historique</button>
+ <button data-page="workspace" onclick="show('workspace')"><i>▦</i>Espace</button>
  <button data-page="settings" onclick="show('settings')"><i>⚙</i>Infos</button>
 </nav>
 <script>
@@ -118,7 +161,15 @@ function show(id){
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='history')renderHistory();
 }
-function openResource(url){window.open(url,'_blank','noopener,noreferrer');}
+const ASSET_KEY='sentinel01_assets_v1',BASELINE_KEY='sentinel01_baseline_v1';
+function readAssets(){const a=safeRead(ASSET_KEY,[]);return Array.isArray(a)?a:[]}
+function renderAssets(){const box=$('assetList');if(!box)return;box.replaceChildren();const assets=readAssets();$('assetCount').textContent=assets.length;if(!assets.length){box.textContent='Aucun équipement recensé.';return}assets.forEach((a,i)=>{const row=document.createElement('div');row.className='asset-row';const info=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=a.name;sm.textContent=a.type+' · Importance : '+a.criticality;info.append(b,sm);const del=document.createElement('button');del.className='icon-btn';del.textContent='Retirer';del.setAttribute('aria-label','Retirer '+a.name);del.addEventListener('click',()=>{const next=readAssets();next.splice(i,1);safeWrite(ASSET_KEY,next);renderAssets()});row.append(info,del);box.append(row)})}
+function addAsset(){const name=$('assetName').value.trim();if(!name){$('assetName').focus();return}const assets=readAssets();if(assets.length>=50){alert('Limite de 50 équipements atteinte.');return}assets.push({name,type:$('assetType').value,criticality:$('assetCriticality').value,createdAt:new Date().toISOString()});if(!safeWrite(ASSET_KEY,assets)){alert('Stockage indisponible sur cet appareil.');return}$('assetName').value='';renderAssets()}
+function renderBaseline(){const saved=safeRead(BASELINE_KEY,{});let done=0;document.querySelectorAll('[data-baseline]').forEach(x=>{x.checked=saved[x.dataset.baseline]===true;if(x.checked)done++});const total=document.querySelectorAll('[data-baseline]').length,pct=Math.round(done/total*100);$('baselineCount').textContent=pct+'%';$('baselineProgress').style.width=pct+'%';$('baselineSummary').textContent=done+' mesure(s) validée(s) sur '+total}
+function saveBaseline(x){const saved=safeRead(BASELINE_KEY,{});saved[x.dataset.baseline]=x.checked;safeWrite(BASELINE_KEY,saved);renderBaseline()}
+function exportWorkspace(){download('sentinel-01-espace-local.json',JSON.stringify({product:'SENTINEL-01',formatVersion:1,exportedAt:new Date().toISOString(),notice:'Données déclaratives locales, non vérifiées automatiquement.',assets:readAssets(),baseline:safeRead(BASELINE_KEY,{})},null,2),'application/json;charset=utf-8')}
+function clearWorkspace(){if(!confirm('Effacer l’inventaire et la checklist locale ?'))return;try{localStorage.removeItem(ASSET_KEY);localStorage.removeItem(BASELINE_KEY)}catch(e){}renderAssets();renderBaseline()}
+\nfunction openResource(url){window.open(url,'_blank','noopener,noreferrer');}
 function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 function getRetentionDays(){let raw='90';try{raw=localStorage.getItem(RETENTION_KEY)||'90'}catch(e){}const n=Number(raw);return [30,90,365].includes(n)?n:90}
@@ -222,7 +273,7 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('profile').addEventListener('change',setProfile);
+$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));\n$('profile').addEventListener('change',setProfile);
 $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
 $('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETENTION_KEY,$('retentionDays').value)}catch(e){}renderHistory();updateDashboard();});
@@ -236,7 +287,7 @@ $('incidentType').addEventListener('change',renderIncident);
 $('resetIncident').addEventListener('click',()=>document.querySelectorAll('#incidentChecklist input').forEach(x=>x.checked=false));
 $('exportBtn').addEventListener('click',exportHistory);$('clearBtn').addEventListener('click',clearHistory);$('wipeBtn').addEventListener('click',wipeData);
 try{const p=localStorage.getItem(PROFILE_KEY);if(p&&['particulier','entreprise'].includes(p))$('profile').value=p;$('retentionDays').value=String(getRetentionDays())}catch(e){}
-setProfile();updateDashboard();renderIncident();
+setProfile();updateDashboard();renderIncident();renderAssets();renderBaseline();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body></html>
