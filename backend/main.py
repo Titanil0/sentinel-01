@@ -141,10 +141,15 @@ async def call_provider(client: httpx.AsyncClient, provider: str, task: str, age
             timeout=timeout,
         )
         response.raise_for_status()
-        content = response.json()["choices"][0]["message"]["content"]
+        payload = response.json()
+        content = payload["choices"][0]["message"]["content"]
+        citations = payload.get("citations", []) if provider == "perplexity" else []
     if not isinstance(content, str) or not content.strip():
         raise ValueError("Réponse vide ou format non pris en charge.")
-    return {"agent": agent_id, "provider": provider, "model": model, "content": content.strip()}
+    result = {"agent": agent_id, "provider": provider, "model": model, "content": content.strip()}
+    if provider == "perplexity" and citations:
+        result["citations"] = [url for url in citations if isinstance(url, str) and url.startswith("https://")][:10]
+    return result
 
 
 @app.get("/health")
