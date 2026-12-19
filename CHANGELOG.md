@@ -1,5 +1,12 @@
 # Journal des modifications — SENTINEL-01
 
+## 3.2 — Supervision multi-fournisseurs
+- Répartition des rôles entre OpenAI et Mistral lorsqu'ils sont tous deux configurés.
+- Exécution parallèle des agents spécialisés, puis passage de leurs résultats au Superviseur pour une synthèse des convergences, désaccords, risques et vérifications restantes.
+- Sélection multiple des fournisseurs depuis IA Studio et découverte des capacités configurées sur le gateway.
+- Tests automatisés de répartition multi-fournisseurs et de supervision.
+- Toujours en préversion : le gateway n'est pas hébergé, les clés fournisseurs et le jeton doivent être configurés ; les réponses restent à vérifier et ne garantissent pas l'exactitude.
+
 ## 3.1 — Gateway multi-agents et recherche connectée (préversion)
 - Ajout d'un backend FastAPI séparé de GitHub Pages, conteneurisable avec Docker.
 - Ajout d'une API d'orchestration parallèle pour six rôles spécialisés, via OpenAI ou Mistral.
