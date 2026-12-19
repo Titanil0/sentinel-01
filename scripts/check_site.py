@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v3-3-static" not in cache_match.group(1):
+if "sentinel-01-v3-5-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -146,3 +146,11 @@ for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://ww
 if "sentinel-01-v3-4-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
     fail("service worker cache is not v3.4")
 print("PASS: v3.4 smart search and URL analysis routing present")
+
+# v3.5 interaction regressions: one Enter route, accessible animated navigation.
+if html.count("$('url').addEventListener('keydown'") != 1:
+    fail("URL field must have exactly one Enter handler")
+for marker in ("function smartUrlAction()", "function show(id)", "viewEnter", "prefers-reduced-motion", "heading.focus({preventScroll:true})"):
+    if marker not in html:
+        fail(f"interaction improvement missing: {marker}")
+print("PASS: v3.5 navigation, motion accessibility and single URL Enter handler")
