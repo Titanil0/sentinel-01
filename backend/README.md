@@ -1,0 +1,31 @@
+# SENTINEL-01 Intelligence Gateway
+
+Backend FastAPI minimal pour commencer l'orchestration réelle. Il est séparé du site GitHub Pages : Pages ne peut pas exécuter ce serveur Python.
+
+## Fonctions
+- `GET /health` : disponibilité.
+- `GET /v1/capabilities` : connecteurs configurés (présence de clés uniquement).
+- `POST /v1/orchestrate` : exécution parallèle de 1 à 6 rôles spécialisés via un fournisseur compatible Chat Completions (OpenAI ou Mistral).
+- `GET /v1/search?q=...` : recherche Web Brave et retour de titres, URL HTTPS et descriptions.
+
+## Lancer localement
+
+```bash
+cd backend
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# Exporter les variables depuis un gestionnaire de secrets, ne jamais committer .env.
+uvicorn main:app --reload
+```
+
+La configuration réelle des secrets doit être faite dans l'environnement d'hébergement. Ne pas ajouter de clé API à `index.html`, au dépôt, aux captures d'écran ou aux journaux.
+
+## Déploiement
+Construire l'image avec `docker build -t sentinel-gateway backend/`, puis déployer le conteneur sur un hébergeur HTTPS compatible. Définir les secrets `OPENAI_API_KEY` et/ou `MISTRAL_API_KEY`, éventuellement `BRAVE_SEARCH_API_KEY`, ainsi que `CORS_ORIGINS` limité à l'origine de l'application. Configurer un domaine HTTPS et un mécanisme de surveillance avant toute utilisation réelle.
+
+## Limites de sécurité à traiter avant ouverture publique
+Le limiteur de débit inclus est en mémoire et ne convient qu'à un prototype mono-instance. Ajouter une authentification, quotas par utilisateur, limitation distribuée, protection contre abus, gestion des coûts, politiques de conservation, suppression, journalisation expurgée et tests de sécurité. Le contenu envoyé aux fournisseurs externes leur est transmis selon leurs conditions et paramètres de conservation. Ne pas envoyer de secrets, données de santé, informations clients ou documents confidentiels sans base légale, consentement et garanties adaptées.
+
+Les agents ne partagent pas automatiquement leurs résultats entre eux dans cette première API ; la réponse est un ensemble d'analyses parallèles à confronter. Aucune réponse n'est certifiée exacte. La recherche Brave dépend d'une clé et des quotas du fournisseur.
