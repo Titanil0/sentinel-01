@@ -1,6 +1,6 @@
 import unittest
 
-from url_analyzer import inspect_url
+from backend.url_analyzer import inspect_url
 
 
 class URLAnalyzerTests(unittest.TestCase):
