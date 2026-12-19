@@ -2,7 +2,7 @@ name: SENTINEL-01 quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ui/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -31,6 +31,6 @@ jobs:
       - name: Validate backend syntax and tests
         run: |
           python -m compileall -q backend
-          python -m pip install -r backend/requirements.txt pytest
+          python -m pip install -r backend/requirements-dev.txt
           cd backend
           pytest -q
