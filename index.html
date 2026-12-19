@@ -128,7 +128,7 @@ textarea{min-height:112px}
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 3.6 — NOVA CONTEXTUELLE</div>
+ <div class="version">● VERSION 3.7 — NOVA CONTEXTUELLE</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -355,12 +355,8 @@ function launchSearchEngine(engine){
  if(!base)return;
  const q=$('federatedQuery').value.trim();
  const target=q?base+encodeURIComponent(q):base;
- const opened=window.open(target,'_blank','noopener,noreferrer');
- if(!opened){
-  $('gatewaySearchResults').textContent='Ouverture bloquée par le navigateur. Autorisez les fenêtres contextuelles pour ce site ou touchez le lien direct : '+target;
-  const link=document.createElement('a');link.href=target;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir '+engine+' ↗';
-  $('gatewaySearchResults').append(document.createTextNode(' '),link);
- }
+ // Keep navigation directly inside the trusted tap handler (important on iOS Safari).
+ window.open(target,'_blank','noopener,noreferrer');
 }
 function launchProvider(provider){
  const base=AI_ENDPOINTS[provider];if(!base)return;
