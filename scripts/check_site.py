@@ -202,4 +202,9 @@ for marker in ('id="chat"', 'id="generator"', 'id="genMode"', 'id="genCreate"', 
     if marker not in matrix_html:
         fail(f"MATRIX AI hub or generator alternative missing: {marker}")
 print("PASS: MATRIX chatbot hub, multi-modal generator and alternative tool paths")
+for marker in ('id="assetImport"', 'id="assetLibrary"', 'indexedDB.open(MEDIA_DB,1)', 'MAX_MEDIA_BYTES=100*1024*1024', 'credentials:'omit''):
+    if marker not in matrix_html:
+        fail(f"MATRIX local media library guard missing: {marker}")
+print("PASS: MATRIX local media library, file-size guard and no-upload architecture markers")
+
 
