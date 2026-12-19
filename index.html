@@ -29,7 +29,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.1 — DEFENSE</div>
+ <div class="version">● VERSION 2.2 — DEFENSE</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -49,7 +49,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
  <div class="eyebrow">ANALYSE LOCALE · SANS VISITER LE SITE</div><h1>Vérifier une URL</h1>
  <p class="muted">L’adresse est examinée dans votre navigateur. Elle n’est pas envoyée à un service externe et le site n’est pas ouvert.</p>
  <div class="card"><label for="url">Adresse complète</label><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://exemple.fr"><button class="full" id="analyzeBtn">Analyser l’adresse</button><div id="scanResult" class="result" aria-live="polite">Aucune analyse effectuée.</div></div>
- <div class="notice">Un résultat « aucun signal simple détecté » ne signifie pas que le site est sûr. Cette analyse heuristique ne consulte aucune base de réputation ni liste de blocage en temps réel.</div>
+ <div class="actions"><button class="secondary" id="copyReportBtn" type="button" disabled>Copier le résumé</button></div><div class="notice">Un résultat « aucun signal simple détecté » ne signifie pas que le site est sûr. Cette analyse heuristique ne consulte aucune base de réputation ni liste de blocage en temps réel.</div>
  <div class="card"><h2>Avant de cliquer</h2><ul class="muted"><li>Vérifiez le domaine exact, pas seulement le logo ou le nom affiché.</li><li>Méfiez-vous des demandes urgentes de paiement, de mot de passe ou de code.</li><li>En cas de doute, ouvrez le service depuis son application officielle.</li></ul></div>
 </section>
 
@@ -84,11 +84,11 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 
 <section id="settings" class="view">
  <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
- <div class="card"><h2>Fonctions de la version 2.1</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
+ <div class="card"><h2>Fonctions de la version 2.2</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
  <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
- <div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
+ <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie quelques règles de base du moteur sans envoyer de données.</p><button class="secondary" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div><div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.1 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.2 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -127,14 +127,16 @@ function setProfile(){const p=$('profile').value;$('profileHint').textContent=p=
 function recordAnalysis(host,flags){const h=getHistory();h.unshift({host,flags:flags.length,date:new Date().toISOString()});safeWrite(HISTORY_KEY,h.slice(0,100));updateDashboard()}
 function isIPv4(host){const a=host.split('.');return a.length===4&&a.every(x=>/^\d{1,3}$/.test(x)&&Number(x)<=255)}
 function levenshtein(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const tmp=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=tmp}}return row[b.length]}
-function analyze(){
- const raw=$('url').value.trim(),out=$('scanResult');out.replaceChildren();
- let u;try{u=new URL(raw);if(!['http:','https:'].includes(u.protocol)||!u.hostname)throw 0}catch(e){out.textContent='Adresse invalide. Saisissez une URL complète commençant par http:// ou https://.';return}
+function evaluateUrl(raw){
+ let u;try{u=new URL(raw);if(!['http:','https:'].includes(u.protocol)||!u.hostname)throw 0}catch(e){return {error:'Adresse invalide. Saisissez une URL complète commençant par http:// ou https://.'}}
  const host=u.hostname.toLowerCase(),flags=[];
  if(u.protocol!=='https:')flags.push('La connexion n’utilise pas HTTPS. Cela ne prouve pas une fraude, mais les échanges ne bénéficient pas du chiffrement HTTPS.');
  if(u.username||u.password)flags.push('L’URL contient des identifiants avant le nom d’hôte. C’est une technique parfois utilisée pour masquer la destination réelle.');
  if(host.split('.').some(x=>x.startsWith('xn--')))flags.push('Le domaine utilise un encodage internationalisé (punycode). Vérifiez attentivement les caractères et l’orthographe.');
- if(isIPv4(host))flags.push('La destination utilise une adresse IPv4 plutôt qu’un nom de domaine habituel.');
+ if(/[\\u0400-\\u04FF]/.test(host)&&/[a-z]/i.test(host))flags.push('Le nom d’hôte mélange des caractères latins et cyrilliques. Des caractères visuellement proches peuvent servir à imiter un domaine.');
+ if(host==='localhost'||host.endsWith('.localhost')||host==='0.0.0.0'||host==='127.0.0.1')flags.push('La destination est une adresse locale ou de boucle locale, pas un site public habituel.');
+ if(host.includes(':')&&host.startsWith('['))flags.push('La destination utilise une adresse IPv6 littérale. Vérifiez que cette adresse est attendue.');
+ if(isIPv4(host)){flags.push('La destination utilise une adresse IPv4 plutôt qu’un nom de domaine habituel.');const a=host.split('.').map(Number);if(a[0]===10||a[0]===127||a[0]===0||(a[0]===192&&a[1]===168)||(a[0]===172&&a[1]>=16&&a[1]<=31))flags.push('Cette adresse appartient à une plage IPv4 privée ou réservée localement.')}
  if(host.length>55)flags.push('Le nom d’hôte est particulièrement long.');
  if(host.split('.').length>5)flags.push('Le nom d’hôte comporte de nombreux sous-domaines. Identifiez le domaine enregistré réel.');
  if(['bit.ly','tinyurl.com','t.co','is.gd','cutt.ly','ow.ly','rebrand.ly','rb.gy'].includes(host))flags.push('Il s’agit d’un raccourcisseur d’URL : la destination finale n’est pas visible dans cette analyse.');
@@ -143,15 +145,45 @@ function analyze(){
  if(/%[0-9a-f]{2}/i.test(u.pathname+u.search))flags.push('Le chemin ou les paramètres contiennent des caractères encodés. Ce n’est pas nécessairement dangereux, mais la destination est moins lisible.');
  if((host.match(/-/g)||[]).length>=3)flags.push('Le nom de domaine contient plusieurs tirets. Vérifiez qu’il ne cherche pas à imiter une marque.');
  const brands=['paypal','apple','microsoft','google','amazon','ameli','impots','laposte','banque'];
- const registrable=host.split('.').slice(-2,-1)[0]||host;
+ const labels=host.split('.');
+ for(const brand of brands){if(labels.slice(0,-1).includes(brand)&&!host.startsWith(brand+'.')){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
+ const registrable=labels.length>=2?labels[labels.length-2]||host:host;
  for(const brand of brands){if(registrable!==brand && levenshtein(registrable,brand)===1 && registrable.length>=brand.length-1){flags.push('Le nom de domaine ressemble à "'+brand+'" sans être identique. Vérifiez la source par un canal officiel.');break}}
+ return {host,flags};
+}
+let lastReport='';
+function analyze(){
+ const raw=$('url').value.trim(),out=$('scanResult');out.replaceChildren();
+ const result=evaluateUrl(raw);
+ if(result.error){out.textContent=result.error;$('copyReportBtn').disabled=true;lastReport='';return}
+ const {host,flags}=result;
  const heading=document.createElement('p'),badge=document.createElement('span');badge.className='tag '+(flags.length?'warn':'good');badge.textContent=flags.length?'Signaux à examiner':'Aucun signal élémentaire détecté';heading.append(badge);out.append(heading);
  const meter=document.createElement('div');meter.className='meter';const fill=document.createElement('span');fill.style.width=Math.min(100,flags.length*16)+'%';meter.append(fill);out.append(meter);
  if(flags.length){const list=document.createElement('ul');flags.forEach(f=>{const li=document.createElement('li');li.textContent=f;list.append(li)});out.append(list)}
  else{const p=document.createElement('p');p.textContent='Aucun des signaux élémentaires prévus par cet outil n’a été détecté. Cela ne constitue pas une validation de sécurité.';out.append(p)}
  const note=document.createElement('p');note.className='small';note.textContent='Hôte examiné : '+host+' · Analyse locale uniquement · URL complète non conservée.';out.append(note);
+ lastReport='SENTINEL-01 — résumé d’analyse\\nHôte : '+host+'\\nRésultat : '+(flags.length?flags.length+' signal(s) à examiner':'aucun signal élémentaire détecté')+'\\n'+(flags.length?flags.map((x,i)=>(i+1)+'. '+x).join('\\n'):'')+'\\nLimite : résultat heuristique, non certifiant. Aucune réputation temps réel consultée.';
+ $('copyReportBtn').disabled=false;
  recordAnalysis(host,flags);
 }
+function runSelfTests(){
+ const cases=[
+  {name:'URL HTTPS standard',url:'https://example.com',flag:false},
+  {name:'HTTP sans chiffrement',url:'http://example.com',contains:'HTTPS'},
+  {name:'Identifiants dans l’URL',url:'https://user:pass@example.com',contains:'identifiants'},
+  {name:'Raccourcisseur',url:'https://bit.ly/abc',contains:'raccourcisseur'},
+  {name:'Domaine punycode',url:'https://xn--e1afmkfd.xn--p1ai',contains:'punycode'},
+  {name:'Adresse IPv4',url:'http://203.0.113.5',contains:'IPv4'},
+  {name:'Hôte local',url:'http://localhost',contains:'locale'},
+  {name:'Port non standard',url:'https://example.com:8443',contains:'port non standard'},
+  {name:'Sous-domaine imitant une marque',url:'https://paypal.login-example.test',contains:'sous-domaine'},
+  {name:'URL invalide',url:'pas-une-url',error:true}
+ ];
+ const box=$('testResults');box.replaceChildren();let passed=0;
+ cases.forEach(t=>{const r=evaluateUrl(t.url);let ok=t.error?!!r.error:t.flag===false?!r.error&&!r.flags.length:!r.error&&r.flags.some(x=>x.toLowerCase().includes(t.contains.toLowerCase()));if(ok)passed++;const p=document.createElement('p');p.textContent=(ok?'✓ ':'✗ ')+t.name;p.style.color=ok?'#55dfb1':'#ff8792';box.append(p)});
+ const summary=document.createElement('b');summary.textContent=passed+'/'+cases.length+' tests réussis';box.prepend(summary);
+}
+
 function assistantAnswer(q){
  const s=q.toLowerCase();
  if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
@@ -177,6 +209,8 @@ $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
 $('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETENTION_KEY,$('retentionDays').value)}catch(e){}renderHistory();updateDashboard();});
 $('analyzeBtn').addEventListener('click',analyze);
+$('copyReportBtn').addEventListener('click',()=>{if(lastReport&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(()=>alert('Résumé copié.')).catch(()=>alert('Copie impossible sur ce navigateur.'))}else if(lastReport){alert('La copie n’est pas disponible dans ce navigateur.')}});
+$('runTestsBtn').addEventListener('click',runSelfTests);
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
 $('sendBtn').addEventListener('click',sendChat);
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
