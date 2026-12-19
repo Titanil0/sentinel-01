@@ -138,3 +138,11 @@ for provider_marker in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PERPLEXITY_API_K
         fail(f"backend provider integration missing {provider_marker}")
 print("PASS: v3.3 multi-provider UI and server adapters present")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
+
+# v3.4 smart search / URL routing
+for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
+    if required not in html:
+        fail(f"smart search flow missing: {required}")
+if "sentinel-01-v3-4-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
+    fail("service worker cache is not v3.4")
+print("PASS: v3.4 smart search and URL analysis routing present")
