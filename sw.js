@@ -12,5 +12,5 @@ self.addEventListener('fetch',event=>{
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{
     if(response.ok && response.type==='basic'){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}
     return response;
-  }).catch(()=>caches.match('./index.html'))));
+  }).catch(()=>req.mode==='navigate'?caches.match('./index.html'):new Response('Ressource indisponible hors ligne.',{status:503,headers:{'content-type':'text/plain; charset=utf-8'}})));
 });
