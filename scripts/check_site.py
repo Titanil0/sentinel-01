@@ -127,7 +127,7 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.6 — NOVA CONTEXTUELLE" not in html:
+if "VERSION 3.9 — NOVA CONTEXTUELLE" not in html:
     fail("version 3.1 label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
     if f'id="{required_id}"' not in html:
@@ -174,6 +174,9 @@ smoke = ROOT / "scripts" / "smoke_check.py"
 if not smoke.is_file():
     fail("public operational smoke-check script missing")
 smoke_source = smoke.read_text(encoding="utf-8").replace(" ", "")
+cache_marker = cache_match.group(1).encode("utf-8")
+if cache_marker not in smoke.read_bytes():
+    fail("public smoke-check cache marker does not match the service worker")
 for marker in ("RETRIES=3", "TIMEOUT=15", "HTTP200", "notuser"):
     if marker not in smoke_source:
         fail(f"operational smoke-check guard missing: {marker}")

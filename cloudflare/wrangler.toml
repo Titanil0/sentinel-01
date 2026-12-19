@@ -1,0 +1,10 @@
+name = "sentinel-01-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGINS = "https://titanil0.github.io"
+AI_MODEL = "@cf/openai/gpt-oss-20b"

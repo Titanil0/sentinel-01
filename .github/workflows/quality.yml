@@ -2,7 +2,7 @@ name: SENTINEL-01 quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ui/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -26,9 +26,11 @@ jobs:
           node-version: "22"
       - name: Validate application files and inline JavaScript
         run: python scripts/check_site.py
+      - name: Validate interface structure and accessibility basics
+        run: python scripts/check_ui.py
       - name: Validate backend syntax and tests
         run: |
           python -m compileall -q backend
-          python -m pip install -r backend/requirements.txt pytest
+          python -m pip install -r backend/requirements-dev.txt
           cd backend
           pytest -q

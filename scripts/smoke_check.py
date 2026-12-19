@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 BASE=os.getenv("SITE_URL","https://titanil0.github.io/sentinel-01/").rstrip("/")+"/"
 TIMEOUT=15
 RETRIES=3
-REQUIRED={"index.html":("text/html",b"SENTINEL-01"),"manifest.webmanifest":("application/manifest+json",b"SENTINEL-01"),"sw.js":("javascript",b"sentinel-01-v3-6-static"),"privacy.html":("text/html",b"Confidentialit"),"terms.html":("text/html",b"Conditions")}
+REQUIRED={"index.html":("text/html",b"SENTINEL-01"),"manifest.webmanifest":("application/manifest+json",b"SENTINEL-01"),"sw.js":("javascript",b"sentinel-01-v3-9-static"),"privacy.html":("text/html",b"Confidentialit"),"terms.html":("text/html",b"Conditions")}
 def fetch(path):
  last=None
  for attempt in range(RETRIES):

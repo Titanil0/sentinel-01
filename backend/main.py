@@ -78,6 +78,13 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list, max_length=12)
 
 
+class NovaRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=MAX_TASK_CHARS)
+    context: str = Field(default="", max_length=3000)
+    provider: Literal["openai", "mistral", "claude", "gemini", "perplexity"] = "openai"
+    history: list[ChatMessage] = Field(default_factory=list, max_length=12)
+
+
 class OrchestrateRequest(BaseModel):
     task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
     agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
@@ -206,6 +213,38 @@ async def chat(body: ChatRequest, request: Request):
     return {"reply": result["content"], "provider": body.provider, "model": model, "agent": body.agent, "history_persisted": False}
 
 
+@app.post("/v1/nova/assist")
+async def nova_assist(body: NovaRequest, request: Request):
+    """NOVA remote assistance; request-scoped history only, never persisted."""
+    require_gateway_token(request)
+    rate_limit(request)
+    api_key, model, _ = provider_config(body.provider)
+    del api_key
+    transcript = []
+    for item in body.history:
+        transcript.append(("Utilisateur" if item.role == "user" else "NOVA") + ": " + item.content)
+    transcript.append("Utilisateur: " + body.message)
+    task = (
+        "Tu es NOVA, copilote de prévention cybersécurité de SENTINEL-01. "
+        "Réponds en français simple, avec empathie et étapes concrètes. "
+        "Ne prétends jamais avoir scanné l'appareil, vérifié une URL en direct ou contacté un organisme. "
+        "Ne demande jamais de mot de passe, code MFA, clé API ou donnée bancaire. "
+        "Pour une compromission suspectée, donne des mesures prudentes et oriente vers les canaux officiels. "
+        "Distingue les faits fournis, les hypothèses et les limites. "
+        "Si un contexte d’analyse SENTINEL est fourni, explique ses signaux sans le présenter comme une preuve de malveillance. "
+        "Contexte d’analyse SENTINEL :\\n" + (body.context.strip() or "Aucun contexte fourni.") + "\\n"
+        "Conversation récente :\\n" + "\\n".join(transcript)
+    )
+    async with httpx.AsyncClient() as client:
+        try:
+            result = await call_provider(client, body.provider, task, "security")
+        except httpx.HTTPStatusError as exc:
+            raise HTTPException(status_code=502, detail=f"Le fournisseur a répondu avec le statut {exc.response.status_code}.") from exc
+        except (httpx.HTTPError, KeyError, ValueError) as exc:
+            raise HTTPException(status_code=502, detail=f"Échec du connecteur : {type(exc).__name__}.") from exc
+    return {"reply": result["content"], "provider": body.provider, "model": model, "history_persisted": False}
+
+
 @app.post("/v1/orchestrate")
 async def orchestrate(body: OrchestrateRequest, request: Request):
     require_gateway_token(request)
@@ -289,4 +328,64 @@ async def search(request: Request, q: str = Query(min_length=2, max_length=300))
             if item.get("url", "").startswith("https://")
         ],
         "source": "Brave Search API",
+    }
+
+
+# URL inspection endpoint — target URLs are never fetched by this service.
+try:
+    from .url_analyzer import inspect_url
+except ImportError:  # supports `uvicorn main:app` from the backend directory
+    from url_analyzer import inspect_url
+
+
+class URLAnalysisRequest(BaseModel):
+    url: str = Field(min_length=3, max_length=2048)
+
+
+async def check_google_safe_browsing(url: str) -> dict:
+    """Optional reputation lookup; sends only the submitted URL to Google's API."""
+    api_key = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY", "").strip()
+    if not api_key:
+        return {"status": "not_configured", "provider": "google_safe_browsing", "matches": []}
+    endpoint = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
+    payload = {
+        "client": {"clientId": "sentinel-01", "clientVersion": APP_VERSION},
+        "threatInfo": {
+            "threatTypes": ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
+            "platformTypes": ["ANY"],
+            "threatEntryTypes": ["URL"],
+            "threatEntries": [{"url": url}],
+        },
+    }
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(8.0, connect=3.0)) as client:
+            response = await client.post(endpoint, params={"key": api_key}, json=payload)
+            response.raise_for_status()
+            matches = response.json().get("matches", [])
+        return {
+            "status": "match" if matches else "no_match",
+            "provider": "google_safe_browsing",
+            "matches": [
+                {"threat_type": item.get("threatType", "UNKNOWN"), "platform": item.get("platformType", "UNKNOWN")}
+                for item in matches[:10]
+            ],
+        }
+    except (httpx.HTTPError, ValueError):
+        return {"status": "unavailable", "provider": "google_safe_browsing", "matches": []}
+
+
+@app.post("/v1/url/analyze")
+async def analyze_url(body: URLAnalysisRequest, request: Request):
+    require_gateway_token(request)
+    rate_limit(request)
+    try:
+        result = inspect_url(body.url)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    reputation = await check_google_safe_browsing(result["normalized_url"])
+    return {
+        "analysis": result,
+        "reputation": reputation,
+        "engine": "sentinel-heuristics",
+        "reputation_checked": reputation["status"] in {"match", "no_match"},
     }
