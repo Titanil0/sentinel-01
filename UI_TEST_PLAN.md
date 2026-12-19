@@ -18,18 +18,19 @@ python scripts/check_ui.py
 ```
 
 ## Recette manuelle sur iPhone (Safari)
-1. Ouvrir l'application et parcourir les sept vues via la barre de navigation.
-2. Vérifier qu'aucun contenu n'est masqué par la barre inférieure ou l'encoche.
-3. Dans Analyse URL, essayer une adresse de test et vérifier que l'analyse reste locale et n'ouvre pas la destination.
-4. Dans NOVA, envoyer une question, utiliser une action rapide, puis réinitialiser la conversation.
-5. Dans Ressources, rechercher un organisme, changer de catégorie et ouvrir une ressource officielle.
-6. Dans Incidents, changer de scénario et cocher/décocher les mesures.
-7. Dans Espace, ajouter puis supprimer un équipement et un événement; recharger la page et vérifier la persistance.
-8. Exporter les données, puis vérifier que l'effacement demande une confirmation.
-9. Dans Historique, filtrer, exporter et effacer après confirmation.
-10. Dans IA Studio, générer un brief hors ligne; ne tester les fonctions distantes qu'avec un gateway HTTPS de test et un jeton temporaire.
-11. Recharger l'application hors ligne après une première visite pour contrôler le cache PWA.
-12. Répéter en orientation portrait/paysage et avec la taille de texte iOS agrandie.
+1. Parcourir les huit entrées de la barre de navigation : Accueil, URL, Assistant, IA Studio, Incident, Historique, Espace et Infos.
+2. Depuis l'accueil, ouvrir aussi la vue Apprendre (elle existe comme neuvième vue, mais n'est pas une entrée de la barre inférieure).
+3. Vérifier qu'aucun contenu n'est masqué par la barre inférieure ou l'encoche.
+4. Dans Analyse URL, essayer une adresse de test et vérifier que l'analyse reste locale et n'ouvre pas la destination.
+5. Dans NOVA, envoyer une question, utiliser une action rapide, puis réinitialiser la conversation.
+6. Dans Apprendre / Ressources, rechercher un organisme, changer de catégorie et ouvrir une ressource officielle.
+7. Dans Incidents, changer de scénario et cocher/décocher les mesures.
+8. Dans Espace, ajouter puis supprimer un équipement et un événement; recharger la page et vérifier la persistance.
+9. Dans Infos, exporter les données, puis vérifier que l'effacement demande une confirmation.
+10. Dans Historique, filtrer, exporter et effacer après confirmation.
+11. Dans IA Studio, générer un brief hors ligne; ne tester les fonctions distantes qu'avec un gateway HTTPS de test et un jeton temporaire.
+12. Recharger l'application hors ligne après une première visite pour contrôler le cache PWA.
+13. Répéter en orientation portrait/paysage et avec la taille de texte iOS agrandie.
 
 ## Critères de validation
 - Aucun bouton sans réaction ou action annoncée.
