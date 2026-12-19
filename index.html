@@ -577,12 +577,12 @@ function addNovaAction(label,action){
 }
 function routeNovaIntent(q){
  const s=q.trim().toLowerCase();
- if(/^(nova[, ]*)?google[.! ]*$/.test(s)){addNovaAction('Ouvrir Google ↗',()=>window.location.assign('https://www.google.com/'));return true;}
+ if(/^(nova[, ]*)?google[.! ]*$/.test(s)){window.location.assign('https://www.google.com/');return true;}
  const urlMatch=q.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
  if(urlMatch){const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\./i,'https://www.');show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;}
  if(/\b(recherche|cherche|trouve|chercher|sur le web|sur internet)\b/.test(s)){
   const query=q.replace(/^(nova[, ]*)?(recherche|cherche|trouve|chercher)\s*/i,'').replace(/\b(sur google|sur le web|sur internet)\b/ig,'').trim();
-  if(query.length>=2){addNovaAction('Rechercher sur Google ↗',()=>window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query)));return true;}
+  if(query.length>=2){window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query));return true;}
  }
  return false;
 }
