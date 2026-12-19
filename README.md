@@ -91,3 +91,8 @@ Consultez [GLOBAL_TECHNOLOGY_PROGRAM.md](./GLOBAL_TECHNOLOGY_PROGRAM.md) pour la
 - Studios locaux : planification Agent Control, mini-jeu, synthèse audio, dessin PNG, lecteur radio par URL, prévisualisation vidéo, aperçu caméra sur consentement et carnet local.
 - Les agents IA distants, la génération vidéo et les superviseurs connectés nécessitent un backend privé et des fournisseurs configurés.
 - Architecture : [`MATRIX_ARCHITECTURE.md`](./MATRIX_ARCHITECTURE.md).
+
+
+## MATRIX — fédération multi-IA et chatbots
+
+La cible de collaboration est décrite dans [MATRIX_FEDERATION_ARCHITECTURE.md](./MATRIX_FEDERATION_ARCHITECTURE.md) : chatbots spécialisés, fournisseurs interchangeables, orchestration, validation indépendante, événements temps réel et contrôle humain. Le gateway ajoute `POST /v1/chat` pour un chatbot spécialisé à historique transmis par le client et non persisté côté serveur. Les services externes restent inactifs tant que le backend n'est pas déployé et configuré avec des secrets serveur. Aucune collaboration externe n'est présentée comme active par défaut.
