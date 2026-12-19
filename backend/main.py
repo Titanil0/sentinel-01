@@ -179,10 +179,9 @@ async def orchestrate(body: OrchestrateRequest, request: Request):
 
 
 @app.get("/v1/search")
-async def search(q: str = Query(min_length=2, max_length=300), request: Request = None):
-    if request is not None:
-        require_gateway_token(request)
-        rate_limit(request)
+async def search(request: Request, q: str = Query(min_length=2, max_length=300)):
+    require_gateway_token(request)
+    rate_limit(request)
     api_key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="Le connecteur de recherche Brave n'est pas configuré.")
