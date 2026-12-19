@@ -104,3 +104,10 @@ Le studio MATRIX contient maintenant une interface de chatbot configurable : URL
 
 ### Génération collaborative MATRIX
 Dans AI Generator Lab, le mode « Lancer la collaboration IA » utilise `POST /v1/orchestrate` pour distribuer une même demande aux fournisseurs et rôles sélectionnés, puis demander une synthèse au superviseur lorsque le rôle correspondant est activé. Les résultats et erreurs de chaque agent sont affichés séparément. Le mode exige un gateway déployé, son jeton et les clés serveur des fournisseurs sélectionnés. Les appels peuvent entraîner des coûts ; le nombre d'agents et de fournisseurs sélectionnés augmente la consommation. Les sorties doivent être vérifiées : la synthèse n'est pas une garantie d'exactitude.
+
+
+## Espace projets MATRIX et offre professionnelle
+
+Le studio Workspace comprend désormais un gestionnaire de projets local : création, brief, notes/décisions, sélection, sauvegarde de versions et import/export JSON (fichier limité à 1 Mo à l'import). Les projets restent dans le stockage local du navigateur ; ils ne sont ni synchronisés ni partagés entre appareils. Les jetons d'accès ne sont pas inclus dans les exports.
+
+La grille de prix proposée et les conditions nécessaires à une commercialisation responsable sont documentées dans [PRICING.md](./PRICING.md). Les prix sont des hypothèses commerciales, pas des abonnements actuellement disponibles. L'authentification, les équipes multi-utilisateurs, le backend hébergé, la facturation et les fournisseurs IA réels restent des prérequis avant toute vente.
