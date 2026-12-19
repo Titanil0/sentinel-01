@@ -1,5 +1,11 @@
 # Journal des modifications — SENTINEL-01
 
+## 2.6 — Registre local des incidents
+- Ajout d’un registre local de 30 événements maximum avec catégorie, état et prochaine action.
+- Suppression individuelle, compteur et intégration à l’export JSON de l’espace.
+- Mise à jour du cache PWA et des contrôles qualité.
+- Limites : saisie déclarative, aucun signalement externe, aucune alerte ni collaboration multi-utilisateur.
+
 ## 2.5 — Espace de pilotage et architecture produit
 - Refonte visuelle progressive : cartes, métriques, navigation à sept entrées et mise en page adaptative.
 - Nouvel espace de pilotage avec vue d’architecture fonctionnelle.
