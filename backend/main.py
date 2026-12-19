@@ -48,8 +48,8 @@ PROVIDERS = {
         "default_model": "mistral-small-latest",
         "default_base": "https://api.mistral.ai/v1",
     },
-    "claude": {"key_env": "ANTHROPIC_API_KEY", "model_env": "CLAUDE_MODEL", "base_env": "CLAUDE_BASE_URL", "default_model": "claude-3-5-haiku-latest", "default_base": "https://api.anthropic.com/v1"},
-    "gemini": {"key_env": "GEMINI_API_KEY", "model_env": "GEMINI_MODEL", "base_env": "GEMINI_BASE_URL", "default_model": "gemini-2.0-flash", "default_base": "https://generativelanguage.googleapis.com/v1beta"},
+    "claude": {"key_env": "ANTHROPIC_API_KEY", "model_env": "CLAUDE_MODEL", "base_env": "CLAUDE_BASE_URL", "default_model": "claude-haiku-4-5-20251001", "default_base": "https://api.anthropic.com/v1"},
+    "gemini": {"key_env": "GEMINI_API_KEY", "model_env": "GEMINI_MODEL", "base_env": "GEMINI_BASE_URL", "default_model": "gemini-2.5-flash", "default_base": "https://generativelanguage.googleapis.com/v1beta"},
     "perplexity": {"key_env": "PERPLEXITY_API_KEY", "model_env": "PERPLEXITY_MODEL", "base_env": "PERPLEXITY_BASE_URL", "default_model": "sonar", "default_base": "https://api.perplexity.ai"},
 }
 
