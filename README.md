@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 2.3
+# SENTINEL-01 — Version 2.4
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -10,9 +10,11 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 - `privacy.html` et `terms.html` : informations de transparence.
 
 ## Fonctionnalités
+- Cibles tactiles de navigation renforcées et état de page annoncé aux lecteurs d'écran.
+- Détection améliorée de certaines plages IPv4 spéciales et de suffixes multi-niveaux fréquents (liste partielle, non équivalente à la Public Suffix List).
 - Interface mobile clarifiée, accès direct aux informations et navigation améliorée.
 - Correction du moteur d’analyse et suppression d’une jauge pouvant suggérer un score de sécurité.
-- Deux autotests supplémentaires (imitation de marque et IPv6).
+- Quatre cas de régression supplémentaires, gestion élargie des plages IPv4 et suffixes multi-niveaux fréquents.
 1. Analyse heuristique locale d’URL sans visiter la destination.
 2. Assistant de prévention hors ligne à réponses prédéfinies.
 3. Plans de réponse aux incidents selon six scénarios.
@@ -23,7 +25,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 8. Filtre de l’historique par nom d’hôte.
 9. Conservation de l’historique réglable (30, 90 ou 365 jours).
 10. Contrôles heuristiques complémentaires des hôtes locaux, plages IPv4 privées et sous-domaines trompeurs.
-11. Résumé d’analyse copiable et 12 autotests locaux.
+11. Résumé d’analyse copiable et 16 autotests locaux.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
