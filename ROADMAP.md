@@ -5,6 +5,14 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 3.3 — Cinq fournisseurs IA [adaptateurs et interface livrés, validation/déploiement restants]
+- Connecteurs OpenAI, Mistral, Claude (Anthropic), Gemini (Google) et Perplexity.
+- Protocoles natifs Claude Messages et Gemini generateContent ; Chat Completions pour OpenAI, Mistral et Perplexity.
+- Conservation et affichage des citations HTTPS fournies par Perplexity.
+- Tests unitaires simulés des trois protocoles ajoutés.
+- Restent à faire : tests avec comptes fournisseurs réels, secrets, hébergement, gestion des coûts, identité utilisateur, observabilité et audit.
+
+
 ### 3.2 — Supervision multi-fournisseurs [backend prototype livré, validation/déploiement restants]
 - Répartition des agents entre OpenAI et Mistral, exécution parallèle et synthèse du Superviseur à partir des analyses terminées.
 - Découverte des fournisseurs configurés et recherche Brave depuis l'interface connectée.
