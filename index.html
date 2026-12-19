@@ -128,7 +128,7 @@ textarea{min-height:112px}
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 3.6 — NOVA CONTEXTUELLE</div>
+ <div class="version">● VERSION 3.8 — ORCHESTRATION & RECHERCHE</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -174,7 +174,7 @@ textarea{min-height:112px}
  <button class="secondary" onclick="quickAsk('Je veux sécuriser mon téléphone')">📱 Sécuriser mon appareil</button>
  <button class="secondary" onclick="quickAsk('Je veux parler à un humain')">🧑‍💻 Contacter un spécialiste</button>
  </div>
- <label for="question">Votre message à NOVA</label><textarea id="question" rows="3" placeholder="Écrivez votre question…"></textarea><button class="full" id="sendBtn">Envoyer à NOVA</button>
+ <label for="question">Votre message à NOVA</label><textarea id="question" rows="3" placeholder="Posez une question sur n’importe quel sujet…"></textarea><div class="actions"><button class="secondary" id="micBtn" type="button" aria-label="Dicter un message">🎙️ Dicter</button><button class="secondary" id="speakBtn" type="button">🔊 Lire la dernière réponse</button></div><p class="small" id="voiceStatus" aria-live="polite">Dictée et lecture vocale selon les capacités de votre navigateur.</p><button class="full" id="sendBtn">Envoyer à NOVA</button>
  <div id="novaActions" class="result" hidden></div>
  </div>
  <div class="card"><div class="eyebrow">PORTAIL DE CONFIANCE · NAVIGATEUR GUIDÉ</div><h2>Explorer les ressources officielles</h2><p class="small">Recherchez un organisme ou un sujet. Les destinations sont prédéfinies et vérifiées dans le code ; SENTINEL n’ouvre jamais une adresse copiée depuis un message suspect.</p>
@@ -183,7 +183,7 @@ textarea{min-height:112px}
  <div class="nova-status" id="novaStatus" aria-live="polite">Choisissez une ressource pour ouvrir le site officiel dans cet onglet.</div>
  <div class="resource-note">Sécurité : l’application n’envoie pas votre recherche à ces organismes. Vérifiez les informations demandées par le site avant de transmettre des données.</div>
  </div>
- <p class="small">NOVA est un personnage d’interface et un assistant à règles prédéfinies, pas une IA conversationnelle connectée. Aucune conversation n’est envoyée à un serveur.</p>
+ <p class="small">NOVA peut utiliser le moteur IA SENTINEL lorsqu’un gateway sécurisé est configuré. Sans connexion, elle indique clairement que ses réponses sont limitées. Les conversations ne sont pas conservées sur un serveur par cette interface.</p>
 </section>
 
 <section id="incident" class="view">
@@ -219,19 +219,19 @@ textarea{min-height:112px}
  <div class="agent-card"><label><input type="checkbox" data-agent="product"><span>🎨 Designer produit</span></label><small>Expérience, accessibilité et parcours utilisateur.</small></div>
  <div class="agent-card"><label><input type="checkbox" data-agent="synth" checked><span>🧠 Superviseur / synthèse</span></label><small>Confronte les conclusions et prépare une décision.</small></div></div>
  <button class="full" id="buildMissionBtn">Construire le plan multi-agents</button><div id="missionOutput" class="result command-output" aria-live="polite">Le plan de mission apparaîtra ici. Cette étape prépare les consignes ; elle ne lance pas encore plusieurs modèles automatiquement.</div><button class="secondary full" id="copyMissionBtn" type="button">Copier le brief pour les agents</button></div>
- <div class="card"><div class="eyebrow">02 · RECHERCHE FÉDÉRÉE</div><h2>Interroger plusieurs moteurs</h2><label for="federatedQuery">Votre recherche</label><input id="federatedQuery" type="search" maxlength="1000" placeholder="Sujet à rechercher sur le Web…"><p class="small">Chaque bouton transmet votre requête au service sélectionné. Les résultats restent sur son site : SENTINEL ne les agrège pas encore automatiquement.</p><button class="full" id="gatewaySearchBtn">Rechercher avec Brave via le gateway</button><div id="gatewaySearchResults" class="result" aria-live="polite">Les résultats de recherche connectés apparaîtront ici après configuration du gateway.</div><div class="engine-row"><button class="secondary" data-engine="google">Google ↗</button><button class="secondary" data-engine="bing">Bing ↗</button><button class="secondary" data-engine="ddg">DuckDuckGo ↗</button><button class="secondary" data-engine="brave">Brave Search ↗</button></div></div>
- <div class="card"><div class="eyebrow">03 · IA EXTERNES</div><h2>Atelier multi-modèles</h2><p class="small">Lancez la même mission dans différents assistants. Les connexions API ne sont pas encore configurées ; ces raccourcis ouvrent les services officiels.</p><div class="provider-grid">
+ <div class="card"><div class="eyebrow">02 · RECHERCHE FÉDÉRÉE</div><h2>Interroger plusieurs moteurs</h2><label for="federatedQuery">Votre recherche</label><input id="federatedQuery" type="search" maxlength="1000" placeholder="Sujet à rechercher sur le Web…"><p class="small">Chaque bouton transmet votre requête au service sélectionné. Les résultats restent sur son site : SENTINEL ne les agrège pas encore automatiquement.</p><div class="engine-row"><button class="secondary" data-engine="google">Google ↗</button></div></div>
+ <div class="card"><div class="eyebrow">03 · IA EXTERNES</div><h2>Atelier multi-modèles</h2><p class="small">Les raccourcis ouvrent les services officiels. Ils ne constituent pas des connexions API : aucun échange de données n’est automatisé avec ces fournisseurs.</p><div class="provider-grid">
  <div class="provider-card"><b>OpenAI · ChatGPT</b><small>Raisonnement, rédaction et analyse.</small><button class="secondary" data-provider="chatgpt">Ouvrir ChatGPT ↗</button></div>
  <div class="provider-card"><b>Perplexity</b><small>Recherche Web et réponses avec sources.</small><button class="secondary" data-provider="perplexity">Ouvrir Perplexity ↗</button></div>
  <div class="provider-card"><b>Mistral · Le Chat</b><small>Assistant IA et modèles Mistral.</small><button class="secondary" data-provider="mistral">Ouvrir Le Chat ↗</button></div>
  <div class="provider-card"><b>Google · Gemini</b><small>Assistant multimodal et recherche assistée.</small><button class="secondary" data-provider="gemini">Ouvrir Gemini ↗</button></div>
  <div class="provider-card"><b>Anthropic · Claude</b><small>Analyse, synthèse et documents.</small><button class="secondary" data-provider="claude">Ouvrir Claude ↗</button></div>
- <div class="provider-card"><b>Microsoft · Copilot</b><small>Assistant de l’écosystème Microsoft.</small><button class="secondary" data-provider="copilot">Ouvrir Copilot ↗</button></div></div><div class="notice">La comparaison est manuelle dans cette version. Aucun fournisseur n’est connecté à SENTINEL et aucune réponse n’est présentée comme générée par lui à l’intérieur de l’application.</div></div>
+ <div class="provider-card"><b>Microsoft · Copilot</b><small>Assistant de l’écosystème Microsoft.</small><button class="secondary" data-provider="copilot">Ouvrir Copilot ↗</button></div></div><div class="notice">La comparaison est manuelle dans cette version. Aucun fournisseur n’est connecté à SENTINEL et aucune réponse n’est présentée comme générée par lui à l’intérieur de l’application. Fournisseur actuellement pris en charge : Cloudflare Workers AI, accessible via le gateway SENTINEL configuré. Les autres services listés sont des raccourcis externes et ne sont pas connectés à l’application.</div></div>
  <div class="card"><div class="eyebrow">06 · EXÉCUTION CONNECTÉE</div><h2>Relier le véritable moteur multi-agents</h2>
  <p class="small">Cette interface appelle votre propre API SENTINEL. Le serveur doit être déployé en HTTPS et configuré avec les clés fournisseurs. Le jeton d'accès est conservé uniquement en mémoire pendant cette session, jamais dans le stockage local.</p>
  <label for="gatewayUrl">Adresse HTTPS du gateway</label><input id="gatewayUrl" type="url" inputmode="url" placeholder="https://api.votre-domaine.fr">
  <label for="gatewayToken">Jeton d'accès du gateway</label><input id="gatewayToken" type="password" autocomplete="off" placeholder="Jeton fourni par l'administrateur">
- <label for="gatewayProvider">Fournisseur IA utilisé pour les agents</label><select id="gatewayProvider" multiple size="5" aria-label="Fournisseurs IA à répartir entre les agents"><option value="openai" selected>OpenAI</option><option value="mistral">Mistral</option><option value="claude">Claude (Anthropic)</option><option value="gemini">Gemini (Google)</option><option value="perplexity">Perplexity</option></select><p class="small">Sélectionnez un ou plusieurs fournisseurs configurés côté serveur. Les agents sont répartis entre les fournisseurs sélectionnés ; le Superviseur utilise le premier fournisseur sélectionné.</p>
+ <div class="notice"><b>Capacité réelle :</b> NOVA utilise le modèle généraliste configuré sur Cloudflare Workers AI lorsque le gateway est connecté. Elle peut traiter de nombreux sujets (explications, rédaction, traduction, sciences, organisation, programmation et cybersécurité). Elle ne garantit pas une expertise parfaite dans tous les domaines. Les informations en direct (météo, actualités, cours, disponibilité) exigent un connecteur de recherche ou une API dédiée ; ils ne sont pas encore activés. Les fournisseurs OpenAI, Mistral, Claude, Gemini et Perplexity ne sont pas connectés à cette version.</div>
  <button class="full" id="runRemoteBtn">Exécuter les agents sélectionnés</button>
  <button class="secondary full" id="gatewayHealthBtn">Tester la connexion</button>
  <div id="gatewayStatus" class="result command-output" aria-live="polite">Gateway non configuré. Aucun appel réseau n'est effectué tant que vous ne lancez pas une action.</div>
@@ -240,11 +240,15 @@ textarea{min-height:112px}
  <div class="card"><div class="eyebrow">05 · ARCHITECTURE CIBLE</div><h2>Du prototype à un vrai orchestrateur</h2><div class="arch"><div class="arch-node"><b>01 · Interface SENTINEL</b><small>Briefs, missions, recherche et validation humaine.</small></div><div class="arch-node"><b>02 · API Gateway sécurisée</b><small>Authentification, quotas, validation et journalisation.</small></div><div class="arch-node"><b>03 · Orchestrateur multi-agents</b><small>Planification, agents spécialisés, reprises et arbitrage.</small></div><div class="arch-node"><b>04 · Connecteurs fournisseurs</b><small>OpenAI, Mistral, Anthropic, Google et autres via API autorisées.</small></div><div class="arch-node"><b>05 · Recherche & index</b><small>Moteurs autorisés, récupération, index et citations.</small></div><div class="arch-node"><b>06 · Contrôle & observabilité</b><small>Évaluation, coûts, latence, sécurité et suppression.</small></div></div><p class="small">Architecture cible, pas infrastructure déjà déployée. Les API nécessitent des comptes, des clés conservées côté serveur, des conditions d’utilisation compatibles et un budget.</p></div>
 </section>
 <section id="settings" class="view">
- <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
- <div class="card"><h2>Langue de l’interface</h2><p class="muted">Première couche multilingue : navigation et métadonnées. Les autres écrans restent en français pendant leur traduction contrôlée.</p><label for="languageSelect">Langue</label><select id="languageSelect"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select><p class="small" id="languageStatus" aria-live="polite">Les préférences sont conservées sur cet appareil.</p></div>
- <div class="card"><h2>Fonctions de la version 2.4</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
- <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
- <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie quelques règles de base du moteur sans envoyer de données.</p><button class="secondary" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div><div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
+ <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>Paramètres SENTINEL-01</h1>
+ <div class="card"><h2>Langue de navigation</h2><p class="muted">La traduction couvre uniquement les libellés de navigation et quelques métadonnées. Le contenu métier reste en français ; ce réglage ne traduit pas encore tous les écrans.</p><label for="languageSelect">Langue</label><select id="languageSelect"><option value="fr">Français</option><option value="en">English · navigation partielle</option><option value="es">Español · navegación parcial</option></select><p class="small" id="languageStatus" aria-live="polite">Préférence enregistrée sur cet appareil.</p></div>
+ <div class="card"><h2>Profil d’utilisation</h2><p class="muted">Adapte les exemples et les conseils. Ce profil ne crée pas de compte, ne configure pas un réseau et ne transforme pas l’application en console d’administration.</p><label for="profile">Profil actif</label><select id="settingsProfile"><option value="particulier">Particulier</option><option value="entreprise">Entreprise / association</option></select><p class="small" id="settingsProfileStatus" aria-live="polite">Préférence enregistrée uniquement sur cet appareil.</p></div>
+ <div class="card"><h2>Historique et conservation</h2><p class="muted">L’historique local des analyses conserve le nom d’hôte, la date et le nombre de signaux. Il ne conserve pas l’URL complète. La durée est réglable depuis l’onglet Historique.</p><p><b>Durées disponibles :</b> 30, 90 ou 365 jours. <b>Capacité :</b> 100 analyses locales maximum.</p><button class="secondary full" type="button" onclick="show('history')">Gérer l’historique</button></div>
+ <div class="card"><h2>Connexion IA facultative</h2><p class="muted">NOVA et l’orchestration distante ne sont activées que si un gateway HTTPS valide et un jeton sont configurés dans IA Studio. Le jeton reste en mémoire pendant la session et n’est pas écrit dans le stockage local.</p><p class="small">Sans gateway configuré, NOVA utilise ses réponses locales guidées. Une erreur de connexion ne signifie pas que l’IA distante fonctionne.</p><button class="secondary full" type="button" onclick="show('studio')">Configurer et tester le gateway</button></div>
+ <div class="card"><h2>Confidentialité et données</h2><ul class="muted"><li>Les analyses d’URL sont heuristiques et exécutées localement ; SENTINEL ne visite pas l’adresse.</li><li>L’historique, le profil, l’inventaire et les checklists sont stockés dans le navigateur de cet appareil.</li><li>Les messages envoyés à NOVA ou à l’orchestrateur sont transmis au gateway uniquement après configuration et action volontaire.</li><li>Le service d’hébergement peut traiter des journaux techniques selon ses propres règles.</li></ul><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer l’historique et le profil</button><p class="small">Cette action efface l’historique et le profil. Elle ne supprime pas les données conservées par l’hébergeur ou un fournisseur IA.</p></div>
+ <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie les règles heuristiques d’analyse d’URL dans ce navigateur, sans transmettre les adresses.</p><button class="secondary full" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div>
+ <div class="card"><h2>Limites fonctionnelles</h2><ul class="muted"><li>Aucun scan antivirus, scan de l’appareil, audit réseau ou détection automatique de compromission.</li><li>Aucune réputation de domaine en temps réel ni flux de menaces connecté.</li><li>Aucun compte utilisateur, synchronisation cloud ou espace multi-utilisateur.</li><li>Le mode organisation est un profil de conseils, pas une console SOC.</li><li>Les raccourcis vers des assistants tiers ouvrent leurs sites ; ils ne connectent pas leurs API à SENTINEL.</li></ul></div>
+ <div class="card"><h2>Version et état technique</h2><p><b>Interface :</b> 3.8 — Orchestration & recherche.</p><p><b>Application :</b> PWA statique avec cache local des ressources de l’interface.</p><p><b>Gateway :</b> service distinct, facultatif et non présumé opérationnel.</p><p class="small">Les tests automatiques et autotests ne constituent pas un audit de sécurité ni une garantie de fonctionnement sur tous les appareils.</p></div>
 </section>
 <section id="workspace" class="view">
 <div class="eyebrow">ESPACE DE PILOTAGE · DONNÉES LOCALES</div><h1>Mon espace cyber</h1>
@@ -331,7 +335,7 @@ product:'Tu es l’agent Designer produit. Analyse parcours, clarté, accessibil
 synth:'Tu es le Superviseur. Compare les conclusions, résous les contradictions avec preuves, indique confiance et questions ouvertes.'
 };
 const AI_ENDPOINTS={chatgpt:'https://chatgpt.com/',perplexity:'https://www.perplexity.ai/',mistral:'https://chat.mistral.ai/',gemini:'https://gemini.google.com/',claude:'https://claude.ai/',copilot:'https://copilot.microsoft.com/'};
-const SEARCH_ENDPOINTS={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',ddg:'https://duckduckgo.com/?q=',brave:'https://search.brave.com/search?q='};
+const SEARCH_ENDPOINTS={google:'https://www.google.com/search?q='};
 let currentMissionBrief='';
 function buildMission(){
  const task=$('missionInput').value.trim();
@@ -351,8 +355,12 @@ function copyMission(){
  else{out.textContent+='\n\nSélectionnez le texte ci-dessus pour le copier.'}
 }
 function launchSearchEngine(engine){
- const q=$('federatedQuery').value.trim();if(!q){$('federatedQuery').focus();return}
- const base=SEARCH_ENDPOINTS[engine];if(base)window.open(base+encodeURIComponent(q),'_blank','noopener,noreferrer')
+ const base=SEARCH_ENDPOINTS[engine];
+ if(!base)return;
+ const q=$('federatedQuery').value.trim();
+ const target=q?base+encodeURIComponent(q):base;
+ // Keep navigation directly inside the trusted tap handler (important on iOS Safari).
+ window.open(target,'_blank','noopener,noreferrer');
 }
 function launchProvider(provider){
  const base=AI_ENDPOINTS[provider];if(!base)return;
@@ -361,6 +369,13 @@ function launchProvider(provider){
 }
 
 let gatewaySessionToken='';
+async function fetchWithTimeout(url,options={},timeoutMs=20000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(url,{...options,signal:controller.signal})}
+ catch(error){if(error&&error.name==='AbortError')throw new Error('Délai dépassé ('+Math.round(timeoutMs/1000)+' s). Vérifiez le gateway et réessayez.');throw error}
+ finally{clearTimeout(timer)}
+}
 function gatewayConfig(){
  const raw=$('gatewayUrl').value.trim();let url;
  try{url=new URL(raw)}catch(e){throw new Error('Adresse du gateway invalide.')}
@@ -371,39 +386,24 @@ function gatewayConfig(){
 }
 async function gatewayHealth(){
  const status=$('gatewayStatus');status.textContent='Vérification du gateway…';
- try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const caps=await fetch(base+'/v1/capabilities',{credentials:'omit',cache:'no-store'}).then(x=>x.json());status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Fournisseurs configurés : '+(caps.providers.join(', ')||'aucun')+'. Recherche : '+(caps.search.join(', ')||'aucune')+'.'}
+ try{const base=gatewayConfig();const r=await fetchWithTimeout(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'},10000);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const capsResponse=await fetchWithTimeout(base+'/v1/capabilities',{credentials:'omit',cache:'no-store'},10000);if(!capsResponse.ok)throw new Error('Capacités HTTP '+capsResponse.status);const caps=await capsResponse.json();const providers=Array.isArray(caps.providers)?caps.providers.join(', '):'non renseignés';const features=Array.isArray(caps.features)?caps.features.join(', '):'non renseignées';status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Fournisseurs : '+providers+'. Fonctions annoncées : '+features+'.';}
  catch(e){status.textContent='Connexion impossible : '+e.message}
 }
 async function runRemoteMission(){
  const status=$('gatewayStatus');let base;
  try{base=gatewayConfig()}catch(e){status.textContent=e.message;return}
- const providers=Array.from($('gatewayProvider').selectedOptions).map(x=>x.value);if(!providers.length){status.textContent='Sélectionnez au moins un fournisseur.';return}const task=$('missionInput').value.trim();if(task.length<8){status.textContent='Décrivez une mission de huit caractères minimum.';return}
+ const task=$('missionInput').value.trim();if(task.length<8){status.textContent='Décrivez une mission de huit caractères minimum.';return}
  const agents=Array.from(document.querySelectorAll('[data-agent]:checked')).map(x=>x.dataset.agent);
  if(!agents.length){status.textContent='Sélectionnez au moins un agent.';return}
  status.textContent='Exécution des agents en parallèle…';$('runRemoteBtn').disabled=true;
  try{
-  const response=await fetch(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents,providers,provider:providers[0]})});
-  const data=await response.json();if(!response.ok)throw new Error(data.detail||('HTTP '+response.status));
+  const response=await fetchWithTimeout(base+'/v1/orchestrate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({task,agents})},60000);
+  const data=await response.json();if(!response.ok)throw new Error(data.error||data.detail||('HTTP '+response.status));
   const lines=['Résultats : '+data.completed+'/'+data.requested+' agent(s) terminé(s).',''];
   data.results.forEach(item=>{lines.push('=== '+item.agent.toUpperCase()+' · '+(item.model||item.provider)+' ===');lines.push(item.content||item.error||'Aucun résultat');if(item.citations&&item.citations.length)lines.push('Sources Perplexity : '+item.citations.join(' | '));lines.push('')});
   lines.push(data.supervision.message);status.textContent=lines.join('\n');
  }catch(e){status.textContent='Échec de l’orchestration : '+e.message}
  finally{$('runRemoteBtn').disabled=false}
-}
-
-async function searchViaGateway(){
- const box=$('gatewaySearchResults');let base;
- try{base=gatewayConfig()}catch(e){box.textContent=e.message;return}
- const q=$('federatedQuery').value.trim();if(q.length<2){box.textContent='Saisissez au moins deux caractères.';return}
- box.textContent='Recherche en cours…';
- try{
-  const r=await fetch(base+'/v1/search?q='+encodeURIComponent(q),{headers:{Authorization:'Bearer '+gatewaySessionToken,Accept:'application/json'},credentials:'omit',cache:'no-store'});
-  const data=await r.json();if(!r.ok)throw new Error(data.detail||('HTTP '+r.status));
-  box.replaceChildren();const heading=document.createElement('p');heading.textContent='Résultats pour : '+data.query;box.append(heading);
-  if(!data.results.length){const empty=document.createElement('p');empty.textContent='Aucun résultat retourné.';box.append(empty)}
-  data.results.forEach(item=>{const article=document.createElement('article');article.className='item';const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title||item.url;const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'';article.append(a,desc);box.append(article)});
-  const note=document.createElement('p');note.className='small';note.textContent='Source : '+data.source+'. Vérifiez les pages originales avant de prendre une décision.';box.append(note);
- }catch(e){box.textContent='Recherche impossible : '+e.message}
 }
 
 function show(id){
@@ -561,46 +561,55 @@ function renderNovaActions(topic){
 
 function assistantAnswer(q){
  const s=q.toLowerCase();
- if(/humain|spécialiste|expert|conseiller|assistance/.test(s))return 'Je ne peux pas mettre en relation avec un conseiller depuis cette édition. Vous pouvez ouvrir le portail officiel 17Cyber ou Cybermalveillance pour être orienté vers une assistance adaptée.';
- if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';
- if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
- if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via le numéro officiel figurant sur votre carte ou son site. Faites opposition si nécessaire, ne validez aucune notification inattendue et conservez les références des opérations. N’utilisez pas un numéro fourni dans le message suspect.';
- if(/cliqu|ouvert|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus sur le lien et ne répondez pas. Si vous avez seulement ouvert la page sans rien saisir ni télécharger, fermez-la et restez vigilant. Si vous avez saisi un mot de passe, changez-le depuis le service officiel sur un appareil sain, révoquez les sessions inconnues et activez la MFA. Si des données bancaires ont été communiquées, contactez votre banque.';
- if(/mot de passe|password|identifiant|compte|connexion/.test(s))return 'Changez le mot de passe depuis le site ou l’application officielle, sur un appareil sain. Changez aussi tout mot de passe réutilisé, déconnectez les sessions inconnues, vérifiez les moyens de récupération et activez l’authentification multifacteur. Ne partagez aucun code temporaire.';
- if(/perdu|volé|vol|téléphone|iphone|ordinateur/.test(s))return 'Utilisez les fonctions officielles de localisation, verrouillage ou effacement à distance. Contactez votre opérateur si la SIM est concernée, révoquez les sessions depuis un autre appareil sûr et prévenez votre organisation si l’équipement est professionnel.';
- if(/sauvegarde|backup/.test(s))return 'Conservez plusieurs sauvegardes, dont au moins une copie séparée ou hors ligne. Activez les protections des comptes de sauvegarde et testez régulièrement la restauration. En cas de rançongiciel suspecté, ne connectez pas vos sauvegardes à l’appareil touché.';
- return 'Réflexe général : vérifiez l’identité par un canal indépendant, évitez les liens inattendus, utilisez des mots de passe uniques, activez la MFA et installez les mises à jour. Je fonctionne localement avec des conseils prédéfinis ; je ne réalise ni diagnostic technique ni analyse de votre appareil.';
+ if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'Priorité sécurité : déconnectez prudemment l’appareil du réseau, ne branchez aucune sauvegarde et contactez votre support ou un spécialiste. Préservez les preuves.';
+ if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via son application ou son numéro officiel. Faites opposition si nécessaire et ne communiquez aucun code.';
+ if(/cliqu|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus et ne répondez pas. Si vous avez communiqué un mot de passe, changez-le depuis le service officiel sur un appareil sain et révoquez les sessions inconnues.';
+ return 'Je ne peux pas répondre à cette question de façon fiable tant que le moteur IA n’est pas connecté. Les réponses locales de secours sont limitées à quelques conseils de cybersécurité ; elles ne remplacent pas NOVA généraliste.';
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function addNovaAction(label,action){
  const box=$('novaActions');const b=document.createElement('button');b.className='nova-link';b.type='button';b.textContent=label;b.addEventListener('click',action);box.append(b);
 }
 function routeNovaIntent(q){
- const s=q.toLowerCase();
+ const s=q.trim().toLowerCase();
+ if(/^(nova[, ]*)?google[.! ]*$/.test(s)){window.location.assign('https://www.google.com/');return true;}
  const urlMatch=q.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
- if(urlMatch){
-  const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\./i,'https://www.');
-  show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;
- }
- if(/\b(recherche|cherche|trouve|chercher|google|sur le web|sur internet)\b/.test(s)&&!/(comment|pourquoi|explique).*(recherche|google)/.test(s)){
+ if(urlMatch){const candidate=urlMatch[0].replace(/[),.;!?]+$/,'');$('url').value=candidate.replace(/^www\./i,'https://www.');show('scan');$('scanResult').textContent='Adresse transférée à l’analyse locale. Rien n’a été ouvert.';analyze();return true;}
+ if(/\b(recherche|cherche|trouve|chercher|sur le web|sur internet)\b/.test(s)){
   const query=q.replace(/^(nova[, ]*)?(recherche|cherche|trouve|chercher)\s*/i,'').replace(/\b(sur google|sur le web|sur internet)\b/ig,'').trim();
-  if(query.length>=2){addNovaAction('Rechercher sur Google ↗',()=>window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query)));addNovaAction('Rechercher sur DuckDuckGo ↗',()=>window.location.assign('https://duckduckgo.com/?q='+encodeURIComponent(query)));return true}
+  if(query.length>=2){window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query));return true;}
  }
  return false;
 }
-function sendChat(){
+async function sendChat(){
  const input=$('question'),q=input.value.trim();if(!q)return;
- const s=q.toLowerCase();
- addBubble(q,'user');
- const answer=assistantAnswer(q);addBubble(answer,'bot');
+ const s=q.toLowerCase();addBubble(q,'user');input.value='';
  const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';
- renderNovaActions(topic);
- const routed=routeNovaIntent(q);
- if(!routed&&/ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet|ouvrir internet|va sur internet|ouvre internet/.test(s)){
-  const key=/anssi/.test(s)?'anssi':/cnil/.test(s)?'cnil':/17.?cyber/.test(s)?'cyber17':/service.?public/.test(s)?'service':/pharos/.test(s)?'pharos':/cert.?fr/.test(s)?'certfr':/signal.?spam/.test(s)?'signalspam':/carte|perceval/.test(s)?'perceval':'cyber';
-  addNovaAction('Ouvrir '+TRUSTED_RESOURCES[key].name+' ↗',()=>openTrusted(key));
+ $('novaActions').replaceChildren();$('novaActions').hidden=false;
+ if(routeNovaIntent(q)){renderNovaActions(topic);return;}
+ const status=$('voiceStatus');const send=$('sendBtn');send.disabled=true;
+ const pending=document.createElement('div');pending.className='bubble bot';pending.textContent='NOVA réfléchit…';$('chatlog').append(pending);
+ try{
+  const base=gatewayConfig();
+  const response=await fetchWithTimeout(base+'/v1/nova/assist',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({message:q})},30000);
+  const data=await response.json();if(!response.ok)throw new Error(data.error||('HTTP '+response.status));
+  pending.textContent=data.reply||'Je n’ai pas reçu de réponse exploitable.';
+  window.novaLastReply=pending.textContent;
+ }catch(e){
+  pending.textContent=assistantAnswer(q)+'\n\nConnexion IA indisponible : '+e.message;
+  window.novaLastReply=pending.textContent;
+  status.textContent='Mode local limité. Configurez l’adresse et le jeton du gateway dans Intelligence Studio pour activer NOVA.';
  }
- input.value='';
+ renderNovaActions(topic);
+ pending.scrollIntoView({behavior:'smooth',block:'nearest'});
+ send.disabled=false;
+}
+function setupNovaVoice(){
+ const mic=$('micBtn'),status=$('voiceStatus');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){mic.disabled=true;mic.textContent='🎙️ Dictée indisponible';status.textContent='La dictée vocale n’est pas prise en charge par ce navigateur. Vous pouvez utiliser la dictée du clavier iPhone.';}
+ else mic.addEventListener('click',()=>{const recognition=new SpeechRecognition();recognition.lang='fr-FR';recognition.interimResults=false;recognition.maxAlternatives=1;mic.disabled=true;status.textContent='Écoute en cours…';recognition.onresult=e=>{$('question').value=e.results[0][0].transcript;status.textContent='Dictée terminée. Relisez puis envoyez votre message.'};recognition.onerror=e=>{status.textContent='Dictée indisponible : '+e.error};recognition.onend=()=>{mic.disabled=false};recognition.start();});
+ $('speakBtn').addEventListener('click',()=>{if(!window.novaLastReply){status.textContent='Aucune réponse à lire.';return;}if(!('speechSynthesis' in window)){status.textContent='Lecture vocale non prise en charge.';return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(window.novaLastReply);utterance.lang='fr-FR';speechSynthesis.speak(utterance);});
 }
 function resetChat(){ $('chatlog').replaceChildren();addBubble('Nouvelle conversation. Je suis NOVA. Choisissez un sujet ou posez votre question.','bot');$('question').value='';$('novaActions').hidden=true;$('novaActions').replaceChildren();}
 function quickAsk(q){$('question').value=q;sendChat()}
@@ -610,8 +619,10 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('gatewaySearchBtn').addEventListener('click',searchViaGateway);$('runRemoteBtn').addEventListener('click',runRemoteMission);$('gatewayHealthBtn').addEventListener('click',gatewayHealth);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
+$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('runRemoteBtn').addEventListener('click',runRemoteMission);$('gatewayHealthBtn').addEventListener('click',gatewayHealth);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
 $('profile').addEventListener('change',setProfile);
+$('settingsProfile').addEventListener('change',()=>{$('profile').value=$('settingsProfile').value;setProfile();$('settingsProfileStatus').textContent='Profil mis à jour sur cet appareil.';});
+
 $('languageSelect').addEventListener('change',event=>applyLanguage(event.target.value));
 let preferredLanguage='fr';
 try{const savedLanguage=localStorage.getItem(LANGUAGE_KEY);if(savedLanguage&&UI_MESSAGES[savedLanguage])preferredLanguage=savedLanguage;}catch(e){}
@@ -624,13 +635,13 @@ $('smartActionBtn').addEventListener('click',smartUrlAction);$('url').addEventLi
 $('copyReportBtn').addEventListener('click',()=>{if(lastReport&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(()=>alert('Résumé copié.')).catch(()=>alert('Copie impossible sur ce navigateur.'))}else if(lastReport){alert('La copie n’est pas disponible dans ce navigateur.')}});
 $('runTestsBtn').addEventListener('click',runSelfTests);
 
-$('sendBtn').addEventListener('click',sendChat);
+$('sendBtn').addEventListener('click',sendChat);setupNovaVoice();
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 $('incidentType').addEventListener('change',renderIncident);
 $('resetIncident').addEventListener('click',()=>document.querySelectorAll('#incidentChecklist input').forEach(x=>x.checked=false));
 $('exportBtn').addEventListener('click',exportHistory);$('clearBtn').addEventListener('click',clearHistory);$('wipeBtn').addEventListener('click',wipeData);
 try{const p=localStorage.getItem(PROFILE_KEY);if(p&&['particulier','entreprise'].includes(p))$('profile').value=p;$('retentionDays').value=String(getRetentionDays())}catch(e){}
-setProfile();updateDashboard();renderIncident();renderAssets();renderBaseline();renderCases();renderResourceDirectory();
+setProfile();$('settingsProfile').value=$('profile').value;updateDashboard();renderIncident();renderAssets();renderBaseline();renderCases();renderResourceDirectory();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body></html>

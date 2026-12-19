@@ -6,5 +6,14 @@ compatibility_date = "2026-12-19"
 binding = "AI"
 
 [vars]
-ALLOWED_ORIGINS = "https://titanil0.github.io"
+ALLOWED_ORIGINS = "https://titanil0.github.io,https://sentinel-01-maintenance-preview.pages.dev"
+AI_MODEL = "@cf/openai/gpt-oss-20b"
+
+[previews]
+
+[previews.ai]
+binding = "AI"
+
+[previews.vars]
+ALLOWED_ORIGINS = "https://titanil0.github.io,https://sentinel-01-maintenance-preview.pages.dev"
 AI_MODEL = "@cf/openai/gpt-oss-20b"

@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v3-9-static" not in cache_match.group(1):
+if "sentinel-01-v3-10-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -109,8 +109,8 @@ if "\\nfunction assistantAnswer" in html or ";\\n if(/ouvrir" in html:
     fail("literal escaped newline found in NOVA JavaScript")
 if "function openTrusted(key)" not in html or "window.location.assign(item.url)" not in html:
     fail("trusted destination must navigate in current tab through the approved resource registry")
-if "ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet" not in html:
-    fail("NOVA natural-language open-page intent is missing")
+if "window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query))" not in html:
+    fail("NOVA explicit Google search intent is missing")
 for required_id in ("resourceSearch", "resourceCategory", "resourceGrid"):
     if f'id="{required_id}"' not in html:
         fail(f"NOVA resource directory element missing: {required_id}")
@@ -127,32 +127,33 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.6 — NOVA CONTEXTUELLE" not in html:
-    fail("version 3.1 label missing")
-for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
+if "VERSION 3.8 — ORCHESTRATION & RECHERCHE" not in html:
+    fail("version 3.8 label missing")
+for required_id in ("gatewayUrl", "gatewayToken", "runRemoteBtn", "gatewayHealthBtn", "gatewayStatus"):
     if f'id="{required_id}"' not in html:
         fail(f"gateway UI element missing: {required_id}")
-for required_function in ("function gatewayConfig()", "async function runRemoteMission()", "async function searchViaGateway()", "async function gatewayHealth()"):
+for required_function in ("function gatewayConfig()", "async function fetchWithTimeout(", "async function runRemoteMission()", "async function gatewayHealth()"):
     if required_function not in html:
         fail(f"gateway integration function missing: {required_function}")
+if "gatewayProvider" in html or "searchViaGateway" in html or "gatewaySearchBtn" in html:
+    fail("inactive gateway provider/search controls must be removed")
 if "credentials:'omit'" not in html or "gatewaySessionToken" not in html:
     fail("gateway requests must omit browser credentials and use session-only token")
-for provider in ("openai", "mistral", "claude", "gemini", "perplexity"):
-    if ("value=" + chr(34) + provider + chr(34)) not in html:
-        fail(f"AI Studio provider selector missing {provider}")
-backend = (ROOT / "backend" / "main.py").read_text(encoding="utf-8")
-for provider_marker in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PERPLEXITY_API_KEY", "anthropic-version", "x-goog-api-key"):
-    if provider_marker not in backend:
-        fail(f"backend provider integration missing {provider_marker}")
-print("PASS: v3.3 multi-provider UI and server adapters present")
-print("NOTE: these checks do not replace browser, accessibility, or security testing.")
-
+if "Fournisseur actuellement pris en charge :</b> Cloudflare Workers AI" not in html:
+    fail("AI Studio must accurately identify its active provider")
+print("PASS: v3.8 gateway UI, session token, request timeouts and provider disclosure")
+for marker in ('id="settingsProfile"', 'id="settingsProfileStatus"', 'Historique et conservation', 'Limites fonctionnelles', 'Version et état technique'):
+    if marker not in html:
+        fail(f"accurate settings panel missing: {marker}")
+if "Fonctions de la version 2.4" in html or "Cette édition ne contient aucun outil d’analyse distant" in html:
+    fail("obsolete settings copy remains")
+print("PASS: v3.8 settings and operational disclosures")
 # v3.4 smart search / URL routing
 for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
     if required not in html:
         fail(f"smart search flow missing: {required}")
-if "sentinel-01-v3-9-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
-    fail("service worker cache is not v3.9")
+if "sentinel-01-v3-10-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
+    fail("service worker cache marker does not match the v3.10 static cache")
 print("PASS: v3.4 smart search and URL analysis routing present")
 
 # v3.5 interaction regressions: one Enter route, accessible animated navigation.
@@ -164,10 +165,12 @@ for marker in ("function smartUrlAction()", "function show(id)", "viewEnter", "p
 print("PASS: v3.5 navigation, motion accessibility and single URL Enter handler")
 
 # v3.6 NOVA intent routing: explicit web search and safe URL handoff.
-for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,action)", "Rechercher sur Google", "Rechercher sur DuckDuckGo", "Adresse transférée à l’analyse locale. Rien n’a été ouvert."):
+for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,action)", "https://www.google.com/search?q=", "Adresse transférée à l’analyse locale. Rien n’a été ouvert."):
     if marker not in html:
         fail(f"NOVA intent routing missing: {marker}")
-print("PASS: v3.6 NOVA search and safe URL intent routing")
+if any(name in html for name in ("DuckDuckGo", "Bing", "Brave")):
+    fail("retired external search engines must not appear in the application")
+print("PASS: v3.8 NOVA Google-only search and safe URL intent routing")
 
 # Operational smoke-check script is present and must remain read-only.
 smoke = ROOT / "scripts" / "smoke_check.py"
