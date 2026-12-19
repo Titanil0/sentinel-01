@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v2-7-static" not in cache_match.group(1):
+if "sentinel-01-v2-8-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -97,4 +97,10 @@ for required_function in ("const TRUSTED_RESOURCES=", "function openTrusted(key)
         fail(f"NOVA interaction missing: {required_function}")
 if "\\nfunction assistantAnswer" in html or ";\\n if(/ouvrir" in html:
     fail("literal escaped newline found in NOVA JavaScript")
+if "window.location.assign(TRUSTED_RESOURCES.cyber)" not in html:
+    fail("explicit internet request must navigate directly to trusted cyber portal")
+if "ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet" not in html:
+    fail("NOVA natural-language open-page intent is missing")
+if "VERSION 2.8 — NAVIGATION DIRECTE" not in html:
+    fail("version 2.8 navigation label is missing")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
