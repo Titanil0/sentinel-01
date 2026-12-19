@@ -48,6 +48,9 @@ PROVIDERS = {
         "default_model": "mistral-small-latest",
         "default_base": "https://api.mistral.ai/v1",
     },
+    "claude": {"key_env": "ANTHROPIC_API_KEY", "model_env": "CLAUDE_MODEL", "base_env": "CLAUDE_BASE_URL", "default_model": "claude-3-5-haiku-latest", "default_base": "https://api.anthropic.com/v1"},
+    "gemini": {"key_env": "GEMINI_API_KEY", "model_env": "GEMINI_MODEL", "base_env": "GEMINI_BASE_URL", "default_model": "gemini-2.0-flash", "default_base": "https://generativelanguage.googleapis.com/v1beta"},
+    "perplexity": {"key_env": "PERPLEXITY_API_KEY", "model_env": "PERPLEXITY_MODEL", "base_env": "PERPLEXITY_BASE_URL", "default_model": "sonar", "default_base": "https://api.perplexity.ai"},
 }
 
 app = FastAPI(title="SENTINEL-01 Intelligence Gateway", version=APP_VERSION)
@@ -66,8 +69,8 @@ _hits: dict[str, deque[float]] = defaultdict(deque)
 class OrchestrateRequest(BaseModel):
     task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
     agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
-    provider: Literal["openai", "mistral"] = "openai"
-    providers: list[Literal["openai", "mistral"]] = Field(default_factory=list, max_length=2)
+    provider: Literal["openai", "mistral", "claude", "gemini", "perplexity"] = "openai"
+    providers: list[Literal["openai", "mistral"]] = Field(default_factory=list, max_length=5)
 
 
 def rate_limit(request: Request) -> None:
