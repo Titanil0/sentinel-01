@@ -132,7 +132,7 @@ function isPrivateOrReservedIPv4(host){
  const [a,b,c]=host.split('.').map(Number);
  return a===0||a===10||a===127||a>=224||(a===169&&b===254)||(a===172&&b>=16&&b<=31)||(a===192&&b===168)||(a===192&&b===0&&c===2)||(a===198&&(b===18||b===19))||(a===198&&b===51&&c===100)||(a===203&&b===0&&c===113);
 }
-const MULTI_LABEL_SUFFIXES=new Set(['co.uk','org.uk','ac.uk','gov.uk','com.au','net.au','org.au','edu.au','co.nz','org.nz','co.jp','ne.jp','com.br','com.cn','com.sg','com.mx','co.in','firm.in','net.in','org.in','com.tr','com.tw','com.hk','com.my','com南非']);
+const MULTI_LABEL_SUFFIXES=new Set(['co.uk','org.uk','ac.uk','gov.uk','com.au','net.au','org.au','edu.au','co.nz','org.nz','co.jp','ne.jp','com.br','com.cn','com.sg','com.mx','co.in','firm.in','net.in','org.in','com.tr','com.tw','com.hk','com.my','co.za']);
 function getRegistrableDomain(host){
  const labels=host.toLowerCase().replace(/^\\[|\\]$/g,'').split('.');
  if(labels.length<2||isIPv4(host)||host.includes(':'))return host.toLowerCase();
@@ -191,7 +191,7 @@ function runSelfTests(){
   {name:'Hôte local',url:'http://localhost',contains:'locale'},
   {name:'Port non standard',url:'https://example.com:8443',contains:'port non standard'},
   {name:'Sous-domaine imitant une marque',url:'https://paypal.login-example.test',contains:'sous-domaine'},
-  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'},\n  {name:'Domaine .co.uk',url:'https://login.paypal.co.uk',contains:'sous-domaine'},\n  {name:'IP privée 169.254',url:'http://169.254.1.2',contains:'réservée'},\n  {name:'IP publique non classée privée',url:'https://8.8.8.8',contains:'IPv4'}
+  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'},\n  {name:'Domaine .co.uk',url:'https://paypal.login-example.co.uk',contains:'sous-domaine'},\n  {name:'IP privée 169.254',url:'http://169.254.1.2',contains:'réservée'},\n  {name:'IP publique non classée privée',url:'https://8.8.8.8',contains:'IPv4'}
  ];
  const box=$('testResults');box.replaceChildren();let passed=0;
  cases.forEach(t=>{const r=evaluateUrl(t.url);let ok=t.error?!!r.error:t.flag===false?!r.error&&!r.flags.length:!r.error&&r.flags.some(x=>x.toLowerCase().includes(t.contains.toLowerCase()));if(ok)passed++;const p=document.createElement('p');p.textContent=(ok?'✓ ':'✗ ')+t.name;p.style.color=ok?'#55dfb1':'#ff8792';box.append(p)});
