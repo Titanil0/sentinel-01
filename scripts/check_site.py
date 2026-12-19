@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v3-6-static" not in cache_match.group(1):
+if "sentinel-01-v3-9-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -76,6 +76,14 @@ test_section = test_section[1].split("function assistantAnswer", 1)[0]
 test_count = len(re.findall(r"\{name:'", test_section))
 if test_count < 16:
     fail(f"expected at least 16 local self-test cases, found {test_count}")
+
+if ("const UI_MESSAGES=" not in html or "function applyLanguage(language)" not in html:
+    fail("multilingual navigation layer is missing")
+for language in ("'fr':", "'en':", "'es':"):
+    if language not in html:
+        fail(f"missing language dictionary: {language}")
+if 'id="languageSelect"' not in html or "localStorage.setItem(LANGUAGE_KEY,selected)" not in html:
+    fail("language preference selector or persistence missing")
 
 print(f"PASS: {len(parser.scripts)} inline script block(s) parse successfully")
 print(f"PASS: manifest JSON valid; {test_count} local self-test cases present")
