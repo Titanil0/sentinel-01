@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 2.6
+# SENTINEL-01 — Version 2.7
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -10,6 +10,8 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 - `privacy.html` et `terms.html` : informations de transparence.
 
 ## Fonctionnalités
+- NOVA : avatar animé, assistant local à réponses guidées, actions rapides et portail d’accès volontaire à cinq ressources officielles françaises.
+- Ouverture de sites externes limitée à une liste d’URL de confiance et déclenchée uniquement par un clic explicite ; aucun lien suspect fourni par l’utilisateur n’est ouvert automatiquement.
 - Espace de pilotage : architecture fonctionnelle, inventaire local de 50 équipements maximum, checklist déclarative de prévention, registre local de 30 événements et export JSON.
 - Interface enrichie avec métriques de suivi et navigation à sept entrées.
 - Cibles tactiles de navigation renforcées et état de page annoncé aux lecteurs d'écran.
@@ -31,7 +33,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 
 ## Vérifications automatiques
 
-Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 et du registre d’incidents v2.6. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
+Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
@@ -42,7 +44,7 @@ Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des 
 L’URL du site existant est normalement `https://titanil0.github.io/sentinel-01/`. Vérifier dans Settings → Pages que le déploiement est terminé.
 
 ## Test après publication
-- Ouvrir Accueil, URL, Assistant, Incident, Espace, Historique et À propos.
+- Ouvrir Accueil, URL, Assistant NOVA, Incident, Espace, Historique et À propos.\n- Depuis NOVA, utiliser les actions rapides puis ouvrir Cybermalveillance, 17Cyber, Service-Public, CNIL ou ANSSI par clic volontaire.
 - Dans Espace, ajouter puis retirer un équipement, cocher une mesure, recharger la page et vérifier la persistance locale.
 - Exporter l’espace JSON puis tester son effacement.\n- Créer un événement dans le registre local, vérifier sa conservation après rechargement et sa présence dans l’export JSON.
 - Tester `https://example.com` : l’outil doit afficher un résultat heuristique, sans ouvrir le site.
@@ -51,7 +53,7 @@ L’URL du site existant est normalement `https://titanil0.github.io/sentinel-01
 - Ajouter à l’écran d’accueil depuis le menu de partage de Safari.
 
 ## Limites importantes
-Aucune réputation de domaine en temps réel, aucune connexion à un flux de menaces, aucune analyse de fichiers, aucun scan de l’appareil, aucune surveillance réseau, aucune authentification, aucun espace multi-utilisateur et aucune synchronisation cloud. Le profil organisation est un mode de conseils, pas une console d’administration. L’inventaire et la checklist v2.5 restent déclaratifs et locaux ; ils ne détectent pas automatiquement les équipements ni leur niveau de sécurité. Le registre d’incidents est un simple suivi local, sans transmission, alerte ou traitement par un centre opérationnel.
+Aucune réputation de domaine en temps réel, aucune connexion à un flux de menaces, aucune analyse de fichiers, aucun scan de l’appareil, aucune surveillance réseau, aucune authentification, aucun espace multi-utilisateur et aucune synchronisation cloud. Le profil organisation est un mode de conseils, pas une console d’administration. L’inventaire et la checklist v2.5 restent déclaratifs et locaux ; ils ne détectent pas automatiquement les équipements ni leur niveau de sécurité. Le registre d’incidents est un simple suivi local, sans transmission, alerte ou traitement par un centre opérationnel. NOVA est un assistant local à scénarios prédéfinis ; son avatar n’est pas une IA autonome, et l’ouverture de pages web est limitée aux ressources officielles autorisées.
 
 ## Confidentialité
 L’historique est local au navigateur. Seul l’hôte, la date et le nombre de signaux sont conservés. Aucune URL complète n’est enregistrée par l’application.
