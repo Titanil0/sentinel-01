@@ -27,6 +27,10 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 10. Contrôles heuristiques complémentaires des hôtes locaux, plages IPv4 privées et sous-domaines trompeurs.
 11. Résumé d’analyse copiable et 16 autotests locaux.
 
+## Vérifications automatiques
+
+Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
+
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
 2. Importer **tous les fichiers et dossiers** à la racine du dépôt `sentinel-01`.
