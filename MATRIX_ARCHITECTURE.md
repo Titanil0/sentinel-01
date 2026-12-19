@@ -1,6 +1,6 @@
 # MATRIX — architecture modulaire indépendante
 
-MATRIX est un environnement composé de studios autonomes, pilotés à terme par un noyau de coordination. Le prototype dans `matrix/index.html` fournit huit modules : Agent Control (planification locale), Game Lab, synthèse audio originale, dessin PNG, lecteur de flux radio, prévisualisation vidéo locale, aperçu caméra sur consentement et carnet local.
+MATRIX est un environnement composé de studios autonomes, pilotés à terme par un noyau de coordination. Le prototype dans `matrix/index.html` présente dix studios : Agent Control (planification locale), AI Chat Hub (gateway optionnel), AI Generator Lab (texte via gateway et préparation de prompts multimédias), Game Lab, Audio (synthèse locale), Graphic Studio (dessin PNG), Radio (lecteur de flux utilisateur), Video (prévisualisation locale), Camera (aperçu sur consentement) et Workspace (projets et médias locaux).
 
 ## Architecture cible
 1. MATRIX Core : sessions, registre d'applications, permissions et configuration.
