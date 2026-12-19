@@ -180,7 +180,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 <button class="full" id="addCaseBtn">Enregistrer l’événement</button><div class="metric"><strong id="caseCount">0</strong><span>ÉVÉNEMENTS ENREGISTRÉS</span></div><div id="caseList" class="result">Aucun événement enregistré.</div></div>
 <div class="card"><h2>Exporter mon espace</h2><p class="muted">Télécharge l’inventaire et la checklist enregistrés localement.</p><div class="actions"><button class="secondary" id="exportWorkspaceBtn">Exporter mes données</button><button class="danger" id="clearWorkspaceBtn">Effacer mon espace</button></div></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.5 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.7 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -323,9 +323,11 @@ function renderNovaActions(topic){
  const list=map[topic]||map.general;const p=document.createElement('p');p.textContent='Ressources recommandées :';box.append(p);
  list.forEach(([label,key])=>{const b=document.createElement('button');b.className='nova-link';b.type='button';b.textContent='Ouvrir '+label+' ↗';b.addEventListener('click',()=>openTrusted(key));box.append(b)})
 }
-\nfunction assistantAnswer(q){
+
+function assistantAnswer(q){
  const s=q.toLowerCase();
- if(/humain|spécialiste|expert|conseiller|assistance/.test(s))return 'Je ne peux pas mettre en relation avec un conseiller depuis cette édition. Vous pouvez ouvrir le portail officiel 17Cyber ou Cybermalveillance pour être orienté vers une assistance adaptée.';\n if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';\n if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
+ if(/humain|spécialiste|expert|conseiller|assistance/.test(s))return 'Je ne peux pas mettre en relation avec un conseiller depuis cette édition. Vous pouvez ouvrir le portail officiel 17Cyber ou Cybermalveillance pour être orienté vers une assistance adaptée.';
+ if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';\n if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
  if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via le numéro officiel figurant sur votre carte ou son site. Faites opposition si nécessaire, ne validez aucune notification inattendue et conservez les références des opérations. N’utilisez pas un numéro fourni dans le message suspect.';
  if(/cliqu|ouvert|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus sur le lien et ne répondez pas. Si vous avez seulement ouvert la page sans rien saisir ni télécharger, fermez-la et restez vigilant. Si vous avez saisi un mot de passe, changez-le depuis le service officiel sur un appareil sain, révoquez les sessions inconnues et activez la MFA. Si des données bancaires ont été communiquées, contactez votre banque.';
  if(/mot de passe|password|identifiant|compte|connexion/.test(s))return 'Changez le mot de passe depuis le site ou l’application officielle, sur un appareil sain. Changez aussi tout mot de passe réutilisé, déconnectez les sessions inconnues, vérifiez les moyens de récupération et activez l’authentification multifacteur. Ne partagez aucun code temporaire.';
