@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Dependency-free UI regression checks for SENTINEL-01."""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+
+class UIParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.nav_targets = []
+        self.view_ids = set()
+        self.buttons_without_type = []
+        self.inputs = []
+        self.labels = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        classes = a.get("class", "").split()
+        if tag == "section" and "view" in classes and "id" in a:
+            self.view_ids.add(a["id"])
+        if tag == "button" and "type" not in a:
+            self.buttons_without_type.append(a.get("id", a.get("data-page", "(sans identifiant)")))
+        if tag == "button" and "data-page" in a:
+            self.nav_targets.append(a["data-page"])
+        if tag in ("input", "select", "textarea") and a.get("type") != "hidden":
+            self.inputs.append((tag, a.get("id"), a.get("aria-label"), a.get("aria-labelledby")))
+        if tag == "label":
+            self.labels.append(a.get("for"))
+
+def fail(message):
+    print("FAIL:", message, file=sys.stderr)
+    sys.exit(1)
+
+p = UIParser()
+p.feed(HTML)
+duplicates = [key for key, count in Counter(p.ids).items() if count > 1]
+if duplicates:
+    fail("identifiants HTML dupliqués: " + ", ".join(duplicates))
+if not p.nav_targets:
+    fail("aucune entrée de navigation data-page détectée")
+missing = sorted(set(p.nav_targets) - p.view_ids)
+if missing:
+    fail("cibles de navigation sans section .view correspondante: " + ", ".join(missing))
+if not re.search(r'<html[^>]+lang=["\\']fr', HTML, re.I):
+    fail("langue principale française absente")
+if 'name="viewport"' not in HTML:
+    fail("balise viewport mobile absente")
+if "prefers-reduced-motion:reduce" not in HTML:
+    fail("préférence de réduction des animations non prise en compte")
+if ":focus-visible" not in HTML:
+    fail("indicateur de focus clavier absent")
+if not re.search(r'<nav\\b[^>]*aria-label=', HTML, re.I):
+    fail("navigation principale sans nom accessible (aria-label)")
+unlabelled = [(tag, ident) for tag, ident, aria, labelled in p.inputs
+              if not aria and not labelled and ident not in p.labels]
+if unlabelled:
+    fail("champs sans label ou nom accessible: " + ", ".join(f"{tag}#{ident or '?'}" for tag, ident in unlabelled))
+print(f"PASS: {len(p.ids)} identifiants uniques")
+print(f"PASS: {len(p.nav_targets)} destinations de navigation pointent vers des vues existantes")
+print(f"PASS: langue, viewport mobile, focus clavier et réduction des animations")
+print(f"PASS: {len(p.inputs)} champs de formulaire disposent d'un nom accessible")
+print("NOTE: contrôles statiques uniquement; ils ne remplacent pas des essais Safari/Chrome avec interaction réelle.")
