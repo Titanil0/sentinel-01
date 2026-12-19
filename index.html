@@ -71,12 +71,23 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 .resource-empty{grid-column:1/-1;padding:16px;text-align:center;color:var(--muted)}
 .resource-note{font-size:10px;color:var(--muted);margin-top:10px}
 @media(max-width:420px){.resource-grid{grid-template-columns:1fr}}
+/* v3.0 Intelligence Studio */
+.nav{grid-template-columns:repeat(8,minmax(0,1fr))}
+.command-hero{padding:18px;border:1px solid #28658a;border-radius:22px;background:radial-gradient(circle at 85% 5%,#15527a,#0b2038 65%);margin:12px 0}
+.command-kicker{font-size:9px;letter-spacing:2px;color:#75dfff;font-weight:900}.command-title{font-size:clamp(25px,6vw,36px);line-height:1.08;margin:8px 0}.command-sub{color:#b4cde1;font-size:12px}
+.agent-grid,.provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.agent-card,.provider-card{border:1px solid var(--line);border-radius:15px;background:#0b2036;padding:12px;min-width:0}
+.agent-card label{display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:750}.agent-card input{width:18px;height:18px;flex-shrink:0;accent-color:var(--cyan)}.agent-card small,.provider-card small{display:block;color:var(--muted);font-size:10px;margin:6px 0 0;line-height:1.4}
+.provider-card b{display:block;font-size:13px}.provider-card small{min-height:32px;margin:5px 0 9px}.provider-card button{width:100%;font-size:11px;min-height:38px;padding:8px}
+.pipeline{display:flex;gap:6px;overflow-x:auto;padding:5px 0}.pipeline span{flex:1;min-width:88px;padding:9px 7px;text-align:center;border:1px solid #315675;border-radius:11px;background:#102b45;font-size:10px;color:#c9e8f8}
+.engine-row{display:flex;flex-wrap:wrap;gap:7px}.engine-row button{flex:1;min-width:105px}.command-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}.command-meta{font-size:10px;color:var(--muted)}
+@media(max-width:390px){.agent-grid,.provider-grid{grid-template-columns:1fr}.nav button{font-size:8px}}
 </style>
 </head>
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.9 — PORTAIL INTERACTIF</div>
+ <div class="version">● VERSION 3.0 — INTELLIGENCE STUDIO</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -156,6 +167,28 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
  <div class="actions"><button class="secondary" id="exportBtn">Exporter CSV</button><button class="danger" id="clearBtn">Effacer l’historique</button></div>
 </section>
 
+<section id="command" class="view">
+ <div class="command-hero"><div class="command-kicker">SENTINEL INTELLIGENCE ORCHESTRATOR · STUDIO 3.0</div><h1 class="command-title">Un poste de commandement.<br>Plusieurs intelligences.</h1><p class="command-sub">Préparez une mission, répartissez les angles d’analyse et confrontez les résultats de plusieurs assistants et moteurs de recherche.</p><div class="pillrow"><span class="tag">Multi-rôles</span><span class="tag">Recherche fédérée</span><span class="tag warn">Connecteurs externes manuels</span></div></div>
+ <div class="card"><div class="eyebrow">01 · BRIEF DE MISSION</div><h2>Que devons-nous résoudre ?</h2><label for="missionInput">Question, objectif ou sujet de recherche</label><textarea id="missionInput" rows="4" maxlength="4000" placeholder="Ex. : concevoir une architecture cyber pour une PME…"></textarea><div class="command-meta">Ne saisissez aucun mot de passe, secret professionnel ou donnée personnelle. Les requêtes envoyées aux services externes leur seront communiquées.</div><h3>Équipe d’agents spécialisés</h3>
+ <div class="agent-grid">
+ <div class="agent-card"><label><input type="checkbox" data-agent="research" checked><span>🔎 Analyste recherche</span></label><small>Sources, faits, actualité et pistes documentaires.</small></div>
+ <div class="agent-card"><label><input type="checkbox" data-agent="architect" checked><span>🏗️ Architecte système</span></label><small>Architecture, composants, flux et intégrations.</small></div>
+ <div class="agent-card"><label><input type="checkbox" data-agent="security" checked><span>🛡️ Expert sécurité</span></label><small>Menaces, confidentialité, contrôles et abus possibles.</small></div>
+ <div class="agent-card"><label><input type="checkbox" data-agent="critic" checked><span>⚖️ Contradicteur</span></label><small>Hypothèses fragiles, preuves manquantes et objections.</small></div>
+ <div class="agent-card"><label><input type="checkbox" data-agent="product"><span>🎨 Designer produit</span></label><small>Expérience, accessibilité et parcours utilisateur.</small></div>
+ <div class="agent-card"><label><input type="checkbox" data-agent="synth" checked><span>🧠 Superviseur / synthèse</span></label><small>Confronte les conclusions et prépare une décision.</small></div></div>
+ <button class="full" id="buildMissionBtn">Construire le plan multi-agents</button><div id="missionOutput" class="result command-output" aria-live="polite">Le plan de mission apparaîtra ici. Cette étape prépare les consignes ; elle ne lance pas encore plusieurs modèles automatiquement.</div><button class="secondary full" id="copyMissionBtn" type="button">Copier le brief pour les agents</button></div>
+ <div class="card"><div class="eyebrow">02 · RECHERCHE FÉDÉRÉE</div><h2>Interroger plusieurs moteurs</h2><label for="federatedQuery">Votre recherche</label><input id="federatedQuery" type="search" maxlength="1000" placeholder="Sujet à rechercher sur le Web…"><p class="small">Chaque bouton transmet votre requête au service sélectionné. Les résultats restent sur son site : SENTINEL ne les agrège pas encore automatiquement.</p><div class="engine-row"><button class="secondary" data-engine="google">Google ↗</button><button class="secondary" data-engine="bing">Bing ↗</button><button class="secondary" data-engine="ddg">DuckDuckGo ↗</button><button class="secondary" data-engine="brave">Brave Search ↗</button></div></div>
+ <div class="card"><div class="eyebrow">03 · IA EXTERNES</div><h2>Atelier multi-modèles</h2><p class="small">Lancez la même mission dans différents assistants. Les connexions API ne sont pas encore configurées ; ces raccourcis ouvrent les services officiels.</p><div class="provider-grid">
+ <div class="provider-card"><b>OpenAI · ChatGPT</b><small>Raisonnement, rédaction et analyse.</small><button class="secondary" data-provider="chatgpt">Ouvrir ChatGPT ↗</button></div>
+ <div class="provider-card"><b>Perplexity</b><small>Recherche Web et réponses avec sources.</small><button class="secondary" data-provider="perplexity">Ouvrir Perplexity ↗</button></div>
+ <div class="provider-card"><b>Mistral · Le Chat</b><small>Assistant IA et modèles Mistral.</small><button class="secondary" data-provider="mistral">Ouvrir Le Chat ↗</button></div>
+ <div class="provider-card"><b>Google · Gemini</b><small>Assistant multimodal et recherche assistée.</small><button class="secondary" data-provider="gemini">Ouvrir Gemini ↗</button></div>
+ <div class="provider-card"><b>Anthropic · Claude</b><small>Analyse, synthèse et documents.</small><button class="secondary" data-provider="claude">Ouvrir Claude ↗</button></div>
+ <div class="provider-card"><b>Microsoft · Copilot</b><small>Assistant de l’écosystème Microsoft.</small><button class="secondary" data-provider="copilot">Ouvrir Copilot ↗</button></div></div><div class="notice">La comparaison est manuelle dans cette version. Aucun fournisseur n’est connecté à SENTINEL et aucune réponse n’est présentée comme générée par lui à l’intérieur de l’application.</div></div>
+ <div class="card"><div class="eyebrow">04 · MÉTHODE DE VALIDATION</div><h2>Le protocole du superviseur</h2><div class="pipeline"><span>1 · Décomposer</span><span>2 · Rechercher</span><span>3 · Contradictoire</span><span>4 · Vérifier</span><span>5 · Synthétiser</span></div><ul class="small"><li>Exiger des sources primaires pour les faits importants.</li><li>Marquer les affirmations non vérifiées et les désaccords.</li><li>Ne pas confondre popularité et exactitude.</li><li>Conserver provenance, date et limites de chaque résultat.</li></ul></div>
+ <div class="card"><div class="eyebrow">05 · ARCHITECTURE CIBLE</div><h2>Du prototype à un vrai orchestrateur</h2><div class="arch"><div class="arch-node"><b>01 · Interface SENTINEL</b><small>Briefs, missions, recherche et validation humaine.</small></div><div class="arch-node"><b>02 · API Gateway sécurisée</b><small>Authentification, quotas, validation et journalisation.</small></div><div class="arch-node"><b>03 · Orchestrateur multi-agents</b><small>Planification, agents spécialisés, reprises et arbitrage.</small></div><div class="arch-node"><b>04 · Connecteurs fournisseurs</b><small>OpenAI, Mistral, Anthropic, Google et autres via API autorisées.</small></div><div class="arch-node"><b>05 · Recherche & index</b><small>Moteurs autorisés, récupération, index et citations.</small></div><div class="arch-node"><b>06 · Contrôle & observabilité</b><small>Évaluation, coûts, latence, sécurité et suppression.</small></div></div><p class="small">Architecture cible, pas infrastructure déjà déployée. Les API nécessitent des comptes, des clés conservées côté serveur, des conditions d’utilisation compatibles et un budget.</p></div>
+</section>
 <section id="settings" class="view">
  <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
  <div class="card"><h2>Fonctions de la version 2.4</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
@@ -196,6 +229,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
  <button data-page="scan" onclick="show('scan')"><i>⌕</i>URL</button>
  <button data-page="assistant" onclick="show('assistant')"><i>✧</i>Assistant</button>
+ <button data-page="command" onclick="show('command')"><i>◎</i>IA Studio</button>
  <button data-page="incident" onclick="show('incident')"><i>⚑</i>Incident</button>
  <button data-page="history" onclick="show('history')"><i>◷</i>Historique</button>
  <button data-page="workspace" onclick="show('workspace')"><i>▦</i>Espace</button>
