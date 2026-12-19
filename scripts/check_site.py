@@ -109,8 +109,8 @@ if "\\nfunction assistantAnswer" in html or ";\\n if(/ouvrir" in html:
     fail("literal escaped newline found in NOVA JavaScript")
 if "function openTrusted(key)" not in html or "window.location.assign(item.url)" not in html:
     fail("trusted destination must navigate in current tab through the approved resource registry")
-if "ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet" not in html:
-    fail("NOVA natural-language open-page intent is missing")
+if "window.location.assign('https://www.google.com/search?q='+encodeURIComponent(query))" not in html:
+    fail("NOVA explicit Google search intent is missing")
 for required_id in ("resourceSearch", "resourceCategory", "resourceGrid"):
     if f'id="{required_id}"' not in html:
         fail(f"NOVA resource directory element missing: {required_id}")
@@ -127,8 +127,8 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.7 — NOVA CONTEXTUELLE" not in html:
-    fail("version 3.7 label missing")
+if "VERSION 3.8 — ORCHESTRATION & RECHERCHE" not in html:
+    fail("version 3.8 label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
     if f'id="{required_id}"' not in html:
         fail(f"gateway UI element missing: {required_id}")
@@ -164,10 +164,12 @@ for marker in ("function smartUrlAction()", "function show(id)", "viewEnter", "p
 print("PASS: v3.5 navigation, motion accessibility and single URL Enter handler")
 
 # v3.6 NOVA intent routing: explicit web search and safe URL handoff.
-for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,action)", "Rechercher sur Google", "Rechercher sur DuckDuckGo", "Adresse transférée à l’analyse locale. Rien n’a été ouvert."):
+for marker in ("function routeNovaIntent(q)", "function addNovaAction(label,action)", "https://www.google.com/search?q=", "Adresse transférée à l’analyse locale. Rien n’a été ouvert."):
     if marker not in html:
         fail(f"NOVA intent routing missing: {marker}")
-print("PASS: v3.6 NOVA search and safe URL intent routing")
+if any(name in html for name in ("DuckDuckGo", "Bing", "Brave")):
+    fail("retired external search engines must not appear in the application")
+print("PASS: v3.8 NOVA Google-only search and safe URL intent routing")
 
 # Operational smoke-check script is present and must remain read-only.
 smoke = ROOT / "scripts" / "smoke_check.py"
