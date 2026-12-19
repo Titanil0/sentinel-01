@@ -1,5 +1,14 @@
 # Journal des modifications — SENTINEL-01
 
+## 3.1 — Gateway multi-agents et recherche connectée (préversion)
+- Ajout d'un backend FastAPI séparé de GitHub Pages, conteneurisable avec Docker.
+- Ajout d'une API d'orchestration parallèle pour six rôles spécialisés, via OpenAI ou Mistral.
+- Ajout d'une recherche Web via Brave Search API.
+- Authentification par jeton Bearer côté serveur, limitation de débit prototype, CORS par origine et configuration par variables d'environnement.
+- Ajout d'une interface de connexion au gateway, exécution des agents et affichage des résultats ; le jeton reste en mémoire de session côté navigateur.
+- Ajout de tests backend et de leur exécution dans GitHub Actions.
+- Limites : backend non déployé, connecteurs nécessitant des clés et un hébergement ; authentification partagée et rate-limit mémoire insuffisants pour un service public.
+
 ## 3.0 — Intelligence Studio multi-agents
 - Nouveau poste de commandement avec brief de mission et six rôles spécialisés : recherche, architecture, sécurité, contradiction, produit et supervision.
 - Génération d’un brief structuré, consignes par agent et copie pour exécution dans les assistants choisis.
