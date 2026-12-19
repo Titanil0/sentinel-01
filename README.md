@@ -84,3 +84,10 @@ Consultez [GLOBAL_TECHNOLOGY_PROGRAM.md](./GLOBAL_TECHNOLOGY_PROGRAM.md) pour la
 ## Exploitation, recherche et contrôle continu
 - [Programme d'exploitation 24/7, contrôle graphique, recherche et nanotechnologies](./GLOBAL_TECHNOLOGY_PROGRAM.md#10-exploitation-continue-et-contrôle-247)
 - Le workflow `SENTINEL-01 operational smoke checks` vérifie périodiquement les ressources publiques ; il ne constitue pas un SLA ni une astreinte humaine.
+
+
+## MATRIX — environnement indépendant
+- Prototype autonome : [`matrix/index.html`](./matrix/index.html).
+- Studios locaux : planification Agent Control, mini-jeu, synthèse audio, dessin PNG, lecteur radio par URL, prévisualisation vidéo, aperçu caméra sur consentement et carnet local.
+- Les agents IA distants, la génération vidéo et les superviseurs connectés nécessitent un backend privé et des fournisseurs configurés.
+- Architecture : [`MATRIX_ARCHITECTURE.md`](./MATRIX_ARCHITECTURE.md).
