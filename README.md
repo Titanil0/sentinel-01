@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 2.7
+# SENTINEL-01 — Version 2.8
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -10,7 +10,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 - `privacy.html` et `terms.html` : informations de transparence.
 
 ## Fonctionnalités
-- NOVA : avatar animé, assistant local à réponses guidées, actions rapides et portail d’accès volontaire à cinq ressources officielles françaises.
+- NOVA : avatar animé, assistant local à réponses guidées, actions rapides et portail d’accès volontaire à cinq ressources officielles françaises.\n- Commande « ouvre-moi une page internet » : navigation directe vers Cybermalveillance.gouv.fr dans l’onglet courant ; choix de cette stratégie pour éviter les fenêtres surgissantes bloquées sur Safari iOS.
 - Ouverture de sites externes limitée à une liste d’URL de confiance et déclenchée uniquement par un clic explicite ; aucun lien suspect fourni par l’utilisateur n’est ouvert automatiquement.
 - Espace de pilotage : architecture fonctionnelle, inventaire local de 50 équipements maximum, checklist déclarative de prévention, registre local de 30 événements et export JSON.
 - Interface enrichie avec métriques de suivi et navigation à sept entrées.
@@ -33,7 +33,7 @@ Copilote de prévention cyber pour particuliers, indépendants et petites équip
 
 ## Vérifications automatiques
 
-Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
+Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des scripts JavaScript intégrés, le JSON du manifeste, les fichiers requis et la présence des 16 cas de tests locaux et des éléments de l’espace de pilotage v2.5 du registre d’incidents v2.6 et de l’interface NOVA v2.7 et navigation directe v2.8. La construction et le déploiement GitHub Pages sont également pilotés par GitHub Actions. Ces contrôles ne constituent pas un audit de sécurité ni un test fonctionnel complet sur iPhone.
 
 ## Déploiement GitHub Pages
 1. Décompresser l’archive.
@@ -44,7 +44,7 @@ Le workflow GitHub Actions `SENTINEL-01 quality checks` vérifie la syntaxe des 
 L’URL du site existant est normalement `https://titanil0.github.io/sentinel-01/`. Vérifier dans Settings → Pages que le déploiement est terminé.
 
 ## Test après publication
-- Ouvrir Accueil, URL, Assistant NOVA, Incident, Espace, Historique et À propos.\n- Depuis NOVA, utiliser les actions rapides puis ouvrir Cybermalveillance, 17Cyber, Service-Public, CNIL ou ANSSI par clic volontaire.
+- Ouvrir Accueil, URL, Assistant NOVA, Incident, Espace, Historique et À propos.\n- Depuis NOVA, utiliser les actions rapides puis ouvrir Cybermalveillance, 17Cyber, Service-Public, CNIL ou ANSSI par clic volontaire.\n- Envoyer « Ouvre-moi une page internet » : l’application navigue directement vers le portail Cybermalveillance dans l’onglet courant.
 - Dans Espace, ajouter puis retirer un équipement, cocher une mesure, recharger la page et vérifier la persistance locale.
 - Exporter l’espace JSON puis tester son effacement.\n- Créer un événement dans le registre local, vérifier sa conservation après rechargement et sa présence dans l’export JSON.
 - Tester `https://example.com` : l’outil doit afficher un résultat heuristique, sans ouvrir le site.
