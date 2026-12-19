@@ -5,6 +5,14 @@ Une version n'est marquée « livrée » que lorsque son code existe, que ses te
 
 ## Versions livrées
 
+### 3.0 — Intelligence Studio multi-agents [interface livrée, orchestration réelle à construire]
+- Brief de mission, six rôles d’agents, consignes structurées et copie du plan.
+- Raccourcis de recherche fédérée et d’assistants IA externes.
+- Architecture cible documentée : API gateway, orchestrateur, adaptateurs fournisseurs, recherche/index, arbitrage, observabilité et contrôle des coûts.
+- Limites : exécution manuelle via les sites externes ; aucun appel API, aucune agrégation automatique de réponses, aucun index Web propriétaire.
+- Étapes nécessaires : backend, gestion des secrets, consentement et confidentialité, connecteurs sous licences/conditions compatibles, quotas, évaluations, tests de sécurité et financement des appels.
+
+
 ### 2.9 — Portail interactif NOVA [code livré, validation iPhone restante]
 - Répertoire de ressources officielles avec recherche locale, filtres thématiques et cartes adaptées au mobile.
 - Ouverture volontaire dans l’onglet courant et routage des demandes NOVA vers les destinations autorisées.
