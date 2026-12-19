@@ -1,4 +1,4 @@
-# SENTINEL-01 — Version 3.1
+# SENTINEL-01 — Version 3.2
 
 Copilote de prévention cyber pour particuliers, indépendants et petites équipes.
 
@@ -69,8 +69,8 @@ Le nouvel onglet « IA Studio » permet de rédiger une mission, sélectionner s
 **Limite importante :** les fournisseurs sont ouverts manuellement. Aucun modèle n’est appelé depuis SENTINEL, les réponses ne sont pas collectées ni comparées automatiquement et le moteur ne possède pas encore d’index Web propre. Une orchestration réelle nécessite un backend sécurisé, des contrats/API autorisés, des secrets côté serveur, une politique de confidentialité, des garde-fous et un budget d’usage.
 
 
-## Gateway multi-agents v3.1 (préversion)
-Le dossier `backend/` contient un service FastAPI conteneurisable. Il fournit une orchestration parallèle de rôles spécialisés via OpenAI ou Mistral, une recherche Web via Brave Search API, un endpoint de santé et un endpoint de capacités. L'onglet IA Studio peut se connecter à ce gateway, lancer les agents et afficher leurs résultats.
+## Gateway multi-agents v3.2 (préversion)
+Le dossier `backend/` contient un service FastAPI conteneurisable. Il fournit une orchestration parallèle répartissant les rôles entre OpenAI et Mistral, puis transmettant leurs analyses au Superviseur pour synthèse, une recherche Web via Brave Search API, un endpoint de santé et un endpoint de capacités. L'onglet IA Studio peut se connecter à ce gateway, lancer les agents et afficher leurs résultats.
 
 Le gateway n'est pas encore déployé. Les clés API doivent être configurées uniquement dans le gestionnaire de secrets de l'hébergeur. La connexion utilise un jeton Bearer partagé pour ce prototype ; ce n'est pas un système complet de comptes. Le service nécessite HTTPS, une authentification individuelle, quotas robustes, surveillance, tests de sécurité et une politique de confidentialité avant toute ouverture publique. GitHub Pages n'héberge que le frontend statique.
 
