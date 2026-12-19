@@ -106,7 +106,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 <section id="scan" class="view">
  <div class="eyebrow">ANALYSE LOCALE · SANS VISITER LE SITE</div><h1>Vérifier une URL</h1>
  <p class="muted">L’adresse est examinée dans votre navigateur. Elle n’est pas envoyée à un service externe et le site n’est pas ouvert.</p>
- <div class="card"><label for="url">Adresse complète</label><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://exemple.fr"><button class="full" id="analyzeBtn">Analyser l’adresse</button><div id="scanResult" class="result" aria-live="polite">Aucune analyse effectuée.</div></div>
+ <div class="card"><label for="url">Que souhaitez-vous faire ?</label><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : Google, météo Paris ou https://exemple.fr"><p class="small">Un mot ou une question lance une recherche Web. Une adresse complète lance une analyse de sécurité.</p><div class="actions"><button id="smartActionBtn" type="button">Continuer</button><button class="secondary" id="analyzeBtn" type="button">Analyser une URL</button></div><div class="pillrow" style="margin-top:10px"><span class="pill">Recherche : Google</span><span class="pill">Analyse : locale et privée</span></div><div id="scanResult" class="result" aria-live="polite">Saisissez un sujet à rechercher ou une adresse à vérifier. Vous pourrez choisir l’action clairement.</div></div>
  <div class="actions"><button class="secondary" id="copyReportBtn" type="button" disabled>Copier le résumé</button></div><div class="notice">Un résultat « aucun signal simple détecté » ne signifie pas que le site est sûr. Cette analyse heuristique ne consulte aucune base de réputation ni liste de blocage en temps réel.</div>
  <div class="card"><h2>Avant de cliquer</h2><ul class="muted"><li>Vérifiez le domaine exact, pas seulement le logo ou le nom affiché.</li><li>Méfiez-vous des demandes urgentes de paiement, de mot de passe ou de code.</li><li>En cas de doute, ouvrez le service depuis son application officielle.</li></ul></div>
 </section>
@@ -409,6 +409,16 @@ function evaluateUrl(raw){
  return {host,flags};
 }
 let lastReport='';
+function smartUrlAction(){
+ const raw=$('url').value.trim();if(!raw){$('url').focus();$('scanResult').textContent='Saisissez un mot-clé, une question ou une adresse Web.';return}
+ const looksLikeUrl=/^(https?:\/\/|www\.)/i.test(raw)||/^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/:?#].*)?$/i.test(raw);
+ if(looksLikeUrl){analyze();return}
+ const query=raw.replace(/[\u0000-\u001f]/g,' ').trim();
+ if(query.length<2){$('scanResult').textContent='Ajoutez au moins deux caractères pour lancer une recherche.';return}
+ const target='https://www.google.com/search?q='+encodeURIComponent(query);
+ $('scanResult').textContent='Ouverture de Google pour : '+query+'. Si Google ne s’ouvre pas dans l’application, le navigateur prendra le relais.';
+ window.location.assign(target);
+}
 function analyze(){
  const raw=$('url').value.trim(),out=$('scanResult');out.replaceChildren();
  const result=evaluateUrl(raw);
@@ -508,7 +518,7 @@ $('profile').addEventListener('change',setProfile);
 $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
 $('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETENTION_KEY,$('retentionDays').value)}catch(e){}renderHistory();updateDashboard();});
-$('analyzeBtn').addEventListener('click',analyze);
+$('smartActionBtn').addEventListener('click',smartUrlAction);$('url').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();smartUrlAction()}});$('analyzeBtn').addEventListener('click',analyze);
 $('copyReportBtn').addEventListener('click',()=>{if(lastReport&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(()=>alert('Résumé copié.')).catch(()=>alert('Copie impossible sur ce navigateur.'))}else if(lastReport){alert('La copie n’est pas disponible dans ce navigateur.')}});
 $('runTestsBtn').addEventListener('click',runSelfTests);
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
