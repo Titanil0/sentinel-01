@@ -91,6 +91,11 @@ if unlabelled:
 unnamed_buttons = [button["id"] for button in p.buttons if not button["name"].strip()]
 if unnamed_buttons:
     fail("boutons sans nom accessible (texte, aria-label ou title): " + ", ".join(unnamed_buttons))
+for marker in ("/* v4.0 — SENTINEL visual system */", "--focus-ring", "radial-gradient", "overflow-x:auto", "prefers-reduced-motion:reduce", ".nav button.active"):
+    if marker not in HTML:
+        fail("socle graphique v4.0 ou responsive absent: " + marker)
+print("PASS: identité graphique v4.0, navigation mobile et adaptations responsive")
+
 print(f"PASS: {len(p.ids)} identifiants uniques")
 print(f"PASS: {len(p.nav_targets)} destinations de navigation pointent vers des vues existantes")
 print("PASS: langue, viewport mobile, focus clavier et réduction des animations")
