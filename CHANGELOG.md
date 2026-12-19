@@ -1,5 +1,13 @@
 # Journal des modifications — SENTINEL-01
 
+## 2.7 — NOVA, guide interactif et portail web de confiance
+- Création de NOVA, avatar robotique animé en CSS/SVG avec prise en charge de la réduction des animations.
+- Refonte de l’assistant : identité, actions rapides, réponses contextualisées et raccourcis de ressources.
+- Ouverture volontaire de cinq portails officiels français via une liste d’URL autorisées : Cybermalveillance, 17Cyber, Service-Public, CNIL et ANSSI.
+- Les liens saisis/reçus par l’utilisateur ne sont jamais ouverts automatiquement ; l’ouverture exige un clic explicite.
+- Clarification du mode hors ligne : NOVA reste un guide à réponses prédéfinies, pas une IA distante ni un conseiller humain.
+- Mise à jour du cache PWA et des vérifications CI.
+
 ## 2.6 — Registre local des incidents
 - Ajout d’un registre local de 30 événements maximum avec catégorie, état et prochaine action.
 - Suppression individuelle, compteur et intégration à l’export JSON de l’espace.
