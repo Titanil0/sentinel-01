@@ -147,7 +147,7 @@ function evaluateUrl(raw){
  if(u.protocol!=='https:')flags.push('La connexion n’utilise pas HTTPS. Cela ne prouve pas une fraude, mais les échanges ne bénéficient pas du chiffrement HTTPS.');
  if(u.username||u.password)flags.push('L’URL contient des identifiants avant le nom d’hôte. C’est une technique parfois utilisée pour masquer la destination réelle.');
  if(host.split('.').some(x=>x.startsWith('xn--')))flags.push('Le domaine utilise un encodage internationalisé (punycode). Vérifiez attentivement les caractères et l’orthographe.');
- if(/[\\u0400-\\u04FF]/.test(host)&&/[a-z]/i.test(host))flags.push('Le nom d’hôte mélange des caractères latins et cyrilliques. Des caractères visuellement proches peuvent servir à imiter un domaine.');
+ if(/[\u0400-\u04FF]/.test(host)&&/[a-z]/i.test(host))flags.push('Le nom d’hôte mélange des caractères latins et cyrilliques. Des caractères visuellement proches peuvent servir à imiter un domaine.');
  if(host==='localhost'||host.endsWith('.localhost')||host==='0.0.0.0'||host==='127.0.0.1')flags.push('La destination est une adresse locale ou de boucle locale, pas un site public habituel.');
  if(host.includes(':')&&host.startsWith('['))flags.push('La destination utilise une adresse IPv6 littérale. Vérifiez que cette adresse est attendue.');
  if(isIPv4(host)){flags.push('La destination utilise une adresse IPv4 plutôt qu’un nom de domaine habituel.');const a=host.split('.').map(Number);if(isPrivateOrReservedIPv4(host))flags.push('Cette adresse appartient à une plage IPv4 privée, spéciale ou réservée.')}
