@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v2-6-static" not in cache_match.group(1):
+if "sentinel-01-v2-7-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -89,4 +89,12 @@ for required_function in ("function readAssets()", "function renderBaseline()", 
 print("PASS: v2.5 workspace, asset inventory, baseline checklist and export hooks present")
 if "renderCases();" not in html[html.rfind("setProfile();"):]:
     fail("incident register is not initialized on application startup")
+for required_id in ("nova-avatar", "novaActions", "novaStatus"):
+    if f'id="{required_id}"' not in html:
+        fail(f"NOVA interface element missing: {required_id}")
+for required_function in ("const TRUSTED_RESOURCES=", "function openTrusted(key)", "function renderNovaActions(topic)"):
+    if required_function not in html:
+        fail(f"NOVA interaction missing: {required_function}")
+if "\\nfunction assistantAnswer" in html or ";\\n if(/ouvrir" in html:
+    fail("literal escaped newline found in NOVA JavaScript")
 print("NOTE: these checks do not replace browser, accessibility, or security testing.")
