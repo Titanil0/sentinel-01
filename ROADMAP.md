@@ -17,7 +17,12 @@
 - Signaux heuristiques supplémentaires et autotests locaux.
 - Résumé d’analyse copiable.
 
-## Prochaines étapes 2.3 — à développer
+## Version 2.3 — livrée
+- Correction du moteur d’analyse et amélioration de la clarté des résultats.
+- Navigation mobile avec accès direct à la transparence et aux limites.
+- Autotests étendus à 12 cas.
+
+## Prochaines étapes 2.4 — à développer
 - Tests automatisés des règles d’analyse.
 - Accessibilité renforcée et tests multi-navigateurs.
 - Journal d’audit local avec filtres et purge configurable.
