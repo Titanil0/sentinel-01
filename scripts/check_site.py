@@ -151,8 +151,8 @@ print("NOTE: these checks do not replace browser, accessibility, or security tes
 for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
     if required not in html:
         fail(f"smart search flow missing: {required}")
-if "sentinel-01-v3-6-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
-    fail("service worker cache is not v3.6")
+if "sentinel-01-v3-9-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
+    fail("service worker cache is not v3.9")
 print("PASS: v3.4 smart search and URL analysis routing present")
 
 # v3.5 interaction regressions: one Enter route, accessible animated navigation.
