@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="SENTINEL-01 — copilote de prévention en cyberdéfense.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>SENTINEL-01 — Cyberdéfense</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243d;--panel2:#142d49;--cyan:#51c8ff;--green:#4cddb0;--muted:#9bb2cb;--line:#24415f;--amber:#ffd071;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#173b60 0%,var(--bg) 58%);color:#f4f8ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;background:#071426ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1d6595,#0d2945);display:grid;place-items:center;border:1px solid #5ccaff66}.brand strong{display:block;letter-spacing:1.2px;font-size:15px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.3px}
+.state{font-size:10px;color:var(--green);border:1px solid #4cddb055;background:#4cddb012;padding:7px 9px;border-radius:99px}
+main{max-width:760px;margin:auto;padding:20px 15px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}
+h1{font-size:29px;line-height:1.13;margin:8px 0 10px}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px}
+p{line-height:1.5}.muted{color:var(--muted);line-height:1.5}.small{color:var(--muted);font-size:11px;line-height:1.5}
+.card{background:linear-gradient(145deg,#142d49ed,#0d2037);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0002}
+.hero{padding:4px 2px 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#0b1c31;border:1px solid var(--line);border-radius:14px;padding:13px}.metric .emoji{font-size:20px}.metric b{display:block;font-size:15px;margin:7px 0 3px}.metric span{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:11px;padding:13px 15px;font-weight:750;font-size:14px;background:linear-gradient(100deg,#168bd0,#26b9e8);color:#031629;cursor:pointer}
+button.secondary{background:#1b3653;color:#eaf6ff;border:1px solid #355879}
+button.danger{background:#47232c;color:#ffd9df;border:1px solid #79404b}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.full{width:100%;margin-top:9px}
+input,textarea,select{width:100%;background:#081a2e;border:1px solid #34516e;color:white;border-radius:11px;padding:13px;outline:none}
+label{display:block;color:#c5d5e6;font-size:12px;margin:13px 0 7px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#081629ed;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}
+.nav button{background:transparent;color:var(--muted);padding:7px 1px;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.nav button.active{color:var(--cyan)}.nav i{font-style:normal;font-size:19px}
+.view{display:none}.view.active{display:block}
+.tag{display:inline-block;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800;background:#28445f;color:#cceaff}
+.tag.warn{background:#523d1a;color:var(--amber)}.tag.good{background:#123e38;color:var(--green)}
+.result{margin-top:12px;padding:13px;border-radius:12px;background:#081a2e;border:1px solid var(--line);line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+.item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#dce9f7;font-size:13px;line-height:1.4}.check input{width:18px;height:18px;margin:0;flex-shrink:0}
+.bubble{padding:11px 13px;border-radius:13px;line-height:1.45;font-size:13px;max-width:95%;margin:8px 0;white-space:pre-wrap}.bot{background:#193651}.user{background:#075b85;margin-left:auto}
+a{color:#70caff}.view ul{padding-left:20px}.view li{margin:7px 0;line-height:1.4}
+footer{text-align:center;color:#718aa5;font-size:10px;padding:18px 4px}
+@media(min-width:650px){main{padding:26px 22px}.hero h1{font-size:36px}.grid{gap:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
+  <div class="state">● VERSION 1.0 — MVP</div>
+</header>
+<main>
+<section id="home" class="view active">
+  <div class="hero"><div class="eyebrow">CENTRE DE CYBERDÉFENSE</div><h1>Une vigilance simple.<br>Une défense plus forte.</h1><p class="muted">Un copilote de prévention pour les particuliers, indépendants et petites équipes.</p></div>
+  <div class="card"><label for="profile">Type d’espace</label><select id="profile" onchange="setProfile()"><option value="particulier">Particulier</option><option value="entreprise">Entreprise / association</option></select><p class="small" id="profileHint">Conseils et contrôles pour les usages personnels.</p></div>
+  <div class="grid">
+    <div class="metric"><div class="emoji">🔎</div><b>Vérifier une URL</b><span>Contrôle de signaux visibles</span></div>
+    <div class="metric"><div class="emoji">⚑</div><b>Réagir à un incident</b><span>Premiers réflexes guidés</span></div>
+    <div class="metric"><div class="emoji">📚</div><b id="count">0</b><span>Contrôles enregistrés sur cet appareil</span></div>
+    <div class="metric"><div class="emoji">🤖</div><b>Assistant</b><span>Conseils de prévention intégrés</span></div>
+  </div>
+  <div class="card"><h2>⚡ Actions rapides</h2><button class="full" onclick="show('scan')">Examiner une adresse web</button><button class="secondary full" onclick="show('incident')">J’ai un incident de sécurité</button></div>
+  <div class="card"><h2>Conseil essentiel</h2><p class="muted">Ne communique jamais un mot de passe, un code SMS ou une clé de récupération après avoir suivi un lien reçu. Ouvre le service depuis son application officielle ou son adresse connue.</p></div>
+</section>
+<section id="scan" class="view">
+  <div class="eyebrow">CONTRÔLE LOCAL</div><h1>Examiner une URL</h1><p class="muted">Le contrôle examine quelques caractéristiques de l’adresse sans visiter le site et sans transmettre l’URL à un serveur.</p>
+  <div class="card"><label for="url">Adresse complète à examiner</label><input id="url" type="url" placeholder="https://exemple.fr" inputmode="url" autocapitalize="off" spellcheck="false"><button class="full" onclick="analyze()">Lancer le contrôle</button><div id="scanResult" class="result" aria-live="polite">Aucune analyse effectuée.</div></div>
+  <p class="small">Limite importante : aucune base de réputation n’est consultée. Le résultat ne prouve jamais qu’un site est sûr ou malveillant. En cas de doute, n’ouvrez pas le lien.</p>
+</section>
+<section id="assistant" class="view">
+  <div class="eyebrow">AIDE À LA PRÉVENTION</div><h1>Assistant SENTINEL</h1><p class="muted">Réponses locales de démonstration. La connexion à une IA distante n’est pas encore activée.</p>
+  <div class="card"><div id="chatlog"><div class="bubble bot">Bonjour. Décris ta situation. Je peux rappeler les bons réflexes de prévention ; je ne réalise pas d’analyse technique de ton appareil.</div></div><label for="question">Votre question</label><textarea id="question" rows="3" placeholder="Ex. : J’ai cliqué sur un lien suspect, que faire ?"></textarea><button class="full" onclick="sendChat()">Envoyer</button></div>
+</section>
+<section id="incident" class="view">
+  <div class="eyebrow">RÉPONSE AUX INCIDENTS</div><h1>Premiers réflexes</h1><p class="muted">Coche les actions réalisées. Pour une entreprise, respecte les procédures internes et contacte l’équipe informatique.</p>
+  <div class="card"><h2>Checklist générale</h2>
+    <label class="check"><input type="checkbox"> Cesser toute interaction avec le message, le lien ou le fichier suspect.</label>
+    <label class="check"><input type="checkbox"> Conserver les éléments utiles (message, heure, capture) sans les diffuser publiquement.</label>
+    <label class="check"><input type="checkbox"> Si un mot de passe a été saisi, le changer depuis un appareil sain et vérifier les sessions ouvertes.</label>
+    <label class="check"><input type="checkbox"> Activer ou vérifier l’authentification multifacteur.</label>
+    <label class="check"><input type="checkbox"> En environnement professionnel, prévenir immédiatement le support informatique ou le responsable sécurité.</label>
+    <label class="check"><input type="checkbox"> Si des données bancaires ont été communiquées, contacter rapidement la banque.</label>
+    <p class="small">Si un appareil professionnel est potentiellement compromis, contacte l’équipe informatique avant de l’éteindre ou de le réinitialiser afin de préserver les éléments d’analyse.</p>
+  </div>
+  <div class="card"><h2>Ressources françaises</h2><p class="muted">Cybermalveillance.gouv.fr propose des conseils et un accompagnement pour les particuliers et les organisations.</p><button class="secondary full" onclick="openResource('https://www.cybermalveillance.gouv.fr/')">Ouvrir Cybermalveillance.gouv.fr</button></div>
+</section>
+<section id="history" class="view">
+  <div class="eyebrow">STOCKAGE SUR CET APPAREIL</div><h1>Historique</h1><p class="muted">L’historique reste dans le stockage local du navigateur. Il n’est pas envoyé à SENTINEL-01.</p>
+  <div class="card" id="historyList"><p class="muted">Aucun contrôle enregistré.</p></div>
+  <button class="secondary full" onclick="exportHistory()">Exporter l’historique (CSV)</button><button class="danger full" onclick="clearHistory()">Effacer l’historique</button>
+</section>
+<section id="about" class="view">
+  <div class="eyebrow">INFORMATIONS</div><h1>À propos</h1>
+  <div class="card"><h2>Ce que fait cette version</h2><ul><li>Contrôle local d’éléments d’une URL.</li><li>Conseils prédéfinis de prévention.</li><li>Checklist de premiers réflexes.</li><li>Historique local et export CSV.</li><li>Mode particulier ou organisation.</li></ul></div>
+  <div class="card"><h2>Limites et transparence</h2><p class="muted">Cette version ne scanne pas l’iPhone, ne surveille pas le réseau, ne détecte pas tous les malwares et ne consulte pas de flux de menaces. L’assistant n’est pas une IA connectée. Elle ne remplace ni un antivirus, ni un SOC, ni un audit professionnel.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p></div>
+</section>
+<footer>SENTINEL-01 · MVP 1.0 · Outil éducatif de prévention, non certifiant.</footer>
+</main>
+<nav class="nav" aria-label="Navigation principale">
+  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
+  <button data-page="scan" onclick="show('scan')"><i>⌕</i>URL</button>
+  <button data-page="assistant" onclick="show('assistant')"><i>✧</i>Assistant</button>
+  <button data-page="incident" onclick="show('incident')"><i>⚑</i>Incident</button>
+  <button data-page="history" onclick="show('history')"><i>◷</i>Historique</button>
+</nav>
+<script>
+'use strict';
+const HISTORY_KEY='sentinel01_history_v1';
+const PROFILE_KEY='sentinel01_profile_v1';
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='history')renderHistory();
+}
+function openResource(url){window.open(url,'_blank','noopener,noreferrer');}
+function setProfile(){
+  const profile=document.getElementById('profile').value;
+  document.getElementById('profileHint').textContent=profile==='entreprise'
+    ?'Espace de prévention pour une petite équipe. Ne saisissez aucune information confidentielle.'
+    :'Conseils et contrôles pour les usages personnels.';
+  try{localStorage.setItem(PROFILE_KEY,profile);}catch(e){}
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');}catch(e){return [];}}
+function saveHistory(host,signals){
+  const entries=getHistory();
+  entries.unshift({host,signals,date:new Date().toLocaleString('fr-FR')});
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(entries.slice(0,100)));}catch(e){}
+  document.getElementById('count').textContent=String(Math.min(entries.length,100));
+}
+function analyze(){
+  const raw=document.getElementById('url').value.trim();
+  const out=document.getElementById('scanResult');
+  out.replaceChildren();
+  let parsed;
+  try{
+    parsed=new URL(raw);
+    if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname)throw new Error('scheme');
+  }catch(e){out.textContent='Adresse invalide. Saisis une URL complète commençant par http:// ou https://.';return;}
+  const host=parsed.hostname.toLowerCase();
+  const flags=[];
+  if(parsed.protocol!=='https:')flags.push('La connexion n’utilise pas HTTPS. Cela ne suffit pas à prouver une fraude, mais les données peuvent être exposées.');
+  if(parsed.username||parsed.password)flags.push('L’adresse contient des identifiants avant le nom d’hôte.');
+  if(host.split('.').some(part=>part.startsWith('xn--')))flags.push('Le domaine contient une partie internationalisée. Vérifie attentivement l’orthographe et le nom de marque.');
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host))flags.push('Le nom d’hôte est une adresse IPv4 plutôt qu’un nom de domaine habituel.');
+  if(host.length>55)flags.push('Le nom d’hôte est particulièrement long.');
+  if(host.split('.').length>5)flags.push('Le nom d’hôte contient de nombreux sous-domaines. Vérifie quel domaine est réellement enregistré.');
+  const shorteners=['bit.ly','tinyurl.com','t.co','is.gd','cutt.ly','ow.ly'];
+  if(shorteners.includes(host))flags.push('Le domaine est un raccourcisseur d’URL : la destination réelle n’est pas visible ici.');
+  const title=document.createElement('p');
+  const badge=document.createElement('span');
+  badge.className='tag '+(flags.length?'warn':'good');
+  badge.textContent=flags.length?'Points à examiner':'Aucun signal simple détecté';
+  title.append(badge);out.append(title);
+  if(flags.length){
+    const list=document.createElement('ul');
+    flags.forEach(flag=>{const li=document.createElement('li');li.textContent=flag;list.append(li);});
+    out.append(list);
+  }else{
+    const p=document.createElement('p');
+    p.textContent='Aucun des signaux élémentaires prévus par cet outil n’a été détecté. Cela ne garantit pas que le site est fiable.';
+    out.append(p);
+  }
+  const note=document.createElement('p');note.className='small';note.textContent='Hôte examiné : '+host+' · Analyse locale uniquement.';
+  out.append(note);saveHistory(host,flags.length);
+}
+function sendChat(){
+  const input=document.getElementById('question');const question=input.value.trim();if(!question)return;
+  const log=document.getElementById('chatlog');
+  const user=document.createElement('div');user.className='bubble user';user.textContent=question;log.append(user);
+  const q=question.toLowerCase();let answer;
+  if(/cliqu|ouvert|lien|phishing|hameçonnage|sms|mail|email/.test(q)){
+    answer='Ne clique plus sur le lien et ne réponds pas au message. Si tu as seulement ouvert la page, ferme-la et n’y saisis rien. Si tu as entré un mot de passe, change-le depuis un appareil sain, déconnecte les sessions inconnues et active la MFA. Si tu as communiqué des données bancaires, contacte ta banque. En entreprise, préviens immédiatement le support informatique.';
+  }else if(/mot de passe|password|identifiant|compte/.test(q)){
+    answer='Utilise un mot de passe unique et long pour chaque service, idéalement avec un gestionnaire de mots de passe. Active l’authentification multifacteur et ne communique jamais un code temporaire. Si tu suspectes une fuite, change le mot de passe depuis le site ou l’application officielle.';
+  }else if(/virus|malware|ransom|rançongiciel|ordinateur|iphone|téléphone/.test(q)){
+    answer='N’installe pas d’outil proposé par un message inattendu. Mets le système et les applications à jour, vérifie les applications installées et demande une assistance technique en cas de comportement suspect. Pour un équipement professionnel, suis la procédure de l’équipe informatique.';
+  }else{
+    answer='Réflexe général : vérifie l’identité de l’expéditeur par un canal indépendant, évite les liens inattendus, installe les mises à jour et active la MFA. Je suis ici en mode local avec des réponses prédéfinies ; je ne réalise pas d’analyse personnalisée ni de diagnostic de ton appareil.';
+  }
+  const bot=document.createElement('div');bot.className='bubble bot';bot.textContent=answer;log.append(bot);input.value='';bot.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderHistory(){
+  const box=document.getElementById('historyList');box.replaceChildren();const entries=getHistory();
+  if(!entries.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucun contrôle enregistré.';box.append(p);return;}
+  entries.forEach(entry=>{
+    const row=document.createElement('div');row.className='item';
+    const name=document.createElement('b');name.textContent=entry.host;
+    const detail=document.createElement('div');detail.className='small';detail.textContent=entry.date+' · '+entry.signals+' signal(s) à examiner';
+    row.append(name,detail);box.append(row);
+  });
+}
+function clearHistory(){
+  try{localStorage.removeItem(HISTORY_KEY);}catch(e){}
+  renderHistory();document.getElementById('count').textContent='0';
+}
+function exportHistory(){
+  const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.signals)])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sentinel-01-historique.csv';a.click();URL.revokeObjectURL(url);
+}
+document.getElementById('count').textContent=String(getHistory().length);
+try{const saved=localStorage.getItem(PROFILE_KEY);if(saved){document.getElementById('profile').value=saved;setProfile();}}catch(e){}
+if('serviceWorker' in navigator && location.protocol.startsWith('http:')===false){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
