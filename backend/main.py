@@ -293,7 +293,10 @@ async def search(request: Request, q: str = Query(min_length=2, max_length=300))
 
 
 # URL inspection endpoint — target URLs are never fetched by this service.
-from url_analyzer import inspect_url
+try:
+    from .url_analyzer import inspect_url
+except ImportError:  # supports `uvicorn main:app` from the backend directory
+    from url_analyzer import inspect_url
 
 
 class URLAnalysisRequest(BaseModel):
