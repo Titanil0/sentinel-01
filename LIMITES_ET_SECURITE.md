@@ -1,4 +1,4 @@
-# Limites et sécurité — SENTINEL-01 v2.3
+# Limites et sécurité — SENTINEL-01 v2.4
 
 ## Ce que cette version fait
 - Analyse syntaxique et heuristique d'une URL dans le navigateur, sans ouvrir la destination.
@@ -20,7 +20,7 @@
 - Le domaine enregistrable est approximé sans Public Suffix List ; les sous-domaines et extensions complexes peuvent être interprétés incorrectement.
 - HTTPS indique le chiffrement du transport, pas la légitimité du site.
 - Une adresse IPv4 ou IPv6, un port inhabituel ou un raccourcisseur ne prouvent pas à eux seuls une attaque.
-- Les autotests vérifient quelques cas connus ; ils ne sont ni un audit ni une preuve de sécurité.
+- Les 16 autotests locaux vérifient quelques cas connus ; ils ne sont ni un audit ni une preuve de sécurité. Le contrôle GitHub Actions vérifie la syntaxe JavaScript intégrée, le manifeste et certains marqueurs structurels ; il ne remplace pas des tests complets dans Safari, un audit d’accessibilité ou un audit de sécurité.
 
 ## Précautions
 - Ne jamais saisir de mot de passe, code MFA, clé de récupération ou donnée bancaire.
