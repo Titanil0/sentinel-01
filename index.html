@@ -82,6 +82,18 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 .pipeline{display:flex;gap:6px;overflow-x:auto;padding:5px 0}.pipeline span{flex:1;min-width:88px;padding:9px 7px;text-align:center;border:1px solid #315675;border-radius:11px;background:#102b45;font-size:10px;color:#c9e8f8}
 .engine-row{display:flex;flex-wrap:wrap;gap:7px}.engine-row button{flex:1;min-width:105px}.command-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}.command-meta{font-size:10px;color:var(--muted)}
 @media(max-width:390px){.agent-grid,.provider-grid{grid-template-columns:1fr}.nav button{font-size:8px}}
+
+/* v3.5 — transitions, focus and interaction feedback */
+.view.active{animation:viewEnter .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes viewEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button,a,.tile,.resource-card{ -webkit-tap-highlight-color:transparent }
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.985);filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{scroll-margin:100px}
+#scanResult{min-height:58px;transition:opacity .18s ease}
+#smartActionBtn{flex:1;min-width:145px}
+#analyzeBtn{flex:1;min-width:145px}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}button{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -343,9 +355,13 @@ async function searchViaGateway(){
 }
 
 function show(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ const current=document.querySelector('.view.active');
+ if(current&&current.id===id)return;
+ document.querySelectorAll('.view').forEach(v=>{const active=v.id===id;v.classList.toggle('active',active);v.setAttribute('aria-hidden',active?'false':'true')});
  document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const heading=document.querySelector('#'+CSS.escape(id)+' h1');
+ if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
  if(id==='history')renderHistory();
 }
 const ASSET_KEY='sentinel01_assets_v1',BASELINE_KEY='sentinel01_baseline_v1',CASE_KEY='sentinel01_cases_v1';
@@ -521,7 +537,7 @@ $('retentionDays').addEventListener('change',()=>{try{localStorage.setItem(RETEN
 $('smartActionBtn').addEventListener('click',smartUrlAction);$('url').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();smartUrlAction()}});$('analyzeBtn').addEventListener('click',analyze);
 $('copyReportBtn').addEventListener('click',()=>{if(lastReport&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(()=>alert('Résumé copié.')).catch(()=>alert('Copie impossible sur ce navigateur.'))}else if(lastReport){alert('La copie n’est pas disponible dans ce navigateur.')}});
 $('runTestsBtn').addEventListener('click',runSelfTests);
-$('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
+
 $('sendBtn').addEventListener('click',sendChat);
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 $('incidentType').addEventListener('change',renderIncident);
