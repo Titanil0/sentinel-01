@@ -191,7 +191,11 @@ function runSelfTests(){
   {name:'Hôte local',url:'http://localhost',contains:'locale'},
   {name:'Port non standard',url:'https://example.com:8443',contains:'port non standard'},
   {name:'Sous-domaine imitant une marque',url:'https://paypal.login-example.test',contains:'sous-domaine'},
-  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'},\n  {name:'Domaine .co.uk',url:'https://paypal.login-example.co.uk',contains:'sous-domaine'},\n  {name:'IP privée 169.254',url:'http://169.254.1.2',contains:'réservée'},\n  {name:'IP publique non classée privée',url:'https://8.8.8.8',contains:'IPv4'},\n  {name:'Plage privée 172.16/12',url:'http://172.20.10.1',contains:'réservée'}
+  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'},
+  {name:'Domaine .co.uk',url:'https://paypal.login-example.co.uk',contains:'sous-domaine'},
+  {name:'IP privée 169.254',url:'http://169.254.1.2',contains:'réservée'},
+  {name:'IP publique non classée privée',url:'https://8.8.8.8',contains:'IPv4'},
+  {name:'Plage privée 172.16/12',url:'http://172.20.10.1',contains:'réservée'}
  ];
  const box=$('testResults');box.replaceChildren();let passed=0;
  cases.forEach(t=>{const r=evaluateUrl(t.url);let ok=t.error?!!r.error:t.flag===false?!r.error&&!r.flags.length:!r.error&&r.flags.some(x=>x.toLowerCase().includes(t.contains.toLowerCase()));if(ok)passed++;const p=document.createElement('p');p.textContent=(ok?'✓ ':'✗ ')+t.name;p.style.color=ok?'#55dfb1':'#ff8792';box.append(p)});
