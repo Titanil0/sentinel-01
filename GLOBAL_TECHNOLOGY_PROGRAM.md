@@ -114,3 +114,70 @@ Ne pas optimiser le nombre de fonctionnalités, de notifications ou le temps pas
 ## 9. État réel actuel
 
 SENTINEL-01 reste un prototype PWA statique. L'analyse d'URL est heuristique et locale ; NOVA utilise des réponses guidées ; le gateway multi-agents n'est pas déployé ; les tests fournisseurs sont simulés ; les données sont locales au navigateur. Ce programme décrit les évolutions nécessaires et ne transforme pas ces capacités en fonctions déjà disponibles.
+
+## 10. Exploitation continue et contrôle 24/7
+
+### Ce que signifie réellement 24/7
+- Le contrôle automatisé doit pouvoir tourner chaque heure, tous les jours, avec alertes en cas d'échec.
+- GitHub Actions planifié est best-effort : une exécution peut être retardée ou suspendue. Cela ne garantit ni surveillance seconde par seconde, ni disponibilité 24/7, ni SLA.
+- Un vrai service 24/7 exige hébergement surveillé, supervision externe indépendante, alertes vers des personnes responsables, astreinte, restauration testée et exercices réguliers.
+- Ne jamais afficher « en ligne », « sécurisé » ou « disponible » sur la base du seul dernier contrôle réussi.
+
+### Contrôles opérationnels à établir
+| Domaine | Contrôle | Réaction |
+|---|---|---|
+| Disponibilité publique | HTTP 200 des ressources PWA avec 3 tentatives | Alerte et diagnostic hébergeur |
+| Intégrité PWA | Manifest JSON et cache attendu | Bloquer la promotion |
+| Qualité | Syntaxe JS, tests backend, tests de parcours | Corriger avant publication |
+| Sécurité | Dépendances, secrets, SAST, revue ASVS | Bloquer si défaut critique |
+| Performance | LCP, INP, CLS sur appareils réels | Optimiser les parcours lents |
+| Confidentialité | Inventaire des flux et rétention | Désactiver tout transfert non documenté |
+| Récupération | Sauvegardes et exercice de restauration | Définir RTO/RPO par service |
+
+Les seuils sont des objectifs à valider sur la charge réelle ; ils ne décrivent pas des résultats mesurés.
+
+### Niveaux de service et gouvernance
+- Définir des SLI par service (disponibilité, latence, erreurs, fraîcheur) et des SLO avant tout SLA.
+- Utiliser des budgets d'erreur : si le budget est consommé, ralentir les nouveautés et prioriser la fiabilité.
+- Déployer par étapes : tests, préproduction, canari, généralisation ; prévoir rollback.
+- Séparer supervision technique, alertes de sécurité et support humain. Une alerte automatisée ne signifie pas qu'un opérateur est présent.
+- Minimiser les journaux, protéger les accès et documenter leur durée de conservation.
+
+## 11. Contrôle graphique et intelligence numérique
+- Construire un tableau de bord de santé basé sur des mesures réelles : disponibilité, latence, taux d'erreur, état des dépendances, dernière collecte et provenance.
+- Visualiser tendances et incertitudes ; éviter jauges décoratives et score global opaque.
+- Graphiques accessibles : libellés, contraste, motifs, tableau équivalent, clavier et descriptions.
+- Ne jamais exposer au public identifiants, traces personnelles ou vulnérabilités non corrigées.
+- Distinguer événements confirmés, signaux, hypothèses et données manquantes.
+- Chaque indicateur documente formule, source, fraîcheur et limites. Une visualisation n'est pas une preuve.
+
+## 12. Recherche scientifique et nanotechnologies
+La nanotechnologie n'est pas une fonction logicielle à simuler. C'est un axe de recherche distinct, conditionné par des partenaires scientifiques, équipements, protocoles et règles de santé/sécurité.
+
+### Pistes réalistes
+1. **Capteurs et matériaux :** étudier publications et normes sur capteurs, matériaux fonctionnels, métrologie et fiabilité ; ne pas fabriquer ni manipuler de nanomatériaux dans le cadre du projet logiciel.
+2. **Sécurité des systèmes instrumentés :** étudier cybersécurité des appareils de laboratoire, capteurs, chaînes de mesure et systèmes industriels connectés.
+3. **Jumeaux numériques :** prototyper des modèles logiciels de systèmes mesurés, avec données traçables, validation et incertitude quantifiée. Une simulation seule n'est pas un jumeau numérique validé.
+4. **IA scientifique :** comparer modèles statistiques, physiques et IA ; enregistrer provenance, biais, reproductibilité et incertitudes.
+5. **Veille documentaire :** sources scientifiques ouvertes et officielles, DOI, date, auteurs, méthode, limites et statut de réplication.
+
+### Portes de validation scientifique
+- Hypothèse testable et protocole documenté.
+- Données traçables, consentement et droits d'utilisation vérifiés.
+- Reproductibilité indépendante et mesure des incertitudes.
+- Revue par des spécialistes.
+- Analyse des risques environnementaux, sanitaires et professionnels avant toute expérimentation matérielle.
+- Aucun résultat nanotechnologique annoncé comme invention ou capacité de SENTINEL-01 sans preuve expérimentale indépendante.
+
+### Références de recherche
+- NIST — Digital Twins for Advanced Manufacturing : métrologie, validation, vérification et quantification de l'incertitude.
+- NIST — Cybersecurity Framework 2.0 : fonctions continues de gestion du risque.
+- W3C — WCAG 2.2 : exigences d'accessibilité vérifiables.
+- OWASP — ASVS 5.0.0 : exigences de vérification de sécurité applicative.
+
+## 13. Critères d'acceptation avant expansion mondiale
+- Un pays/langue n'est activé qu'avec traduction revue, ressources locales validées, politique de données et support identifié.
+- Une fonction de sécurité passe en production avec menace modélisée, tests négatifs, journaux appropriés et procédure de désactivation.
+- Un fournisseur IA/recherche est activé après validation contractuelle, coûts, conservation, résidence des données, sécurité et qualité.
+- Une promesse de disponibilité n'est publiée qu'après instrumentation, historique de mesures, astreinte et capacité de récupération.
+- Une fonction scientifique ou nanotechnologique n'est publiée qu'avec validation experte et preuves reproductibles.
