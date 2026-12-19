@@ -78,6 +78,6 @@ Le navigateur doit recevoir l'URL HTTPS du Worker et le jeton Bearer via une con
 
 - Cloudflare Pages project: `sentinel-01-maintenance-preview`.
 - Preview hostname: `sentinel-01-maintenance-preview.pages.dev`.
-- Source branch: `maintenance/architecture-stabilization`.
+- Source branch: `maintenance/architecture-stabilization` (preview deployments only; the project's production branch is `main`).
 - Automatic production deployments are disabled; the public GitHub Pages site and production Worker remain unchanged.
 - The preview validates the static interface only. NOVA remote responses remain unavailable until the separate Worker preview is deployed with its required secret and configured in the app.
