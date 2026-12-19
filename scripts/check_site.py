@@ -178,3 +178,23 @@ for marker in ("RETRIES=3", "TIMEOUT=15", "HTTP200", "notuser"):
     if marker not in smoke_source:
         fail(f"operational smoke-check guard missing: {marker}")
 print("PASS: public read-only operational smoke-check is present")
+
+
+# MATRIX standalone app checks
+matrix = ROOT / "matrix" / "index.html"
+if not matrix.is_file():
+    fail("independent MATRIX application missing")
+matrix_html = matrix.read_text(encoding="utf-8")
+for marker in ('id="agents"', 'id="games"', 'id="audio"', 'id="graphics"', 'id="radio"', 'id="video"', 'id="camera"', 'getUserMedia', 'stopCamera', 'matrix-art.png'):
+    if marker not in matrix_html:
+        fail(f"MATRIX module or privacy guard missing: {marker}")
+matrix_parser = ScriptCollector()
+matrix_parser.feed(matrix_html)
+for number, script in enumerate(matrix_parser.scripts, start=1):
+    if script.strip():
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
+            temp.write(script); temp.flush()
+            result = subprocess.run(["node", "--check", temp.name], capture_output=True, text=True)
+            if result.returncode:
+                fail(f"MATRIX inline JavaScript block {number} has syntax errors:\\n{result.stderr}")
+print("PASS: MATRIX standalone modules, JavaScript syntax and camera privacy guard")
