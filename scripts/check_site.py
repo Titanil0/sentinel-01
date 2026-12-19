@@ -77,7 +77,7 @@ test_count = len(re.findall(r"\{name:'", test_section))
 if test_count < 16:
     fail(f"expected at least 16 local self-test cases, found {test_count}")
 
-if ("const UI_MESSAGES=" not in html or "function applyLanguage(language)" not in html:
+if "const UI_MESSAGES=" not in html or "function applyLanguage(language)" not in html:
     fail("multilingual navigation layer is missing")
 for language in ("fr:{", "en:{", "es:{"):
     if language not in html:
