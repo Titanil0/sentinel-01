@@ -96,3 +96,7 @@ Consultez [GLOBAL_TECHNOLOGY_PROGRAM.md](./GLOBAL_TECHNOLOGY_PROGRAM.md) pour la
 ## MATRIX — fédération multi-IA et chatbots
 
 La cible de collaboration est décrite dans [MATRIX_FEDERATION_ARCHITECTURE.md](./MATRIX_FEDERATION_ARCHITECTURE.md) : chatbots spécialisés, fournisseurs interchangeables, orchestration, validation indépendante, événements temps réel et contrôle humain. Le gateway ajoute `POST /v1/chat` pour un chatbot spécialisé à historique transmis par le client et non persisté côté serveur. Les services externes restent inactifs tant que le backend n'est pas déployé et configuré avec des secrets serveur. Aucune collaboration externe n'est présentée comme active par défaut.
+
+
+### MATRIX AI Chat Hub
+Le studio MATRIX contient maintenant une interface de chatbot configurable : URL HTTPS du gateway, jeton d'accès en mémoire de session, choix du fournisseur et du rôle spécialisé, vérification de santé, conversation et effacement. Elle appelle `POST /v1/chat`. Cette interface ne rend pas le backend public : un gateway déployé, des clés fournisseur côté serveur, une politique CORS et un jeton d'accès restent nécessaires. Le jeton saisi n'est pas stocké dans localStorage.
