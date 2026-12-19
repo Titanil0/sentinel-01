@@ -15,9 +15,9 @@ header{position:sticky;top:0;z-index:10;background:#071629ed;backdrop-filter:blu
 .brand{display:flex;align-items:center;gap:11px;min-width:0}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#17628f,#0c2947);border:1px solid #3b91bd;font-size:23px}.brand strong{display:block;letter-spacing:1.6px;font-size:14px}.brand small{color:var(--muted);letter-spacing:1.8px;font-size:9px}.version{border:1px solid #278c79;color:var(--green);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800;white-space:nowrap}
 main{max-width:820px;margin:auto;padding:20px 15px 28px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--cyan);font-weight:850}.hero{padding:10px 2px 16px}.hero h1{font-size:clamp(29px,7vw,46px);line-height:1.08;letter-spacing:-1.1px;margin:9px 0 14px}.lead{color:var(--muted);font-size:17px;max-width:650px;line-height:1.55}
 h2{font-size:19px;line-height:1.2;margin:0 0 9px}h3{font-size:15px;margin:16px 0 6px}p{margin:8px 0 12px}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted);line-height:1.5}.card{background:linear-gradient(145deg,#122d49f2,#0b2038);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#0b1d32;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:112px;color:var(--text);text-align:left}.tile .emoji{font-size:21px}.tile b{display:block;margin:7px 0 2px}.tile span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
-button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(100deg,#168bd0,#35c2e9);color:#04182a;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#1b3857;border:1px solid #365a7b;color:var(--text)}button.danger{background:#4b2731;border:1px solid #7d4651;color:#ffe0e4}.full{width:100%;margin-top:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;min-height:44px;padding:13px 15px;background:linear-gradient(100deg,#168bd0,#35c2e9);color:#04182a;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#1b3857;border:1px solid #365a7b;color:var(--text)}button.danger{background:#4b2731;border:1px solid #7d4651;color:#ffe0e4}.full{width:100%;margin-top:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}
 label{display:block;color:#c5d8e9;font-size:12px;font-weight:650;margin:13px 0 6px}input,textarea,select{width:100%;background:#071a2e;border:1px solid #345674;color:var(--text);border-radius:12px;padding:13px;outline:none}textarea{resize:vertical}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#071629f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav button{background:transparent;color:var(--muted);padding:6px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--cyan)}.nav i{font-style:normal;font-size:19px;line-height:1}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#071629f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav button{background:transparent;color:var(--muted);padding:6px 2px;min-height:48px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.nav button.active{color:var(--cyan)}.nav i{font-style:normal;font-size:19px;line-height:1}
 .view{display:none}.view.active{display:block}.tag{display:inline-block;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:850;background:#244662;color:#d9f1ff}.tag.good{background:#12443d;color:var(--green)}.tag.warn{background:#4b3b20;color:var(--amber)}.tag.bad{background:#512a34;color:var(--red)}
 .result{margin-top:12px;padding:14px;border-radius:14px;background:#071a2e;border:1px solid var(--line);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.result ul{padding-left:19px}.result li{margin:6px 0}.meter{height:8px;background:#243b52;border-radius:99px;overflow:hidden;margin:10px 0}.meter span{display:block;height:100%;background:linear-gradient(90deg,#50d9ac,#ffd078,#ff7886);width:0}
 .item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#e0edf8;font-size:13px;line-height:1.45}.check input{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:var(--cyan)}.bubble{padding:11px 13px;border-radius:14px;line-height:1.5;font-size:13px;max-width:96%;margin:8px 0;white-space:pre-wrap}.bot{background:#193a58}.user{background:#075b85;margin-left:auto}.pillrow{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--muted);font-size:11px}.notice{border-left:3px solid var(--amber);padding:9px 12px;background:#302a1d;border-radius:0 10px 10px 0;color:#ffe6b4;font-size:12px}.success{border-left-color:var(--green);background:#102e2a;color:#c8ffeb}
@@ -29,7 +29,7 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.3 — ÉDITION CLARTÉ</div>
+ <div class="version">● VERSION 2.4 — FIABILITÉ</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -84,11 +84,11 @@ a{color:#76d1ff}footer{text-align:center;color:#718aa5;font-size:10px;padding:20
 
 <section id="settings" class="view">
  <div class="eyebrow">PARAMÈTRES & TRANSPARENCE</div><h1>À propos de SENTINEL-01</h1>
- <div class="card"><h2>Fonctions de la version 2.3</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
+ <div class="card"><h2>Fonctions de la version 2.4</h2><ul><li>Analyse heuristique locale des URL.</li><li>Assistant de prévention hors ligne.</li><li>Plans de réponse aux incidents par scénario.</li><li>Fiches de sensibilisation.</li><li>Historique local avec filtres, conservation réglable, export et suppression.</li><li>Mode particulier ou organisation.</li></ul></div>
  <div class="card"><h2>Confidentialité</h2><p class="muted">Cette édition ne contient aucun outil d’analyse distant, aucune publicité, aucun traceur et aucune connexion à un compte. Les informations sont stockées dans le navigateur de l’appareil. La suppression des données du navigateur ou le changement d’appareil peut les faire disparaître.</p><p><a href="./privacy.html">Politique de confidentialité</a> · <a href="./terms.html">Conditions d’utilisation</a></p><button class="danger full" id="wipeBtn">Effacer toutes les données locales</button></div>
  <div class="card"><h2>Autotests locaux</h2><p class="muted">Vérifie quelques règles de base du moteur sans envoyer de données.</p><button class="secondary" id="runTestsBtn" type="button">Lancer les autotests</button><div id="testResults" class="result" aria-live="polite">Aucun test lancé.</div></div><div class="card"><h2>Limites connues</h2><p class="muted">SENTINEL-01 ne scanne pas l’iPhone ou l’ordinateur, ne surveille pas le réseau, ne détecte pas les malwares, ne vérifie pas la réputation d’un domaine et ne fournit pas d’alerte en temps réel. Le mode organisation ne crée pas de comptes ni d’espace multi-utilisateur.</p></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.3 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.4 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -114,19 +114,32 @@ const incidentData={
 };
 function show(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='history')renderHistory();
 }
 function openResource(url){window.open(url,'_blank','noopener,noreferrer');}
 function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
-function getRetentionDays(){const n=Number(localStorage.getItem(RETENTION_KEY)||90);return [30,90,365].includes(n)?n:90}
+function getRetentionDays(){let raw='90';try{raw=localStorage.getItem(RETENTION_KEY)||'90'}catch(e){}const n=Number(raw);return [30,90,365].includes(n)?n:90}
 function getHistory(){const h=safeRead(HISTORY_KEY,[]);if(!Array.isArray(h))return [];const cutoff=Date.now()-getRetentionDays()*86400000;const kept=h.filter(x=>x&&Number.isFinite(Date.parse(x.date))&&Date.parse(x.date)>=cutoff);if(kept.length!==h.length)safeWrite(HISTORY_KEY,kept);return kept}
 function updateDashboard(){const h=getHistory();$('count').textContent=h.length;$('alerts').textContent=h.filter(x=>x.flags>0).length}
 function setProfile(){const p=$('profile').value;$('profileHint').textContent=p==='entreprise'?'Conseils pour une petite équipe. Ne saisissez aucune information confidentielle.':'Conseils et contrôles pour les usages personnels.';try{localStorage.setItem(PROFILE_KEY,p)}catch(e){}}
 function recordAnalysis(host,flags){const h=getHistory();h.unshift({host,flags:flags.length,date:new Date().toISOString()});safeWrite(HISTORY_KEY,h.slice(0,100));updateDashboard()}
-function isIPv4(host){const a=host.split('.');return a.length===4&&a.every(x=>/^\d{1,3}$/.test(x)&&Number(x)<=255)}
+function isIPv4(host){const a=host.split('.');return a.length===4&&a.every(x=>/^\\d{1,3}$/.test(x)&&Number(x)<=255)}
+function isPrivateOrReservedIPv4(host){
+ if(!isIPv4(host))return false;
+ const [a,b,c]=host.split('.').map(Number);
+ return a===0||a===10||a===127||a>=224||(a===169&&b===254)||(a===172&&b>=16&&b<=31)||(a===192&&b===168)||(a===192&&b===0&&c===2)||(a===198&&(b===18||b===19))||(a===198&&b===51&&c===100)||(a===203&&b===0&&c===113);
+}
+const MULTI_LABEL_SUFFIXES=new Set(['co.uk','org.uk','ac.uk','gov.uk','com.au','net.au','org.au','edu.au','co.nz','org.nz','co.jp','ne.jp','com.br','com.cn','com.sg','com.mx','co.in','firm.in','net.in','org.in','com.tr','com.tw','com.hk','com.my','com南非']);
+function getRegistrableDomain(host){
+ const labels=host.toLowerCase().replace(/^\\[|\\]$/g,'').split('.');
+ if(labels.length<2||isIPv4(host)||host.includes(':'))return host.toLowerCase();
+ const suffix2=labels.slice(-2).join('.');
+ const count=MULTI_LABEL_SUFFIXES.has(suffix2)?3:2;
+ return labels.length>=count?labels.slice(-count).join('.'):host.toLowerCase();
+}
 function levenshtein(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const tmp=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=tmp}}return row[b.length]}
 function evaluateUrl(raw){
  let u;try{u=new URL(raw);if(!['http:','https:'].includes(u.protocol)||!u.hostname)throw 0}catch(e){return {error:'Adresse invalide. Saisissez une URL complète commençant par http:// ou https://.'}}
@@ -137,7 +150,7 @@ function evaluateUrl(raw){
  if(/[\\u0400-\\u04FF]/.test(host)&&/[a-z]/i.test(host))flags.push('Le nom d’hôte mélange des caractères latins et cyrilliques. Des caractères visuellement proches peuvent servir à imiter un domaine.');
  if(host==='localhost'||host.endsWith('.localhost')||host==='0.0.0.0'||host==='127.0.0.1')flags.push('La destination est une adresse locale ou de boucle locale, pas un site public habituel.');
  if(host.includes(':')&&host.startsWith('['))flags.push('La destination utilise une adresse IPv6 littérale. Vérifiez que cette adresse est attendue.');
- if(isIPv4(host)){flags.push('La destination utilise une adresse IPv4 plutôt qu’un nom de domaine habituel.');const a=host.split('.').map(Number);if(a[0]===10||a[0]===127||a[0]===0||(a[0]===192&&a[1]===168)||(a[0]===172&&a[1]>=16&&a[1]<=31))flags.push('Cette adresse appartient à une plage IPv4 privée ou réservée localement.')}
+ if(isIPv4(host)){flags.push('La destination utilise une adresse IPv4 plutôt qu’un nom de domaine habituel.');const a=host.split('.').map(Number);if(isPrivateOrReservedIPv4(host))flags.push('Cette adresse appartient à une plage IPv4 privée, spéciale ou réservée.')}
  if(host.length>55)flags.push('Le nom d’hôte est particulièrement long.');
  if(host.split('.').length>5)flags.push('Le nom d’hôte comporte de nombreux sous-domaines. Identifiez le domaine enregistré réel.');
  if(['bit.ly','tinyurl.com','t.co','is.gd','cutt.ly','ow.ly','rebrand.ly','rb.gy'].includes(host))flags.push('Il s’agit d’un raccourcisseur d’URL : la destination finale n’est pas visible dans cette analyse.');
@@ -147,8 +160,7 @@ function evaluateUrl(raw){
  if((host.match(/-/g)||[]).length>=3)flags.push('Le nom de domaine contient plusieurs tirets. Vérifiez qu’il ne cherche pas à imiter une marque.');
  const brands=['paypal','apple','microsoft','google','amazon','ameli','impots','laposte','banque'];
  const labels=host.split('.');
- // Approximation : sans liste des suffixes publics, le domaine enregistrable peut être mal identifié.
- const registrable=labels.length>=2?labels[labels.length-2]||host:host;
+ const registrable=getRegistrableDomain(host).split('.')[0];
  for(const brand of brands){if(labels.slice(0,-2).includes(brand)&&registrable!==brand){flags.push('Le nom de marque "'+brand+'" apparaît dans un sous-domaine. Vérifiez le domaine réel situé juste avant l’extension.');break}}
  for(const brand of brands){if(registrable!==brand && levenshtein(registrable,brand)===1 && registrable.length>=brand.length-1){flags.push('Le nom de domaine ressemble à "'+brand+'" sans être identique. Vérifiez la source par un canal officiel.');break}}
  return {host,flags};
@@ -179,11 +191,11 @@ function runSelfTests(){
   {name:'Hôte local',url:'http://localhost',contains:'locale'},
   {name:'Port non standard',url:'https://example.com:8443',contains:'port non standard'},
   {name:'Sous-domaine imitant une marque',url:'https://paypal.login-example.test',contains:'sous-domaine'},
-  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'}
+  {name:'URL invalide',url:'pas-une-url',error:true},{name:'Imitation de marque',url:'https://paypa1.example',contains:'ressemble à'},{name:'Adresse IPv6',url:'https://[2001:db8::1]',contains:'IPv6'},\n  {name:'Domaine .co.uk',url:'https://login.paypal.co.uk',contains:'sous-domaine'},\n  {name:'IP privée 169.254',url:'http://169.254.1.2',contains:'réservée'},\n  {name:'IP publique non classée privée',url:'https://8.8.8.8',contains:'IPv4'}
  ];
  const box=$('testResults');box.replaceChildren();let passed=0;
  cases.forEach(t=>{const r=evaluateUrl(t.url);let ok=t.error?!!r.error:t.flag===false?!r.error&&!r.flags.length:!r.error&&r.flags.some(x=>x.toLowerCase().includes(t.contains.toLowerCase()));if(ok)passed++;const p=document.createElement('p');p.textContent=(ok?'✓ ':'✗ ')+t.name;p.style.color=ok?'#55dfb1':'#ff8792';box.append(p)});
- const summary=document.createElement('b');summary.textContent=passed+'/'+cases.length+' tests réussis';box.prepend(summary);
+ const summary=document.createElement('b');summary.textContent=passed+'/'+cases.length+' tests réussis';summary.setAttribute('role','status');box.prepend(summary);
 }
 
 function assistantAnswer(q){
