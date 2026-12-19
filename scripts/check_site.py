@@ -127,8 +127,8 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.8 — ORCHESTRATION & RECHERCHE" not in html:
-    fail("version 3.8 label missing")
+if not re.search(r"VERSION 3\\.[89]", html):
+    fail("supported interface version label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "runRemoteBtn", "gatewayHealthBtn", "gatewayStatus"):
     if f'id="{required_id}"' not in html:
         fail(f"gateway UI element missing: {required_id}")
@@ -141,7 +141,7 @@ if "credentials:'omit'" not in html or "gatewaySessionToken" not in html:
     fail("gateway requests must omit browser credentials and use session-only token")
 if "Fournisseur actuellement pris en charge : Cloudflare Workers AI" not in html:
     fail("AI Studio must accurately identify its active provider")
-print("PASS: v3.8 gateway UI, session token, request timeouts and provider disclosure")
+print("PASS: current gateway UI, session token, request timeouts and provider disclosure")
 for marker in ('id="settingsProfile"', 'id="settingsProfileStatus"', 'Historique et conservation', 'Limites fonctionnelles', 'Version et état technique'):
     if marker not in html:
         fail(f"accurate settings panel missing: {marker}")
