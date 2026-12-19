@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Dependency-free structural and syntax checks for SENTINEL-01."""
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / "index.html"
+SW = ROOT / "sw.js"
+MANIFEST = ROOT / "manifest.webmanifest"
+
+class ScriptCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_script = False
+        self.current = []
+        self.scripts = []
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "script":
+            self.in_script = True
+            self.current = []
+    def handle_data(self, data):
+        if self.in_script:
+            self.current.append(data)
+    def handle_endtag(self, tag):
+        if tag.lower() == "script" and self.in_script:
+            self.scripts.append("".join(self.current))
+            self.in_script = False
+
+def fail(message):
+    raise SystemExit("FAIL: " + message)
+
+for required in ("index.html", "sw.js", "manifest.webmanifest", "privacy.html", "terms.html"):
+    if not (ROOT / required).is_file():
+        fail(f"missing required file: {required}")
+
+html = INDEX.read_text(encoding="utf-8")
+parser = ScriptCollector()
+parser.feed(html)
+if not parser.scripts:
+    fail("no script block found")
+
+# Check every inline script using Node's parser without executing browser code.
+for number, script in enumerate(parser.scripts, start=1):
+    if not script.strip():
+        continue
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
+        temp.write(script)
+        temp.flush()
+        result = subprocess.run(["node", "--check", temp.name], capture_output=True, text=True)
+        if result.returncode:
+            fail(f"inline JavaScript block {number} has syntax errors:\n{result.stderr}")
+
+try:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+except Exception as exc:
+    fail(f"manifest is not valid JSON: {exc}")
+if manifest.get("lang") != "fr-FR":
+    fail("manifest language should remain fr-FR")
+
+sw = SW.read_text(encoding="utf-8")
+cache_match = re.search(r"const CACHE='([^']+)'", sw)
+if not cache_match:
+    fail("service worker cache name missing")
+if "sentinel-01-v2-4-static" not in cache_match.group(1):
+    fail("unexpected cache version; update the check when intentionally releasing a new cache")
+
+# Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
+test_section = html.split("function runSelfTests()", 1)
+if len(test_section) != 2:
+    fail("runSelfTests function missing")
+test_section = test_section[1].split("function assistantAnswer", 1)[0]
+test_count = len(re.findall(r"\{name:'", test_section))
+if test_count < 16:
+    fail(f"expected at least 16 local self-test cases, found {test_count}")
+
+print(f"PASS: {len(parser.scripts)} inline script block(s) parse successfully")
+print(f"PASS: manifest JSON valid; {test_count} local self-test cases present")
+print("PASS: required static files and service worker cache marker present")
+print("NOTE: these checks do not replace browser, accessibility, or security testing.")
