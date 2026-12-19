@@ -95,4 +95,8 @@ print(f"PASS: {len(p.ids)} identifiants uniques")
 print(f"PASS: {len(p.nav_targets)} destinations de navigation pointent vers des vues existantes")
 print("PASS: langue, viewport mobile, focus clavier et réduction des animations")
 print(f"PASS: {len(p.inputs)} champs de formulaire disposent d'un nom accessible")
+for marker in ('id="exportWorkspaceBtn"', 'id="importWorkspaceBtn"', 'id="workspaceImportFile"', 'id="workspaceImportStatus"', 'function validateWorkspaceImport(data)', 'async function importWorkspaceFile(file)', "data.formatVersion!==1", "file.size>1024*1024", "confirm('Restaurer cette sauvegarde?"):
+    if marker not in HTML:
+        fail("sauvegarde/restauration locale absente ou incomplète: " + marker)
+print("PASS: export et restauration JSON avec validation du format, limites et confirmation")
 print("NOTE: contrôles statiques uniquement; ils ne remplacent pas des essais Safari/Chrome avec interaction réelle.")
