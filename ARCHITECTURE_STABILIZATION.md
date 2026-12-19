@@ -1,0 +1,41 @@
+# SENTINEL-01 — Architecture stabilization
+
+## Purpose
+
+Reduce operational friction by establishing one source of truth, one deployment path per runtime, and automated verification. Do not silently switch hosting providers or overwrite production while the current deployment target is uncertain.
+
+## Verified repository facts (2026-12-19)
+
+- Repository: `Titanil0/sentinel-01`; default branch: `main`.
+- The repository contains the static PWA at its root (`index.html`, `sw.js`, `manifest.webmanifest`, legal pages).
+- GitHub Pages is the URL currently hard-coded into the scheduled public smoke workflow: `https://titanil0.github.io/sentinel-01/`.
+- The Cloudflare Worker is a separate runtime under `cloudflare/`, configured as `sentinel-01-gateway`.
+- Worker deployment is a manual GitHub Actions workflow and requires the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The Worker configuration currently allows the GitHub Pages origin. It does not list the Cloudflare Pages origin.
+- The scheduled public smoke check failed because it expected the service-worker cache marker from v3.6 while the repository's `sw.js` uses v3.9. The checker has been changed to read the expected cache marker from the checked-out `sw.js` and compare it with the deployed file.
+
+## Target operating model
+
+1. **One canonical frontend URL.** Choose the production URL only after confirming ownership, DNS, Pages project, and current user traffic. Keep redirects from legacy URLs where the provider supports them.
+2. **One frontend deployment pipeline.** Build and validate from `main`; deploy the exact repository root; publish only after CI passes. Never upload an isolated HTML file.
+3. **One backend deployment pipeline.** Keep the Worker independent from static hosting, but deploy it from the same tagged commit and verify `/health` and `/v1/capabilities` after deployment.
+4. **Explicit environment configuration.** Keep public site URL, allowed CORS origins, Turnstile site key, and backend URL in documented provider configuration. Keep secrets in provider secret stores; never in browser code or Git.
+5. **Automated release gates.** Validate file structure, JavaScript syntax, backend tests, static assets, PWA manifest, service-worker version, and public HTTP endpoints before release.
+6. **Single user workflow.** The owner should use the SENTINEL app only. GitHub and hosting dashboards remain operator tools and should not be required for ordinary app usage.
+
+## Remaining access-dependent work
+
+The GitHub repository is accessible, but repository access does not grant Cloudflare account access. Before changing production, an authorized Cloudflare connection is needed to inspect:
+- Pages projects and production branch/build output directory;
+- current custom domains and DNS records;
+- Worker deployments, routes, bindings, and secrets (values must never be exposed);
+- recent deployment/build logs and analytics.
+
+Do not infer that a Pages project is healthy or that a URL is canonical solely from its name. Do not print or copy secret values into issues, logs, or this repository.
+
+## Release policy
+
+- Keep production unchanged while diagnosing.
+- Use a maintenance branch and pull request for fixes.
+- Merge only after automated checks pass.
+- After deployment, verify the canonical URL on mobile and desktop, then retain the previous known-good deployment for rollback.
