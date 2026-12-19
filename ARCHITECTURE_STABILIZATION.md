@@ -23,6 +23,13 @@ Reduce operational friction by establishing one source of truth, one deployment 
 5. **Automated release gates.** Validate file structure, JavaScript syntax, backend tests, static assets, PWA manifest, service-worker version, and public HTTP endpoints before release.
 6. **Single user workflow.** The owner should use the SENTINEL app only. GitHub and hosting dashboards remain operator tools and should not be required for ordinary app usage.
 
+## Cloudflare preview verification update (2026-12-19)
+
+- The preview associated with the `sentinel-01` Worker tracks `maintenance/architecture-stabilization`.
+- Its deploy command explicitly selects `cloudflare/wrangler.toml` so Wrangler reads the repository's Worker configuration.
+- Its repository root is `/`; the configuration file is selected by path rather than by changing the build working directory.
+- A preview build has not yet been confirmed successful. Production remains unchanged until a preview URL and health checks are verified.
+
 ## Remaining access-dependent work
 
 The GitHub repository is accessible, but repository access does not grant Cloudflare account access. Before changing production, an authorized Cloudflare connection is needed to inspect:
