@@ -165,7 +165,26 @@ async def orchestrate(body: OrchestrateRequest, request: Request):
                 return {"agent": agent_id, "provider": body.provider, "error": f"Échec du connecteur : {type(exc).__name__}."}
 
     async with httpx.AsyncClient() as client:
-        results = await asyncio.gather(*(run_one(client, agent_id) for agent_id in selected))
+        worker_agents = [agent_id for agent_id in selected if agent_id != "synth"]
+        results = await asyncio.gather(*(run_one(client, agent_id) for agent_id in worker_agents))
+        if "synth" in selected:
+            evidence = []
+            for result in results:
+                if "content" in result:
+                    evidence.append(f"AGENT {result['agent'].upper()} ({result['provider']}/{result['model']}):\\n{result['content'][:5000]}")
+                else:
+                    evidence.append(f"AGENT {result['agent'].upper()}: ECHEC — {result.get('error', 'inconnu')}")
+            supervisor_task = (
+                "MISSION INITIALE :\\n" + body.task
+                + "\\n\\nANALYSES DES AGENTS :\\n" + ("\\n\\n".join(evidence) if evidence else "Aucune analyse préalable.")
+                + "\\n\\nProduis une synthèse supervisée en français : points de convergence, contradictions, affirmations à vérifier, risques, recommandations priorisées et incertitudes. Ne transforme pas une affirmation d'agent en fait sans preuve."
+            )
+            try:
+                results.append(await call_provider(client, body.provider, supervisor_task, "synth"))
+            except httpx.HTTPError as exc:
+                results.append({"agent": "synth", "provider": body.provider, "error": f"Échec du superviseur : {type(exc).__name__}."})
+            except (KeyError, ValueError) as exc:
+                results.append({"agent": "synth", "provider": body.provider, "error": f"Échec du superviseur : {type(exc).__name__}."})
 
     completed = sum(1 for result in results if "content" in result)
     return {
