@@ -80,6 +80,7 @@ class ChatRequest(BaseModel):
 
 class NovaRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_TASK_CHARS)
+    context: str = Field(default="", max_length=3000)
     provider: Literal["openai", "mistral", "claude", "gemini", "perplexity"] = "openai"
     history: list[ChatMessage] = Field(default_factory=list, max_length=12)
 
@@ -230,6 +231,8 @@ async def nova_assist(body: NovaRequest, request: Request):
         "Ne demande jamais de mot de passe, code MFA, clé API ou donnée bancaire. "
         "Pour une compromission suspectée, donne des mesures prudentes et oriente vers les canaux officiels. "
         "Distingue les faits fournis, les hypothèses et les limites. "
+        "Si un contexte d’analyse SENTINEL est fourni, explique ses signaux sans le présenter comme une preuve de malveillance. "
+        "Contexte d’analyse SENTINEL :\\n" + (body.context.strip() or "Aucun contexte fourni.") + "\\n"
         "Conversation récente :\\n" + "\\n".join(transcript)
     )
     async with httpx.AsyncClient() as client:
