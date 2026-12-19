@@ -395,22 +395,6 @@ async function runRemoteMission(){
  finally{$('runRemoteBtn').disabled=false}
 }
 
-async function searchViaGateway(){
- const box=$('gatewaySearchResults'),q=$('federatedQuery').value.trim();
- if(q.length<2){box.textContent='Saisissez au moins deux caractères pour lancer la recherche.';$('federatedQuery').focus();return;}
- let base;try{base=gatewayConfig()}catch(e){box.textContent=e.message+' Configurez l’adresse HTTPS et le jeton du gateway dans la section Exécution connectée.';return;}
- const button=$('gatewaySearchBtn');button.disabled=true;box.textContent='Recherche Web en cours…';
- try{
-  const response=await fetch(base+'/v1/search',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+gatewaySessionToken},body:JSON.stringify({query:q})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||('HTTP '+response.status));
-  box.replaceChildren();const heading=document.createElement('p');heading.textContent=data.results_count+' résultat(s) pour « '+data.query+' » · '+data.source;box.append(heading);
-  if(!data.results?.length){const empty=document.createElement('p');empty.textContent='Aucun résultat trouvé.';box.append(empty);}
-  for(const item of data.results||[]){const article=document.createElement('article');article.className='item';const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||item.url;const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'';const source=document.createElement('p');source.className='small';source.textContent='Source : '+(item.source||'Web');article.append(link,desc,source);box.append(article);}
-  const note=document.createElement('p');note.className='small';note.textContent=data.disclaimer||'Vérifiez les sources originales.';box.append(note);
- }catch(e){box.textContent='Recherche impossible : '+e.message;}
- finally{button.disabled=false;}
-}
-
 function show(id){
  const current=document.querySelector('.view.active');
  if(current&&current.id===id)return;
@@ -624,7 +608,7 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('gatewaySearchBtn').addEventListener('click',searchViaGateway);$('runRemoteBtn').addEventListener('click',runRemoteMission);$('gatewayHealthBtn').addEventListener('click',gatewayHealth);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
+$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('runRemoteBtn').addEventListener('click',runRemoteMission);$('gatewayHealthBtn').addEventListener('click',gatewayHealth);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
 $('profile').addEventListener('change',setProfile);
 $('languageSelect').addEventListener('change',event=>applyLanguage(event.target.value));
 let preferredLanguage='fr';
