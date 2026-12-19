@@ -127,7 +127,7 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.6 — NOVA CONTEXTUELLE" not in html:
+if "VERSION 3.9 — NOVA CONTEXTUELLE" not in html:
     fail("version 3.1 label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
     if f'id="{required_id}"' not in html:
