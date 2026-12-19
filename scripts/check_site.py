@@ -65,7 +65,7 @@ sw = SW.read_text(encoding="utf-8")
 cache_match = re.search(r"const CACHE='([^']+)'", sw)
 if not cache_match:
     fail("service worker cache name missing")
-if "sentinel-01-v3-9-static" not in cache_match.group(1):
+if "sentinel-01-v3-10-static" not in cache_match.group(1):
     fail("unexpected cache version; update the check when intentionally releasing a new cache")
 
 # Ensure local self-tests remain visible in source; CI syntax checks do not execute browser tests.
@@ -127,8 +127,8 @@ for required_id in ("command", "missionInput", "buildMissionBtn", "missionOutput
 for required_token in ("const AGENT_PROMPTS=", "function buildMission()", "function launchSearchEngine(engine)", "function launchProvider(provider)", "data-page=" + '"command"'):
     if required_token not in html:
         fail(f"Intelligence Studio capability missing: {required_token}")
-if "VERSION 3.6 — NOVA CONTEXTUELLE" not in html:
-    fail("version 3.1 label missing")
+if "VERSION 3.7 — NOVA CONTEXTUELLE" not in html:
+    fail("version 3.7 label missing")
 for required_id in ("gatewayUrl", "gatewayToken", "gatewayProvider", "runRemoteBtn", "gatewayHealthBtn", "gatewaySearchBtn", "gatewayStatus", "gatewaySearchResults"):
     if f'id="{required_id}"' not in html:
         fail(f"gateway UI element missing: {required_id}")
@@ -151,7 +151,7 @@ print("NOTE: these checks do not replace browser, accessibility, or security tes
 for required in ('id="smartActionBtn"', 'function smartUrlAction()', "https://www.google.com/search?q=", "window.location.assign(target)", "id=\"url\""):
     if required not in html:
         fail(f"smart search flow missing: {required}")
-if "sentinel-01-v3-9-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
+if "sentinel-01-v3-10-static" not in (ROOT / "sw.js").read_text(encoding="utf-8"):
     fail("service worker cache is not v3.9")
 print("PASS: v3.4 smart search and URL analysis routing present")
 
