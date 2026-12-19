@@ -307,7 +307,7 @@ function gatewayConfig(){
 }
 async function gatewayHealth(){
  const status=$('gatewayStatus');status.textContent='Vérification du gateway…';
- try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Les connecteurs et leur disponibilité restent à vérifier.'}
+ try{const base=gatewayConfig();const r=await fetch(base+'/health',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const caps=await fetch(base+'/v1/capabilities',{credentials:'omit',cache:'no-store'}).then(x=>x.json());status.textContent='Gateway joignable · '+data.service+' · version '+data.version+'. Fournisseurs configurés : '+(caps.providers.join(', ')||'aucun')+'. Recherche : '+(caps.search.join(', ')||'aucune')+'.'}
  catch(e){status.textContent='Connexion impossible : '+e.message}
 }
 async function runRemoteMission(){
