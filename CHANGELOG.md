@@ -1,3 +1,10 @@
+## 3.5 — Navigation fluide et correction du champ URL
+- Correction d'un double gestionnaire de touche Entrée : le champ ne déclenche plus simultanément la recherche et l'analyse d'URL.
+- Transitions de navigation légères, avec prise en compte du réglage système de réduction des animations.
+- Focus clavier déplacé vers le titre de la vue active et état aria-hidden synchronisé sur les vues.
+- Retours tactiles et focus visibles améliorés pour une utilisation mobile et clavier.
+- Contrôles CI renforcés sur le routage, la navigation et la version du cache PWA.
+
 # SENTINEL-01 — journal des versions
 
 ## 3.4 — Recherche simplifiée et action intelligente
