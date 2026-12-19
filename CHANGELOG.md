@@ -10,3 +10,9 @@
 - Historique local, export CSV, suppression.
 - PWA et cache statique mis à jour.
 - Documentation des limites et du déploiement mise à jour.
+
+## 2.1
+- Ajout d’une action pour démarrer une nouvelle conversation locale.
+- Filtre de l’historique par nom d’hôte.
+- Durée de conservation réglable (30, 90 ou 365 jours), avec purge à l’ouverture de l’historique.
+- Version du cache hors ligne incrémentée pour forcer le renouvellement des fichiers statiques.
