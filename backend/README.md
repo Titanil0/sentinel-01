@@ -1,32 +1,68 @@
 # SENTINEL-01 Intelligence Gateway
 
-Backend FastAPI minimal pour commencer l'orchestration réelle. Il est séparé du site GitHub Pages : Pages ne peut pas exécuter ce serveur Python.
+Backend FastAPI du projet SENTINEL-01 / MATRIX. GitHub Pages ne peut pas exécuter ce serveur Python : il doit tourner localement ou sur un hébergeur backend HTTPS.
 
-## Fonctions
-- `GET /health` : disponibilité.
-- `GET /v1/capabilities` : connecteurs configurés (présence de clés uniquement).
-- `POST /v1/orchestrate` : exécution parallèle de rôles spécialisés, répartis entre OpenAI, Mistral, Claude, Gemini et Perplexity selon les fournisseurs sélectionnés. Les adaptateurs Claude Messages et Gemini generateContent utilisent leurs protocoles natifs ; OpenAI, Mistral et Perplexity utilisent l'interface Chat Completions. Les citations renvoyées par Perplexity sont conservées. Le rôle Superviseur reçoit les analyses terminées et produit une synthèse contradictoire.
-- `GET /v1/search?q=...` : recherche Web Brave et retour de titres, URL HTTPS et descriptions.
+## Endpoints
 
-## Authentification obligatoire\n\nLes routes `/v1/orchestrate` et `/v1/search` exigent `Authorization: Bearer <SENTINEL_GATEWAY_TOKEN>`. Configurez un jeton long et aléatoire dans le gestionnaire de secrets de l'hébergeur. Ne l'intégrez jamais au code public du site. Le jeton partagé est une protection de prototype, pas un système complet de comptes ; ajoutez une identité par utilisateur et des quotas isolés avant une ouverture publique.\n\n## Lancer localement
+- `GET /health` : état technique du service.
+- `GET /v1/capabilities` : rôles et fournisseurs dont une clé est configurée.
+- `POST /v1/chat` : chatbot spécialisé.
+- `POST /v1/nova/assist` : assistance NOVA.
+- `POST /v1/orchestrate` : agents spécialisés et synthèse superviseur.
+- `GET /v1/search?q=...` : recherche Brave optionnelle.
+- `POST /v1/url/analyze` : analyse heuristique et vérification Google Safe Browsing optionnelle.
+
+Les routes privées requièrent `Authorization: Bearer <SENTINEL_GATEWAY_TOKEN>`. La route `/health` ne valide ni le jeton ni les clés fournisseurs.
+
+## Installation locale Python
+
+Depuis la racine du dépôt :
 
 ```bash
 cd backend
 python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
+# macOS / Linux
+source .venv/bin/activate
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
 cp .env.example .env
-# Exporter les variables depuis un gestionnaire de secrets, ne jamais committer .env.
-uvicorn main:app --reload
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-La configuration réelle des secrets doit être faite dans l'environnement d'hébergement. Ne pas ajouter de clé API à `index.html`, au dépôt, aux captures d'écran ou aux journaux.
+Copier manuellement `.env.example` vers `.env` sous Windows si nécessaire. Modifier le jeton d'exemple avant tout lancement et définir les origines CORS adaptées.
 
-## Déploiement
-Construire l'image avec `docker build -t sentinel-gateway backend/`, puis déployer le conteneur sur un hébergeur HTTPS compatible. Définir les secrets ``SENTINEL_GATEWAY_TOKEN`, ``OPENAI_API_KEY`, `MISTRAL_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` et/ou `PERPLEXITY_API_KEY`, éventuellement `BRAVE_SEARCH_API_KEY`, ainsi que `CORS_ORIGINS` limité à l'origine de l'application. Configurer un domaine HTTPS et un mécanisme de surveillance avant toute utilisation réelle.
+## Installation Docker Compose
 
-## Limites de sécurité à traiter avant ouverture publique
-Le jeton partagé doit être distribué de façon sécurisée aux utilisateurs autorisés ; ne l'envoyez pas dans une URL. Le limiteur de débit inclus est en mémoire et ne convient qu'à un prototype mono-instance. Ajouter une authentification, quotas par utilisateur, limitation distribuée, protection contre abus, gestion des coûts, politiques de conservation, suppression, journalisation expurgée et tests de sécurité. Le contenu envoyé aux fournisseurs externes leur est transmis selon leurs conditions et paramètres de conservation. Ne pas envoyer de secrets, données de santé, informations clients ou documents confidentiels sans base légale, consentement et garanties adaptées.
+À la racine du dépôt, créer `backend/.env` depuis `backend/.env.example`, remplacer le jeton par un secret aléatoire et configurer les clés nécessaires, puis :
 
-Les agents d'analyse travaillent en parallèle ; le rôle Superviseur reçoit ensuite leurs sorties et tente de produire une synthèse. Cette synthèse reste générée par un modèle et doit être relue ; elle ne constitue pas une vérification indépendante des faits. Aucune réponse n'est certifiée exacte. La recherche Brave dépend d'une clé et des quotas du fournisseur.
-\n## Tests\n\n`pip install -r requirements.txt pytest` puis `pytest -q`. Les tests couvrent la santé, l'authentification, la validation des missions et l'exécution parallèle avec connecteur simulé.\n
+```bash
+docker compose up --build -d
+docker compose ps
+docker compose logs -f sentinel-gateway
+```
+
+Contrôle : `http://127.0.0.1:8000/health`. Arrêt : `docker compose down`. Le port est lié à localhost uniquement.
+
+L'image copie `main.py` et `url_analyzer.py`, installe `requirements.txt` et exécute le service sous un utilisateur non privilégié.
+
+## Variables d'environnement
+
+Voir `.env.example` : `SENTINEL_GATEWAY_TOKEN`, `CORS_ORIGINS`, clés OpenAI/Mistral/Anthropic/Gemini/Perplexity, paramètres de modèles, clé Brave Search optionnelle et clé Google Safe Browsing optionnelle.
+
+Les clés fournisseur restent exclusivement dans les secrets du serveur. Ne jamais les intégrer au HTML, au dépôt, aux journaux ou aux captures d'écran. Configurer au minimum un fournisseur pour les fonctions IA. Les appels externes peuvent entraîner des coûts et sont soumis aux conditions de conservation du fournisseur.
+
+## Sécurité et limites
+
+Ce service reste un prototype : jeton partagé, limiteur de débit en mémoire et absence de comptes utilisateurs. Avant ouverture publique, ajouter une authentification par utilisateur, quotas isolés, limitation distribuée, gestion des coûts, surveillance, protection contre abus, politique de conservation et tests de sécurité. Déployer derrière un proxy HTTPS ; ne pas exposer directement le port 8000.
+
+Le rôle superviseur synthétise des sorties de modèles ; il ne certifie pas l'exactitude des réponses. Le module caméra MATRIX est local et soumis au consentement du navigateur. Les studios multimédias ne disposent pas de moteur distant de génération image/audio/vidéo dans cette version.
+
+## Tests
+
+```bash
+cd backend
+python -m pip install -r requirements-dev.txt
+pytest -q
+```
