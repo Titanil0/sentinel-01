@@ -249,7 +249,44 @@ const incidentData={
  bank:{title:'Fraude ou paiement non autorisé',intro:'La priorité est de contacter rapidement la banque par un canal officiel.',steps:['Appelez immédiatement votre banque avec le numéro de sa carte ou de son site officiel.','Faites opposition si la banque le recommande ou si la carte est compromise.','Ne validez aucune demande d’authentification inattendue.','Conservez les références, montants, dates et communications.','Changez les identifiants bancaires si vous suspectez leur divulgation.','Effectuez les démarches de contestation et de signalement demandées par la banque.']},
  data:{title:'Données personnelles divulguées',intro:'Limitez l’exposition et identifiez les comptes ou personnes potentiellement concernés.',steps:['Identifiez les données divulguées sans les republier ni les transmettre ici.','Changez les mots de passe concernés et ceux qui ont été réutilisés.','Surveillez les tentatives de connexion et les demandes inhabituelles.','Prévenez les personnes ou le responsable compétent selon le contexte.','En organisation, contactez le responsable de la protection des données (DPO) et l’équipe sécurité.','Conservez les éléments factuels et suivez la procédure officielle de notification si nécessaire.']}
 };
-function show(id){
+const AGENT_PROMPTS={
+research:'Tu es l’agent Analyste recherche. Distingue faits, hypothèses et inconnues. Priorise les sources primaires, les dates et les citations vérifiables.',
+architect:'Tu es l’agent Architecte système. Propose composants, flux, interfaces, modes de panne, évolutivité et compromis.',
+security:'Tu es l’agent Expert sécurité. Analyse menaces, données sensibles, contrôles, abus, confidentialité et conformité.',
+critic:'Tu es l’agent Contradicteur. Cherche les erreurs, hypothèses cachées, preuves insuffisantes, biais et scénarios alternatifs.',
+product:'Tu es l’agent Designer produit. Analyse parcours, clarté, accessibilité, ergonomie mobile et critères d’acceptation.',
+synth:'Tu es le Superviseur. Compare les conclusions, résous les contradictions avec preuves, indique confiance et questions ouvertes.'
+};
+const AI_ENDPOINTS={chatgpt:'https://chatgpt.com/',perplexity:'https://www.perplexity.ai/',mistral:'https://chat.mistral.ai/',gemini:'https://gemini.google.com/',claude:'https://claude.ai/',copilot:'https://copilot.microsoft.com/'};
+const SEARCH_ENDPOINTS={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',ddg:'https://duckduckgo.com/?q=',brave:'https://search.brave.com/search?q='};
+let currentMissionBrief='';
+function buildMission(){
+ const task=$('missionInput').value.trim();
+ if(!task){$('missionInput').focus();$('missionOutput').textContent='Décrivez d’abord la mission.';return}
+ const selected=Array.from(document.querySelectorAll('[data-agent]:checked')).map(x=>x.dataset.agent);
+ if(!selected.length){$('missionOutput').textContent='Sélectionnez au moins un agent.';return}
+ const lines=['SENTINEL-01 · BRIEF MULTI-AGENTS','MISSION : '+task,'','CONSIGNES COMMUNES :','- Distinguer faits, hypothèses et recommandations.','- Fournir des sources et dates vérifiables pour les affirmations factuelles.','- Signaler explicitement incertitudes et désaccords.','- Ne pas inventer de recherche, de test ou de résultat.','','AGENTS SÉLECTIONNÉS :'];
+ selected.forEach((id,i)=>lines.push((i+1)+'. '+id.toUpperCase()+'\n'+AGENT_PROMPTS[id]));
+ lines.push('','SYNTHÈSE FINALE ATTENDUE : décisions, preuves, désaccords, risques, plan d’action et éléments restant à vérifier.');
+ currentMissionBrief=lines.join('\n');
+ $('missionOutput').textContent='Plan construit pour '+selected.length+' agent(s).\n\n'+currentMissionBrief;
+}
+function copyMission(){
+ if(!currentMissionBrief){buildMission();if(!currentMissionBrief)return}
+ const out=$('missionOutput');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(currentMissionBrief).then(()=>{out.textContent+='\n\nBrief copié.'}).catch(()=>{out.textContent+='\n\nSélectionnez le texte ci-dessus pour le copier.'})}
+ else{out.textContent+='\n\nSélectionnez le texte ci-dessus pour le copier.'}
+}
+function launchSearchEngine(engine){
+ const q=$('federatedQuery').value.trim();if(!q){$('federatedQuery').focus();return}
+ const base=SEARCH_ENDPOINTS[engine];if(base)window.open(base+encodeURIComponent(q),'_blank','noopener,noreferrer')
+}
+function launchProvider(provider){
+ const base=AI_ENDPOINTS[provider];if(!base)return;
+ if(currentMissionBrief){$('missionOutput').textContent='Votre brief est prêt. Copiez-le, puis collez-le dans le service ouvert. Les fournisseurs ne sont pas connectés automatiquement.'}
+ window.open(base,'_blank','noopener,noreferrer')
+}
+\nfunction show(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
  document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  window.scrollTo({top:0,behavior:'smooth'});
@@ -410,7 +447,7 @@ function download(name,content,type){const blob=new Blob([content],{type});const
 function exportHistory(){const rows=[['date','hote','signaux'],...getHistory().map(x=>[x.date,x.host,String(x.flags)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('sentinel-01-historique.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function clearHistory(){if(!confirm('Effacer l’historique des analyses sur cet appareil ?'))return;localStorage.removeItem(HISTORY_KEY);renderHistory();updateDashboard()}
 function wipeData(){if(!confirm('Effacer toutes les données locales de SENTINEL-01 sur cet appareil ?'))return;[HISTORY_KEY,PROFILE_KEY].forEach(k=>localStorage.removeItem(k));$('profile').value='particulier';setProfile();updateDashboard();renderHistory();alert('Données locales effacées.')}
-$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
+$('resourceSearch').addEventListener('input',renderResourceDirectory);$('resourceCategory').addEventListener('change',renderResourceDirectory);$('buildMissionBtn').addEventListener('click',buildMission);$('copyMissionBtn').addEventListener('click',copyMission);document.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>launchSearchEngine(b.dataset.engine)));document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>launchProvider(b.dataset.provider)));$('addCaseBtn').addEventListener('click',addCase);$('caseTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addCase()});$('addAssetBtn').addEventListener('click',addAsset);$('assetName').addEventListener('keydown',e=>{if(e.key==='Enter')addAsset()});$('exportWorkspaceBtn').addEventListener('click',exportWorkspace);$('clearWorkspaceBtn').addEventListener('click',clearWorkspace);document.querySelectorAll('[data-baseline]').forEach(x=>x.addEventListener('change',()=>saveBaseline(x)));
 $('profile').addEventListener('change',setProfile);
 $('newChatBtn').addEventListener('click',resetChat);
 $('historySearch').addEventListener('input',renderHistory);
