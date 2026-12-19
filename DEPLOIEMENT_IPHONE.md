@@ -1,16 +1,14 @@
-# Déployer SENTINEL-01 v2.0 depuis un iPhone
+# Utiliser SENTINEL-01 sur iPhone — version web actuelle
 
-1. Téléchargez puis décompressez l’archive ZIP dans l’application Fichiers.
-2. Ouvrez le dépôt GitHub `Titanil0/sentinel-01`.
-3. Choisissez **Add file → Upload files**.
-4. Sélectionnez les fichiers contenus dans le dossier décompressé et importez-les à la racine du dépôt (pas le dossier ZIP lui-même).
-5. Si GitHub propose de remplacer les fichiers existants, vérifiez que les nouveaux `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `privacy.html` et `terms.html` sont bien inclus.
-6. Dans le message de commit, utilisez : `SENTINEL-01 v2.0 — prévention et réponse aux incidents`.
-7. Choisissez le commit direct sur `main`, puis validez.
-8. Ouvrez **Settings → Pages** et vérifiez que la source est `main` et `/(root)`.
-9. Attendez l’état de publication, puis ouvrez `https://titanil0.github.io/sentinel-01/`.
+1. Ouvrir Safari sur l'iPhone.
+2. Aller sur https://titanil0.github.io/sentinel-01/ lorsque le déploiement GitHub Pages de la dernière version est terminé.
+3. Dans Safari, utiliser le menu de partage puis « Sur l'écran d'accueil » si cette option est proposée.
+4. Lancer l'icône depuis l'écran d'accueil.
 
-## Mise à jour iPhone
-Après publication, rechargez la page. Si l’ancienne version reste affichée, fermez l’onglet puis rouvrez le site. Le service worker utilise un nouveau nom de cache `sentinel-01-v2-static`.
+## Si l'ancienne version apparaît
+Fermer l'application web, rouvrir le site dans Safari et actualiser la page. Le service worker utilise un cache versionné ; si nécessaire, supprimer le raccourci de l'écran d'accueil puis le recréer après le déploiement.
+
+## Important
+Cette procédure installe une application web progressive (PWA), pas une application native distribuée par l'App Store. La version actuelle ne scanne pas l'iPhone et ne fournit pas de protection système.
 
 Ne partagez jamais votre mot de passe GitHub, vos codes MFA ou vos clés de récupération.
