@@ -4,13 +4,14 @@ Secrets stay server-side. This service is not deployed by GitHub Pages.
 from __future__ import annotations
 
 import asyncio
+import hmac
 import os
 import time
 from collections import defaultdict, deque
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -76,6 +77,15 @@ def rate_limit(request: Request) -> None:
     hits.append(now)
 
 
+def require_gateway_token(request: Request) -> None:
+    expected = os.getenv("SENTINEL_GATEWAY_TOKEN", "").strip()
+    supplied = request.headers.get("authorization", "")
+    if not expected:
+        raise HTTPException(status_code=503, detail="Le jeton d'accès du gateway n'est pas configuré côté serveur.")
+    if not supplied.startswith("Bearer ") or not hmac.compare_digest(supplied[7:].strip(), expected):
+        raise HTTPException(status_code=401, detail="Authentification du gateway requise.")
+
+
 def provider_config(name: str) -> tuple[str, str, str]:
     cfg = PROVIDERS[name]
     api_key = os.getenv(cfg["key_env"], "").strip()
@@ -134,6 +144,7 @@ async def capabilities():
 
 @app.post("/v1/orchestrate")
 async def orchestrate(body: OrchestrateRequest, request: Request):
+    require_gateway_token(request)
     rate_limit(request)
     api_key, _, _ = provider_config(body.provider)
     del api_key
@@ -168,7 +179,10 @@ async def orchestrate(body: OrchestrateRequest, request: Request):
 
 
 @app.get("/v1/search")
-async def search(q: str = Field(min_length=2, max_length=300)):
+async def search(q: str = Query(min_length=2, max_length=300), request: Request = None):
+    if request is not None:
+        require_gateway_token(request)
+        rate_limit(request)
     api_key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="Le connecteur de recherche Brave n'est pas configuré.")
