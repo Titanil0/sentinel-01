@@ -26,3 +26,9 @@ jobs:
           node-version: "22"
       - name: Validate application files and inline JavaScript
         run: python scripts/check_site.py
+      - name: Validate backend syntax and tests
+        run: |
+          python -m compileall -q backend
+          python -m pip install -r backend/requirements.txt pytest
+          cd backend
+          pytest -q
