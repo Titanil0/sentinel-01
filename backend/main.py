@@ -66,6 +66,18 @@ app.add_middleware(
 _hits: dict[str, deque[float]] = defaultdict(deque)
 
 
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"] 
+    content: str = Field(min_length=1, max_length=4000)
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=MAX_TASK_CHARS)
+    provider: Literal["openai", "mistral", "claude", "gemini", "perplexity"] = "openai"
+    agent: Literal["research", "architect", "security", "critic", "product", "synth"] = "synth"
+    history: list[ChatMessage] = Field(default_factory=list, max_length=12)
+
+
 class OrchestrateRequest(BaseModel):
     task: str = Field(min_length=8, max_length=MAX_TASK_CHARS)
     agents: list[Literal["research", "architect", "security", "critic", "product", "synth"]] = Field(default_factory=lambda: ["research", "architect", "security", "critic", "synth"], min_length=1, max_length=MAX_AGENTS)
@@ -166,6 +178,32 @@ async def capabilities():
         "search": ["brave"] if os.getenv("BRAVE_SEARCH_API_KEY", "").strip() else [],
         "note": "La présence d'une clé indique une configuration, pas une garantie de disponibilité fournisseur.",
     }
+
+
+@app.post("/v1/chat")
+async def chat(body: ChatRequest, request: Request):
+    """Single-agent chatbot endpoint; conversation history is request-scoped and not persisted."""
+    require_gateway_token(request)
+    rate_limit(request)
+    api_key, model, _ = provider_config(body.provider)
+    del api_key  # Validate server-side configuration before dispatch.
+    transcript = []
+    for item in body.history:
+        transcript.append(("Utilisateur" if item.role == "user" else "Assistant") + ": " + item.content)
+    transcript.append("Utilisateur: " + body.message)
+    task = (
+        "Conversation de chatbot. Réponds directement au dernier message en tenant compte du contexte ci-dessous. "
+        "Ne prétends pas avoir exécuté une action ou consulté une source sans preuve. "
+        "Contexte récent:\\n" + "\\n".join(transcript)
+    )
+    async with httpx.AsyncClient() as client:
+        try:
+            result = await call_provider(client, body.provider, task, body.agent)
+        except httpx.HTTPStatusError as exc:
+            raise HTTPException(status_code=502, detail=f"Le fournisseur a répondu avec le statut {exc.response.status_code}.") from exc
+        except (httpx.HTTPError, KeyError, ValueError) as exc:
+            raise HTTPException(status_code=502, detail=f"Échec du connecteur : {type(exc).__name__}.") from exc
+    return {"reply": result["content"], "provider": body.provider, "model": model, "agent": body.agent, "history_persisted": False}
 
 
 @app.post("/v1/orchestrate")
