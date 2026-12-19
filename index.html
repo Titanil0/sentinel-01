@@ -64,7 +64,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 <body>
 <header>
  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div><strong>SENTINEL-01</strong><small>CYBER DEFENSE COMPANION</small></div></div>
- <div class="version">● VERSION 2.7 — FIABILITÉ</div>
+ <div class="version">● VERSION 2.8 — NAVIGATION DIRECTE</div>
 </header>
 <main>
 <section id="home" class="view active">
@@ -114,12 +114,12 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
  <div id="novaActions" class="result" hidden></div>
  </div>
  <div class="card"><div class="eyebrow">PORTAIL DE CONFIANCE</div><h2>Ouvrir une ressource officielle</h2><p class="small">Ces destinations sont sélectionnées à l’avance. NOVA n’ouvre jamais automatiquement une adresse reçue dans un message suspect.</p>
- <div class="nova-resource"><div><b>Cybermalveillance.gouv.fr</b><small>Conseils, diagnostic et assistance en France</small></div><button class="nova-link" onclick="openTrusted('cyber')">Ouvrir ↗</button></div>
+ <div class="nova-resource"><div><b>Cybermalveillance.gouv.fr</b><small>Conseils, diagnostic et assistance en France</small></div><button class="nova-link" onclick="openTrusted('cyber')">Consulter ↗</button></div>
  <div class="nova-resource"><div><b>17Cyber</b><small>Orientation et assistance en cas de cybermalveillance</small></div><button class="nova-link" onclick="openTrusted('17cyber')">Ouvrir ↗</button></div>
  <div class="nova-resource"><div><b>Service-Public.fr</b><small>Démarches administratives officielles</small></div><button class="nova-link" onclick="openTrusted('service')">Ouvrir ↗</button></div>
  <div class="nova-resource"><div><b>CNIL</b><small>Droits et protection des données personnelles</small></div><button class="nova-link" onclick="openTrusted('cnil')">Ouvrir ↗</button></div>
  <div class="nova-resource"><div><b>ANSSI</b><small>Recommandations nationales de cybersécurité</small></div><button class="nova-link" onclick="openTrusted('anssi')">Ouvrir ↗</button></div>
- <div class="nova-status" id="novaStatus" aria-live="polite">Les liens s’ouvrent dans un nouvel onglet ou une nouvelle page.</div>
+ <div class="nova-status" id="novaStatus" aria-live="polite">Les liens ouvrent la ressource dans cette page pour assurer la compatibilité avec Safari sur iPhone.</div>
  </div>
  <p class="small">NOVA est un personnage d’interface et un assistant à règles prédéfinies, pas une IA conversationnelle connectée. Aucune conversation n’est envoyée à un serveur.</p>
 </section>
@@ -180,7 +180,7 @@ header{background:#071525ef;border-bottom-color:#2b4d69}main{max-width:980px}
 <button class="full" id="addCaseBtn">Enregistrer l’événement</button><div class="metric"><strong id="caseCount">0</strong><span>ÉVÉNEMENTS ENREGISTRÉS</span></div><div id="caseList" class="result">Aucun événement enregistré.</div></div>
 <div class="card"><h2>Exporter mon espace</h2><p class="muted">Télécharge l’inventaire et la checklist enregistrés localement.</p><div class="actions"><button class="secondary" id="exportWorkspaceBtn">Exporter mes données</button><button class="danger" id="clearWorkspaceBtn">Effacer mon espace</button></div></div>
 </section>
-<footer>SENTINEL-01 · VERSION 2.7 · Outil éducatif de prévention, non certifiant.</footer>
+<footer>SENTINEL-01 · VERSION 2.8 · Outil éducatif de prévention, non certifiant.</footer>
 </main>
 <nav class="nav" aria-label="Navigation principale">
  <button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Accueil</button>
@@ -309,7 +309,7 @@ function runSelfTests(){
 }
 
 const TRUSTED_RESOURCES={cyber:'https://www.cybermalveillance.gouv.fr/', '17cyber':'https://17cyber.gouv.fr/',service:'https://www.service-public.fr/',cnil:'https://www.cnil.fr/',anssi:'https://cyber.gouv.fr/'};
-function openTrusted(key){const url=TRUSTED_RESOURCES[key];if(!url)return;const w=window.open(url,'_blank','noopener,noreferrer');$('novaStatus').textContent=w?'Ouverture de la ressource officielle…':'Ouverture bloquée par le navigateur. Autorisez les fenêtres pour ce site ou réessayez.'}
+function openTrusted(key){const url=TRUSTED_RESOURCES[key];if(!url)return;$('novaStatus').textContent='Ouverture de la ressource officielle…';window.location.assign(url)}
 function renderNovaActions(topic){
  const box=$('novaActions');box.replaceChildren();box.hidden=false;
  const map={
@@ -327,7 +327,8 @@ function renderNovaActions(topic){
 function assistantAnswer(q){
  const s=q.toLowerCase();
  if(/humain|spécialiste|expert|conseiller|assistance/.test(s))return 'Je ne peux pas mettre en relation avec un conseiller depuis cette édition. Vous pouvez ouvrir le portail officiel 17Cyber ou Cybermalveillance pour être orienté vers une assistance adaptée.';
- if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';\n if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
+ if(/ouvrir|site officiel|ressource|internet|navigateur/.test(s))return 'Je peux ouvrir les portails officiels intégrés à SENTINEL-01. Utilisez les boutons de ressources ci-dessous : ils ouvrent une destination vérifiée et ne suivent pas les liens reçus dans vos messages.';
+ if(/rançong|ransom|fichiers chiffr|demande de rançon/.test(s))return 'N’essayez pas de négocier ni de payer sur la base de ce conseil. Cessez d’utiliser l’appareil et isolez-le du réseau si cela peut être fait sans risque. Ne branchez pas de sauvegarde. Prévenez immédiatement le support informatique ou un spécialiste de réponse à incident et préservez les éléments utiles.';
  if(/banque|carte bancaire|virement|paiement|fraude/.test(s))return 'Contactez immédiatement votre banque via le numéro officiel figurant sur votre carte ou son site. Faites opposition si nécessaire, ne validez aucune notification inattendue et conservez les références des opérations. N’utilisez pas un numéro fourni dans le message suspect.';
  if(/cliqu|ouvert|lien|phishing|hameçonnage|sms|mail|email/.test(s))return 'Ne cliquez plus sur le lien et ne répondez pas. Si vous avez seulement ouvert la page sans rien saisir ni télécharger, fermez-la et restez vigilant. Si vous avez saisi un mot de passe, changez-le depuis le service officiel sur un appareil sain, révoquez les sessions inconnues et activez la MFA. Si des données bancaires ont été communiquées, contactez votre banque.';
  if(/mot de passe|password|identifiant|compte|connexion/.test(s))return 'Changez le mot de passe depuis le site ou l’application officielle, sur un appareil sain. Changez aussi tout mot de passe réutilisé, déconnectez les sessions inconnues, vérifiez les moyens de récupération et activez l’authentification multifacteur. Ne partagez aucun code temporaire.';
@@ -336,7 +337,7 @@ function assistantAnswer(q){
  return 'Réflexe général : vérifiez l’identité par un canal indépendant, évitez les liens inattendus, utilisez des mots de passe uniques, activez la MFA et installez les mises à jour. Je fonctionne localement avec des conseils prédéfinis ; je ne réalise ni diagnostic technique ni analyse de votre appareil.';
 }
 function addBubble(text,kind){const d=document.createElement('div');d.className='bubble '+kind;d.textContent=text;$('chatlog').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function sendChat(){const input=$('question'),q=input.value.trim();if(!q)return;addBubble(q,'user');const answer=assistantAnswer(q);addBubble(answer,'bot');const s=q.toLowerCase();const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';renderNovaActions(topic);input.value='';}
+function sendChat(){const input=$('question'),q=input.value.trim();if(!q)return;const s=q.toLowerCase();if(/ouvre.?moi|ouvre.?une page|ouvrir.?une page|page internet|ouvrir internet|va sur internet|ouvre internet/.test(s)){window.location.assign(TRUSTED_RESOURCES.cyber);return}addBubble(q,'user');const answer=assistantAnswer(q);addBubble(answer,'bot');const topic=/banque|carte|virement|paiement|fraude/.test(s)?'bank':/mot de passe|compte|connexion/.test(s)?'account':/perdu|volé|téléphone|iphone|ordinateur/.test(s)?'device':/donnée|vie privée|cnil|fuite/.test(s)?'data':/lien|sms|mail|email|phishing|hameçonnage|cliqu/.test(s)?'phishing':'general';renderNovaActions(topic);input.value='';}
 function resetChat(){ $('chatlog').replaceChildren();addBubble('Nouvelle conversation. Je suis NOVA. Choisissez un sujet ou posez votre question.','bot');$('question').value='';$('novaActions').hidden=true;$('novaActions').replaceChildren();}
 function quickAsk(q){$('question').value=q;sendChat()}
 function renderIncident(){const data=incidentData[$('incidentType').value];$('incidentPlan').replaceChildren();const h=document.createElement('h2');h.textContent=data.title;const p=document.createElement('p');p.className='muted';p.textContent=data.intro;$('incidentPlan').append(h,p);const box=$('incidentChecklist');box.replaceChildren();data.steps.forEach((s,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.id='incident-'+$('incidentType').value+'-'+i;const span=document.createElement('span');span.textContent=s;label.append(input,span);box.append(label)})}
