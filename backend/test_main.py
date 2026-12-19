@@ -117,3 +117,47 @@ def test_multi_provider_distribution(monkeypatch):
     assert ("security", "mistral") in observed
     assert ("critic", "openai") in observed
     assert ("synth", "openai") in observed
+
+def test_claude_adapter_protocol(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "claude-test")
+    captured = {}
+    class FakeResponse:
+        def raise_for_status(self): pass
+        def json(self): return {"content": [{"type": "text", "text": "Réponse Claude"}]}
+    class FakeClient:
+        async def post(self, url, **kwargs):
+            captured.update(url=url, **kwargs)
+            return FakeResponse()
+    result = asyncio.run(main.call_provider(FakeClient(), "claude", "mission", "research"))
+    assert captured["url"].endswith("/messages")
+    assert captured["headers"]["anthropic-version"] == "2023-06-01"
+    assert result["content"] == "Réponse Claude"
+
+def test_gemini_adapter_protocol(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test")
+    captured = {}
+    class FakeResponse:
+        def raise_for_status(self): pass
+        def json(self): return {"candidates": [{"content": {"parts": [{"text": "Réponse Gemini"}]}}]}
+    class FakeClient:
+        async def post(self, url, **kwargs):
+            captured.update(url=url, **kwargs)
+            return FakeResponse()
+    result = asyncio.run(main.call_provider(FakeClient(), "gemini", "mission", "research"))
+    assert captured["url"].endswith(":generateContent")
+    assert captured["headers"]["x-goog-api-key"] == "gemini-test"
+    assert result["content"] == "Réponse Gemini"
+
+def test_perplexity_adapter_protocol(monkeypatch):
+    monkeypatch.setenv("PERPLEXITY_API_KEY", "pplx-test")
+    captured = {}
+    class FakeResponse:
+        def raise_for_status(self): pass
+        def json(self): return {"choices": [{"message": {"content": "Réponse Perplexity"}}]}
+    class FakeClient:
+        async def post(self, url, **kwargs):
+            captured.update(url=url, **kwargs)
+            return FakeResponse()
+    result = asyncio.run(main.call_provider(FakeClient(), "perplexity", "mission", "research"))
+    assert captured["url"].endswith("/chat/completions")
+    assert result["content"] == "Réponse Perplexity"
